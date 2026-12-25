@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>大学物理（医）PHY136 新旧考纲融合交互复习工作台</title>
+<style>
+  :root {
+    --background: #f3f6fb;
+    --card: #ffffff;
+    --content: #f8fafd;
+    --border: #d9e2ef;
+    --card-border: #e8eef7;
+    --foreground: #142033;
+    --muted-foreground: #55657d;
+    --primary: #1d4ed8;
+    --primary-foreground: #ffffff;
+    --secondary: #e8f0fe;
+    --secondary-foreground: #1e40af;
+    --success: #15803d;
+    --success-bg: #ecfdf3;
+    --warning: #b45309;
+    --warning-bg: #fffbeb;
+    --error: #b91c1c;
+    --error-bg: #fef2f2;
+  }
+  [data-theme="dark"] {
+    --background: #0f172a;
+    --card: #162033;
+    --content: #1d293f;
+    --border: #31415c;
+    --card-border: #25334a;
+    --foreground: #ecf2fa;
+    --muted-foreground: #9fb0c9;
+    --primary: #60a5fa;
+    --primary-foreground: #0f172a;
+    --secondary: #1e3a5f;
+    --secondary-foreground: #dbeafe;
+    --success: #4ade80;
+    --success-bg: #12291e;
+    --warning: #fbbf24;
+    --warning-bg: #2b2110;
+    --error: #f87171;
+    --error-bg: #2c1618;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: none; }
+  h1, h2, h3, p, ol { margin: 0; }
+  ol { padding-left: 1.35rem; }
+  textarea, input[type="text"], select { outline: none; }
+  textarea:focus, input[type="text"]:focus, select:focus { border-color: var(--primary); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .subcard { background: var(--content); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .header-title { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  .pill { font-size: 11px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted-foreground); background: var(--content); }
+  .btn { font-size: 12px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--content); transition: all 0.15s ease; }
+  .btn:hover { border-color: var(--primary); }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); font-weight: 600; }
+  .btn-primary:hover { filter: brightness(0.95); }
+  .btn-danger { color: var(--error); border-color: var(--error); }
+  .btn-warn { color: var(--warning); border-color: var(--warning); }
+  .btn-ok { color: var(--success); border-color: var(--success); background: var(--success-bg); font-weight: 600; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
+  .stat-box { background: var(--content); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; min-width: 96px; }
+  .stat-val { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-size: 11px; color: var(--muted-foreground); }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; white-space: nowrap; padding-bottom: 2px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { font-size: 13px; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); font-weight: 500; transition: all 0.15s ease; }
+  .tab-btn.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .between { justify-content: space-between; }
+  .grid-2 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 12px; }
+  .grid-matrix { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 640px) {
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 900px) {
+    .grid-3 { grid-template-columns: 2fr 1fr; }
+    .grid-matrix { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .hidden { display: none !important; }
+  .muted { color: var(--muted-foreground); }
+  .xs { font-size: 12px; }
+  .sm { font-size: 13px; }
+  .base { font-size: 14px; }
+  .bold { font-weight: 700; }
+  .semi { font-weight: 600; }
+  .mono { font-family: Consolas, "Courier New", monospace; font-variant-numeric: tabular-nums; }
+  .bar-bg { width: 100%; height: 9px; border-radius: 999px; background: var(--content); border: 1px solid var(--border); overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+  .bar-fill.ok { background: var(--success); }
+  .bar-fill.warn { background: var(--warning); }
+  .bar-fill.err { background: var(--error); }
+  .tag-core { border: 1px solid var(--primary); color: var(--primary); background: var(--secondary); font-size: 11px; padding: 1px 6px; border-radius: 5px; }
+  .tag-trap { border: 1px solid var(--error); color: var(--error); background: var(--error-bg); font-size: 11px; padding: 1px 6px; border-radius: 5px; }
+  .tag-legacy { border: 1px solid var(--warning); color: var(--warning); background: var(--warning-bg); font-size: 11px; padding: 1px 6px; border-radius: 5px; }
+  .status-ok { color: var(--success) !important; border-color: var(--success) !important; background: var(--success-bg) !important; }
+  .status-err { color: var(--error) !important; border-color: var(--error) !important; background: var(--error-bg) !important; }
+  .cloze-blank {
+    display: inline-block; padding: 0 6px; margin: 0 2px; border-radius: 4px;
+    border: 1px dashed var(--primary); background: var(--secondary); color: transparent;
+    cursor: pointer; user-select: none; min-width: 2.4em; text-align: center;
+  }
+  .cloze-blank * { visibility: hidden; }
+  .cloze-blank.revealed {
+    color: var(--foreground); background: var(--secondary);
+    border-style: solid; border-color: var(--border);
+  }
+  .cloze-blank.revealed * { visibility: visible; }
+  .flashcard {
+    cursor: pointer; user-select: none; min-height: 220px;
+    background: var(--content); border: 2px solid var(--border); border-radius: 14px;
+    padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: border-color 0.15s ease;
+  }
+  .flashcard:hover { border-color: var(--primary); }
+  .opt-btn {
+    text-align: left; padding: 9px 12px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--content); transition: all 0.12s ease;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.picked { border-color: var(--primary); background: var(--secondary); font-weight: 600; }
+  .opt-btn.ok { border: 2px solid var(--success); background: var(--success-bg); color: var(--success); font-weight: 600; }
+  .opt-btn.err { border: 2px solid var(--error); background: var(--error-bg); color: var(--error); }
+  .q-block { padding-bottom: 14px; border-bottom: 1px solid var(--card-border); }
+  .q-block:last-child { padding-bottom: 0; border-bottom: none; }
+  .timer-num { font-size: 30px; font-weight: 700; text-align: center; padding: 8px 0; background: var(--content); border: 1px solid var(--border); border-radius: 10px; }
+  details.fold > summary { cursor: pointer; font-weight: 600; font-size: 13px; list-style: none; }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary::before { content: "[+] "; color: var(--primary); font-family: Consolas, monospace; }
+  details.fold[open] > summary::before { content: "[-] "; }
+  table.diag { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.diag th, table.diag td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+  table.diag th { background: var(--content); font-weight: 600; }
+  /* Offline math rendering */
+  .math { font-family: "Cambria Math", "Times New Roman", Georgia, serif; padding: 0 1px; }
+  .math-block { display: block; text-align: center; margin: 8px 0; padding: 6px 8px; background: var(--card); border: 1px solid var(--card-border); border-radius: 8px; overflow-x: auto; font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 15px; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; padding: 0 2px; line-height: 1.05; font-size: 0.9em; }
+  .frac .num { border-bottom: 1px solid currentColor; padding: 0 2px 1px; }
+  .frac .den { padding: 1px 2px 0; }
+  .sqrt { display: inline-flex; align-items: baseline; }
+  .sqrt .rad { border-top: 1px solid currentColor; padding: 0 2px; }
+  .vec { display: inline-block; border-top: 1px solid currentColor; line-height: 0.95; padding-top: 1px; }
+  .bar { text-decoration: overline; }
+  .preline { white-space: pre-line; }
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+  .stack-sm { display: flex; flex-direction: column; gap: 6px; }
+  .input-box { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--content); font-size: 13px; }
+  .mt-1 { margin-top: 4px; }
+  .mt-2 { margin-top: 8px; }
+  .mb-1 { margin-bottom: 4px; }
+  .pb-2 { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .pt-2 { padding-top: 8px; border-top: 1px solid var(--border); }
+</style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+<div class="wrap">
+  <header class="card header">
+    <div class="stack-sm">
+      <div class="row">
+        <h1 class="header-title">大学物理（医）PHY136 考纲全覆盖交互复习工作台</h1>
+        <span class="pill">2026新旧考纲融合</span>
+        <span class="pill">100%离线版</span>
+        <button id="btn-theme" type="button" class="btn">深色模式</button>
+      </div>
+      <p class="xs muted">覆盖 10 大必考章（70h）+ 旧真题防漏（稳恒电流/霍尔/位移电流）；已修正原资料 6 处勘误；第 12 章量子力学大纲明文不考。</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div id="stat-plan" class="stat-val">0 / 12 次</div>
+        <div class="stat-lbl">每日30分打卡</div>
+      </div>
+      <div class="stat-box">
+        <div id="stat-mastery" class="stat-val">0%</div>
+        <div class="stat-lbl">考纲掌握度</div>
+      </div>
+      <div class="stat-box">
+        <div id="stat-wrong" class="stat-val">0 题</div>
+        <div class="stat-lbl">错题待练</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button data-tab="dashboard" class="tab-btn active">1. 考纲掌握驾驶舱</button>
+    <button data-tab="notes" class="tab-btn">2. 考点自测与公式挖空（60条）</button>
+    <button data-tab="cards" class="tab-btn">3. 概念陷阱与闪卡（40张）</button>
+    <button data-tab="exam" class="tab-btn">4. 模拟卷A/B与按章抽测</button>
+    <button data-tab="templates" class="tab-btn">5. 10大必考计算母题</button>
+  </nav>
+
+  <!-- Tab 1: Dashboard -->
+  <main id="panel-dashboard" class="tab-panel stack">
+    <section class="grid-3">
+      <div class="card stack">
+        <div class="row between">
+          <h2 class="base bold">考纲融合 11 板块掌握度矩阵</h2>
+          <span id="dash-summary" class="xs mono muted">总体 0%</span>
+        </div>
+        <div class="bar-bg"><div id="dash-bar" class="bar-fill" style="width:0%"></div></div>
+        <p class="xs muted">掌握度综合该章【挖空考点 + 陷阱闪卡 + A/B卷客观题作答】。点击任意章节卡片可直接进入该章专项抽测。</p>
+        <div id="matrix-grid" class="grid-matrix"></div>
+      </div>
+
+      <div class="stack">
+        <div class="card stack">
+          <div class="row between">
+            <h2 class="base bold">专注与模考计时器</h2>
+            <span id="timer-label" class="xs muted">每日切片</span>
+          </div>
+          <div id="timer-display" class="timer-num mono">30:00</div>
+          <div class="row">
+            <button data-preset="30" class="preset-btn btn" style="flex:1">30分 切片</button>
+            <button data-preset="60" class="preset-btn btn" style="flex:1">60分 突破</button>
+            <button data-preset="120" class="preset-btn btn" style="flex:1">120分 模考</button>
+          </div>
+          <div class="row">
+            <button id="timer-toggle" class="btn btn-primary" style="flex:1">开始</button>
+            <button id="timer-reset" class="btn">重置</button>
+          </div>
+        </div>
+
+        <div class="card stack-sm">
+          <div class="base bold">进度管理与备份</div>
+          <div class="row">
+            <button id="btn-export" class="btn" style="flex:1">导出备份JSON</button>
+            <label class="btn" style="flex:1;text-align:center;cursor:pointer">
+              导入备份
+              <input id="input-import" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+          <button id="btn-reset-all" class="btn btn-danger">重置全部进度</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card stack">
+      <details class="fold" open>
+        <summary>新旧考纲对照结论（2026-12-22 孙玉银版 vs 2026-06 张勇版）与 6 处勘误红线</summary>
+        <div class="grid-2 mt-2">
+          <div id="syllabus-diff-list" class="stack-sm"></div>
+          <div id="errata-list" class="stack-sm"></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="card stack">
+      <div class="row between">
+        <h2 class="base bold">12 次 × 30 分钟冲刺执行清单</h2>
+        <span id="plan-pct" class="xs mono muted">已打卡 0 / 12</span>
+      </div>
+      <div id="plan-list" class="grid-2"></div>
+    </section>
+  </main>
+
+  <!-- Tab 2: Notes -->
+  <main id="panel-notes" class="tab-panel hidden stack">
+    <section class="card stack">
+      <div class="row">
+        <div class="row" id="tier-group">
+          <button data-tier="全部" class="tier-btn btn btn-primary">全部</button>
+          <button data-tier="核心必考" class="tier-btn btn">【核心必考】</button>
+          <button data-tier="高频易错" class="tier-btn btn">【高频易错】</button>
+          <button data-tier="旧真题防漏" class="tier-btn btn">【旧真题防漏】</button>
+        </div>
+        <select id="notes-chapter" class="input-box"></select>
+        <input id="notes-search" type="text" placeholder="搜索公式/考点（如：泊肃叶、半波损失、电偶极子）" class="input-box" style="flex:1;min-width:180px" />
+      </div>
+      <div class="row between pt-2">
+        <div class="row">
+          <label class="row xs semi" style="cursor:pointer">
+            <input id="toggle-cloze" type="checkbox" style="accent-color:var(--primary)" />
+            <span>开启挖空默写模式（点击遮罩揭晓答案）</span>
+          </label>
+          <button id="btn-reveal-all" class="btn">全部显示</button>
+          <button id="btn-hide-all" class="btn">重新遮罩</button>
+        </div>
+        <span id="notes-count" class="xs muted mono">共 0 条</span>
+      </div>
+    </section>
+    <div id="notes-list" class="stack"></div>
+  </main>
+
+  <!-- Tab 3: Flashcards -->
+  <main id="panel-cards" class="tab-panel hidden stack">
+    <section class="card stack">
+      <div class="row between xs">
+        <div class="row">
+          <span id="card-pos" class="mono bold">1 / 40</span>
+          <span id="card-stats" class="muted">已掌握 0 / 40</span>
+          <select id="card-chapter" class="input-box xs"></select>
+        </div>
+        <div class="row">
+          <label class="row" style="cursor:pointer">
+            <input id="card-unmastered-only" type="checkbox" style="accent-color:var(--primary)" />
+            <span>仅刷未掌握</span>
+          </label>
+          <button id="card-shuffle" class="btn">乱序重排</button>
+        </div>
+      </div>
+
+      <div id="flashcard" class="flashcard">
+        <div class="row between xs">
+          <span id="card-meta" class="pill">章节</span>
+          <span id="card-side-tag" class="semi" style="color:var(--primary)">正面：高频考问（点击翻面）</span>
+        </div>
+        <div id="card-body" style="padding:26px 8px;font-size:17px;font-weight:500;text-align:center;line-height:1.65"></div>
+        <div class="xs muted" style="text-align:center">点击卡片任意位置翻转核对标准答案与避坑提醒</div>
+      </div>
+
+      <div class="row between">
+        <div class="row">
+          <button id="card-prev" class="btn">上一张</button>
+          <button id="card-next" class="btn">下一张</button>
+        </div>
+        <div class="row">
+          <button id="card-retry" class="btn btn-warn">再练一次</button>
+          <button id="card-master" class="btn btn-primary">标记已掌握</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tab 4: Exam & Chapter Check -->
+  <main id="panel-exam" class="tab-panel hidden stack">
+    <section class="card row between">
+      <div class="row">
+        <button data-paper="A" class="paper-btn btn btn-primary">模拟卷A（100分）</button>
+        <button data-paper="B" class="paper-btn btn">模拟卷B（100分）</button>
+        <button data-paper="CHAPTER" class="paper-btn btn">按章知识点抽测</button>
+        <button data-paper="WRONG" class="paper-btn btn">错题重练池</button>
+      </div>
+      <div id="exam-controls" class="row">
+        <select id="chapter-quiz-select" class="input-box hidden"></select>
+        <select id="exam-mode" class="input-box">
+          <option value="practice">逐题练习（作答即看解析）</option>
+          <option value="mock">限时模考（交卷统一算分）</option>
+        </select>
+        <button id="exam-submit" class="btn btn-primary">交卷判分</button>
+        <button id="exam-reset" class="btn">清空本卷</button>
+      </div>
+    </section>
+    <section id="exam-summary" class="card hidden stack"></section>
+    <div id="exam-content" class="stack"></div>
+  </main>
+
+  <!-- Tab 5: Templates -->
+  <main id="panel-templates" class="tab-panel hidden stack">
+    <section class="card row between">
+      <div class="stack-sm">
+        <div class="base bold">10 大必考计算母题（破题信号 + 四步骨架 + 验算例题）</div>
+        <div class="xs muted">建议先收起解答，在草稿纸上口述或写下四步方程骨架，再展开核对数值与易错红线。</div>
+      </div>
+      <div class="row">
+        <button id="tpl-hide-all" class="btn">全部收起解答</button>
+        <button id="tpl-show-all" class="btn">全部展开解答</button>
+      </div>
+    </section>
+    <div id="templates-list" class="stack"></div>
+  </main>
+</div>
+
+<script>
+const STORAGE_KEY = 'phy136_workbench_v1';
+
+const CHAPTERS = [{"id": "ch1a", "name": "第1章 力学基本定律", "short": "力学基础", "hours": "6h"}, {"id": "ch1b", "name": "第1章 生物力学基础", "short": "生物力学", "hours": "6h"}, {"id": "ch2", "name": "第2章 流体的运动", "short": "流体力学", "hours": "6h"}, {"id": "ch8", "name": "第8章 振动和波", "short": "振动和波", "hours": "8h"}, {"id": "ch3", "name": "第3章 分子动理论", "short": "分子动理论", "hours": "6h"}, {"id": "ch4", "name": "第4章 热力学基础", "short": "热力学", "hours": "6h"}, {"id": "ch5", "name": "第5章 静电场", "short": "静电场", "hours": "8h"}, {"id": "ch6", "name": "第6章 磁场", "short": "磁场与感应", "hours": "9h"}, {"id": "ch9", "name": "第9章 声和超声", "short": "声和超声", "hours": "2h"}, {"id": "ch10", "name": "第10章 波动光学", "short": "波动光学", "hours": "9h"}, {"id": "legacy", "name": "旧真题防漏", "short": "旧真题防漏", "hours": "防漏"}];
+const SYLLABUS_DIFF = [{"category": "新旧大纲一致性确认", "detail": "2026-12-22 教务系统新大纲（孙玉银，院系审核通过）与 2026-06 Word 旧大纲（张勇）在 12 个板块、72 学时（6+6+6+8+6+6+8+9+2+9+2+4）、节次及重难点表述上几乎逐字一致，说明平行班统考范围高度稳定。"}, {"category": "核心必考 10 章（70 学时）", "detail": "力学基本定律（6h）、生物力学基础（6h）、流体的运动（6h）、振动和波（8h）、分子动理论（6h）、热力学基础（6h）、静电场（8h）、磁场与电磁感应（9h）、声和超声（2h）、波动光学（9h），外加期末统一考试 4h。"}, {"category": "重点补齐的旧笔记薄弱点", "detail": "大纲明文要求但旧资料偏弱的内容：第1章微积分描述运动与质心/守恒定律、生物力学弹性模量与骨骼力学、旋转矢量法与阻尼/受迫/共振、电偶极子电势、质谱仪与磁介质超导、声与超声、半波带法单缝衍射。"}, {"category": "旧真题防漏（非 2026 新大纲单列）", "detail": "历年真题偶有涉及的稳恒电流（$j=\\sigma E$、串联导体场强比、基尔霍夫方程）、霍尔效应（$U_H=IB/(nqd)$）与位移电流概念，均以【旧真题防漏】标签收录，稳妥防失分。"}, {"category": "明文排除（不出入正题分值）", "detail": "第12章量子力学基础/X射线/原子物理（新旧大纲备注均写明“为一般了解，不做为期末考试的范围”）；几何光学（透镜/视力，大纲无此章）。"}];
+const ERRATA_LIST = [{"id": "e1", "title": "均匀带电球体内部电势数量级", "detail": "公式 $V(r)=\\frac{Q(3R^2-r^2)}{8\\pi\\varepsilon_0 R^3}$。以 $R=0.1\\text{ m}, Q=1.0\\times 10^{-8}\\text{ C}, r=0.05\\text{ m}$ 为例，正确值为 $1237.5\\text{ V}\\approx 1.24\\times 10^3\\text{ V}$（原资料误写为 $1.24\\times 10^2\\text{ V}$，竟然比球外电势还小）。"}, {"id": "e2", "title": "增透膜半波损失判定规则", "detail": "必须同时比较 $n_1,n_2,n_3$：当 $n_1<n_2<n_3$（如空气 $1.0\\to$ 氟化镁 $1.38\\to$ 玻璃 $1.5$）时，上下界面都发生半波损失而抵消，$\\delta=2n_2 e$，最小厚度 $e_{\\min}=\\frac{\\lambda}{4n_2}$；仅当 $n_2$ 为最大或最小时才净剩一次半波损失，$\\delta=2n_2 e+\\frac{\\lambda}{2}$，$e_{\\min}=\\frac{\\lambda}{2n_2}$。"}, {"id": "e3", "title": "薄壁血管/肺泡拉普拉斯应力", "detail": "薄壁球壳（肺泡、近似球形心室）壁应力 $\\sigma=\\frac{pr}{2h}$；薄壁圆柱形血管环向应力 $\\sigma_\\theta=\\frac{pr}{h}$，轴向应力 $\\sigma_z=\\frac{pr}{2h}$。原资料笼统将圆管也写成 $\\frac{pr}{2h}$。"}, {"id": "e4", "title": "瑞利判据单位数量级", "detail": "原资料第10讲某真题题干写“相距 $5\\text{ m}$”，解答却与“$5\\text{ mm}$”比较。解题必须统一换算成米（$\\text{m}$）后再判断能否分辨。"}, {"id": "e5", "title": "细杆下摆 vs 质点单摆", "detail": "均质细杆绕端点由水平静止下摆至竖直，末角速度 $\\omega=\\sqrt{\\frac{3g}{L}}$，末端线速度 $v=\\sqrt{3gL}$；末端质点单摆（轻杆忽略质量）下摆为 $\\omega=\\sqrt{\\frac{2g}{L}}$，$v=\\sqrt{2gL}$。不可混淆。"}, {"id": "e6", "title": "章节与讲次编号统一", "detail": "统一采用 2026 新考纲章节号（第1章力学基础、第1章生物力学、第2章流体、第8章振动和波、第3章分子动理论、第4章热力学、第5章静电场、第6章磁场、第9章声和超声、第10章波动光学），不再沿用旧资料错位讲次号。"}];
+const PLAN_MODULES = [{"id": "d1", "title": "第1次（30分）：第1章 力学基本定律", "hours": 0.5, "tag": "补弱必抓", "desc": "补齐新旧大纲共有、旧资料缺失的微积分运动学与守恒定律。", "items": ["熟记 $v=dx/dt, a=dv/dt=v\\,dv/dx$ 积分求位移与速度", "区分保守力做功与势能、机械能守恒及动量守恒条件", "完成按章抽测“力学基本定律”全部客观题"]}, {"id": "d2", "title": "第2次（30分）：第1章 生物力学基础", "hours": 0.5, "tag": "高频计算", "desc": "拿下转动惯量、定轴转动定律、角动量守恒与骨骼弹性。", "items": ["背熟细棒、圆盘、球壳、圆环转动惯量与平行轴定理", "区分细杆下摆 $\\sqrt{3g/L}$ 与质点摆球 $\\sqrt{2g/L}$", "掌握杨氏模量 $E$ 及薄壁球壳/圆柱血管拉普拉斯应力差异"]}, {"id": "d3", "title": "第3次（30分）：第2章 流体的运动", "hours": 0.5, "tag": "高频计算", "desc": "伯努利方程与泊肃叶公式几乎卷卷必考。", "items": ["掌握连续性方程与水平变径管伯努利压强差计算", "背熟泊肃叶 $Q=\\frac{\\pi r^4\\Delta p}{8\\eta L}$ 与流阻 $r^{-4}$ 关系", "记住虹吸管最高点上限约 $10.3\\text{ m}$ 与雷诺数意义"]}, {"id": "d4", "title": "第4次（30分）：第8章 振动和波", "hours": 0.5, "tag": "核心必考", "desc": "攻克旋转矢量法初相、拍频、波函数与驻波。", "items": ["用旋转矢量法快速读出初相 $\\varphi_0$ 和相位差", "掌握 $y=A\\cos(\\omega t\\mp kx+\\varphi_0)$ 方向判断", "背熟驻波波节间距 $\\lambda/2$ 与拍频 $|\\nu_2-\\nu_1|$"]}, {"id": "d5", "title": "第5次（30分）：第3章 分子动理论", "hours": 0.5, "tag": "概念+计算", "desc": "能量均分定理、麦克斯韦三种速率与表面现象。", "items": ["背熟单/双/多原子自由度 $i=3,5,6$ 与三种速率系数", "区分液滴/气泡 $\\frac{2\\gamma}{R}$ 与肥皂泡 $\\frac{4\\gamma}{R}$", "理解毛细上升公式与肺泡表面活性物质生理作用"]}, {"id": "d6", "title": "第6次（30分）：第4章 热力学基础", "hours": 0.5, "tag": "高频计算", "desc": "热一律符号约定、四大过程、卡诺效率与熵增原理。", "items": ["锁定 $\\Delta U=Q-W$（对外做功为正）及绝热线更陡结论", "掌握卡诺效率必须用开尔文温度 $T$ 代入", "区分可逆绝热 $\\Delta S=0$ 与自由膨胀 $\\Delta S>0$"]}, {"id": "d7", "title": "第7次（30分）：第5章 静电场", "hours": 0.5, "tag": "重点大题", "desc": "高斯定理分段求 $E,V$、勘误内部电势、电容器插介质。", "items": ["掌握均匀带电球体内部电势公式并牢记勘误数值", "区分电容器接电源（$U$ 不变）与断电源（$Q$ 不变）", "记住电偶极子中垂线电势为 0、轴线与中垂线场强比 2:1"]}, {"id": "d8", "title": "第8次（30分）：第6章 磁场与电磁感应", "hours": 0.5, "tag": "重点大题", "desc": "毕萨定律、安培环路、洛伦兹力与质谱仪、感应电动势。", "items": ["掌握圆弧/直导线磁感应叠加与变电流密度分段安培环路", "熟记质谱仪 $R=mv/(qB)$、周期与速度无关", "掌握动生/感生电动势及楞次定律判定方向"]}, {"id": "d9", "title": "第9次（30分）：第9章 声和超声 + 旧真题防漏", "hours": 0.5, "tag": "稳妥拿分", "desc": "性价比极高的短章与防漏补丁，半小时收割客观题分。", "items": ["背熟声强级叠加 $+10\\lg n$ 与多普勒口诀", "理解声阻抗 $Z=\\rho u$ 与超声耦合剂作用", "速过稳恒电流 $j=\\sigma E$、霍尔效应与位移电流"]}, {"id": "d10", "title": "第10次（30分）：第10章 波动光学", "hours": 0.5, "tag": "重点大题", "desc": "双缝、增透膜勘误、半波带法单缝衍射、光栅与偏振。", "items": ["吃透增透膜 $n_1<n_2<n_3$ 双半波损失抵消规则", "掌握光栅缺级 $d/a=k/k'$ 与瑞利判据单位换算", "背熟自然光过偏振片减半、马吕斯与布儒斯特角"]}, {"id": "d11", "title": "第11次（30分+模考）：模拟卷A实战与复盘", "hours": 0.5, "tag": "实战验收", "desc": "完成模拟卷A全部题型，核算客观题正确率与大题步骤分。", "items": ["闭卷完成模拟卷A客观题（目标 $\\ge 40/50$）", "逐题对照 5 道计算大题 10 分采分点完成自评", "清理模拟卷A进入错题重练池的错题"]}, {"id": "d12", "title": "第12次（30分+模考）：模拟卷B与母题清零", "hours": 0.5, "tag": "冲刺通关", "desc": "完成模拟卷B与 10 大母题口述复查，考前锁定 85+。", "items": ["闭卷完成模拟卷B客观题与 5 道计算大题自评", "把 40 张闪卡中“未掌握”清零", "口述 10 大母题四步骨架并重做所有错题"]}];
+const NOTES_DATA = [{"id": "n1", "ch": "ch1a", "tier": "核心必考", "title": "运动学微积分关系", "text": "瞬时速度 $v=\\frac{dx}{dt}$，瞬时加速度 $a=\\frac{dv}{dt}=\\frac{d^2x}{dt^2}={{v\\frac{dv}{dx}}}$；已知 $a(t)$ 求速度和位移时，应采用{{定积分}}并加上初值 $v_0, x_0$。"}, {"id": "n2", "ch": "ch1a", "tier": "核心必考", "title": "自然坐标系加速度", "text": "曲线运动加速度分解为切向与法向分量：$a_t={{dv/dt}}$（改变速率大小），$a_n={{v^2/\\rho}}$（改变速度方向，指向曲率中心），总加速度大小 $a=\\sqrt{a_t^2+a_n^2}$。"}, {"id": "n3", "ch": "ch1a", "tier": "核心必考", "title": "动能定理与保守力", "text": "合外力做功等于质点动能增量：$W_{\\text{合}}={{\\frac{1}{2}mv_2^2-\\frac{1}{2}mv_1^2}}$。保守力（重力、弹力、静电力、万有引力）做功只与{{初末位置}}有关，与路径无关，满足 $W_{\\text{保}}={{-\\Delta E_p}}$。"}, {"id": "n4", "ch": "ch1a", "tier": "高频易错", "title": "机械能守恒条件", "text": "功能原理：$W_{\\text{外}}+W_{\\text{非保内}}=\\Delta(E_k+E_p)$。只有当{{外力与非保守内力都不做功}}（或总功为 0）时，系统机械能守恒。摩擦力做功通常转化为热能，会破坏机械能守恒。"}, {"id": "n5", "ch": "ch1a", "tier": "核心必考", "title": "动量定理与动量守恒", "text": "质点系动量定理：合外力的冲量 $\\mathbf{I}=\\int \\mathbf{F}_{\\text{外}}dt={{m\\mathbf{v}_2-m\\mathbf{v}_1}}$。当合外力为 0（或某方向合外力分量为 0）时，系统（或该方向）{{总动量守恒}}。"}, {"id": "n6", "ch": "ch1a", "tier": "高频易错", "title": "质心与质心运动定律", "text": "质心坐标 $x_c={{\\frac{\\sum m_i x_i}{\\sum m_i}}}$，质心运动定律 $M\\mathbf{a}_c={{\\mathbf{F}_{\\text{外}}}}$。内力{{不能}}改变质心运动状态；若初始静止且合外力为 0，质心位置保持不变。"}, {"id": "n7", "ch": "ch1b", "tier": "核心必考", "title": "常见刚体转动惯量", "text": "绕中心轴：圆环/薄圆筒 $J={{mR^2}}$；均质圆盘/实心圆柱 $J={{\\frac{1}{2}mR^2}}$；均质实心球 $J={{\\frac{2}{5}mR^2}}$；细杆绕中心 $J={{\\frac{1}{12}mL^2}}$，绕端点 $J={{\\frac{1}{3}mL^2}}$。"}, {"id": "n8", "ch": "ch1b", "tier": "核心必考", "title": "平行轴定理与转动定律", "text": "平行轴定理：$J={{J_c+md^2}}$（$J_c$ 必须过质心）。刚体定轴转动定律：合外力矩 $M={{J\\alpha}}$，角加速度 $\\alpha=\\frac{d\\omega}{dt}$；转动动能 $E_k={{\\frac{1}{2}J\\omega^2}}$。"}, {"id": "n9", "ch": "ch1b", "tier": "高频易错", "title": "细杆下摆 vs 质点单摆（勘误）", "text": "均质细杆绕端点由水平静止下摆至竖直：重力势能减少 $\\frac{1}{2}mgL$，末角速度 $\\omega={{\\sqrt{\\frac{3g}{L}}}}$，末端速度 $\\sqrt{3gL}$。若换成轻杆末端挂质点单摆，则 $\\omega={{\\sqrt{\\frac{2g}{L}}}}$。"}, {"id": "n10", "ch": "ch1b", "tier": "核心必考", "title": "角动量定理与守恒", "text": "刚体对定轴角动量 $L={{J\\omega}}$；质点对固定点 $\\mathbf{L}=\\mathbf{r}\\times m\\mathbf{v}$。当合外力矩 $M_{\\text{外}}=0$ 时，{{角动量守恒}}（$J_1\\omega_1=J_2\\omega_2$）；此时若 $J$ 减小，转动动能反而{{增大}}（内力做正功）。"}, {"id": "n11", "ch": "ch1b", "tier": "高频易错", "title": "杨氏模量与三种弹性模量", "text": "应力 $\\sigma=F/S$，应变 $\\varepsilon=\\Delta L/L$，杨氏模量 $E={{\\sigma/\\varepsilon}}$（单位 $\\text{Pa}$），只取决于{{材料性质}}，与试件长短粗细无关。切变模量 $G$、体积模量 $K$ 分别描述剪切与均匀受压形变。"}, {"id": "n12", "ch": "ch1b", "tier": "高频易错", "title": "骨骼各向异性与中空优势", "text": "骨骼具有{{各向异性}}和粘弹性，抗压强度{{大于}}抗拉强度；长骨呈中空管状，是因为在质量相同时把材料分布到离轴更远处能增大{{截面惯性矩}}，抗弯抗扭能力最强。"}, {"id": "n13", "ch": "ch2", "tier": "核心必考", "title": "理想流体与连续性方程", "text": "理想流体指{{不可压缩、无粘性}}的流体。定常流动中同一流管内满足连续性方程：体积流量 $Q={{S_1v_1=S_2v_2}}$，管变细处流速{{增大}}。"}, {"id": "n14", "ch": "ch2", "tier": "核心必考", "title": "伯努利方程及水平管推论", "text": "理想流体定常流动沿同一流线满足 $p+\\frac{1}{2}\\rho v^2+\\rho gh={{\\text{常量}}}$。水平管中（$h_1=h_2$），流速大处压强{{小}}；小孔射流速度近似为 $v={{\\sqrt{2gh}}}$。"}, {"id": "n15", "ch": "ch2", "tier": "高频易错", "title": "虹吸管最高点限制", "text": "虹吸现象靠大气压推动，最高点处液体压强不能低于{{汽化压强}}（近似 0）。常温水在 1 标准大气压下虹吸最高点高度理论上限约为 $h_{\\max}=p_0/(\\rho g)\\approx {{10.3\\text{ m}}}$。"}, {"id": "n16", "ch": "ch2", "tier": "核心必考", "title": "牛顿粘性定律与雷诺数", "text": "粘性切应力 $\\tau={{\\eta\\frac{dv}{dr}}}$，动力粘度 $\\eta$ 单位为 $\\text{Pa}\\cdot\\text{s}$。雷诺数 $Re={{\\frac{\\rho\\overline{v}d}{\\eta}}}$，圆管中 $Re<2000$ 多为层流，$Re>4000$ 多为湍流。"}, {"id": "n17", "ch": "ch2", "tier": "核心必考", "title": "泊肃叶公式与流阻（四次方律）", "text": "牛顿液体水平圆管层流满足泊肃叶公式：$Q={{\\frac{\\pi r^4\\Delta p}{8\\eta L}}}$，流阻 $R_f={{\\frac{8\\eta L}{\\pi r^4}}}$。若血管半径减半，流量减为原来的{{1/16}}，维持原流量需压差增大为{{16倍}}。"}, {"id": "n18", "ch": "ch2", "tier": "高频易错", "title": "斯托克斯公式与沉降速率", "text": "小球在粘性流体中低速运动受阻力 $F={{6\\pi\\eta r v}}$。红细胞沉降（血沉）平衡时重力=浮力+阻力，终端沉降速率与半径 $r$ 的{{平方}}成正比。"}, {"id": "n19", "ch": "ch8", "tier": "核心必考", "title": "简谐振动方程与旋转矢量法", "text": "位移 $x={{A\\cos(\\omega t+\\varphi_0)}}$，速度 $v=-A\\omega\\sin(\\omega t+\\varphi_0)$，加速度 $a={{-\\omega^2 x}}$。旋转矢量法中，矢量逆时针旋转，$x$ 轴正方向投影为位移；$t=0$ 时若 $x>0$ 且向正方向运动（$v>0$），初相 $\\varphi_0$ 在{{第四象限（$-\\pi/2<\\varphi_0<0$）}}。"}, {"id": "n20", "ch": "ch8", "tier": "核心必考", "title": "简谐振动能量关系", "text": "总机械能 $E={{\\frac{1}{2}kA^2=\\frac{1}{2}m\\omega^2 A^2}}$，只与振幅和频率有关。当动能等于势能时，$|x|={{A/\\sqrt{2}}}$，$|v|={{v_{\\max}/\\sqrt{2}}}$。"}, {"id": "n21", "ch": "ch8", "tier": "高频易错", "title": "阻尼、受迫振动与共振", "text": "阻尼振动振幅随时间{{指数衰减}}；受迫振动达到稳态后的频率等于{{驱动力频率}}，与固有频率无关；当驱动力角频率接近系统固有频率（弱阻尼下 $\\omega\\approx\\omega_0$）时发生{{共振}}。"}, {"id": "n22", "ch": "ch8", "tier": "核心必考", "title": "振动合成与拍频", "text": "同方向同频率简谐振动合成仍为简谐振动，合振幅 $A=\\sqrt{A_1^2+A_2^2+2A_1A_2\\cos(\\varphi_2-\\varphi_1)}$。同方向频率相近两振动合成产生“拍”，拍频 $\\nu_{\\text{拍}}={{|\\nu_2-\\nu_1|}}$（指每秒振幅强弱变化次数）。"}, {"id": "n23", "ch": "ch8", "tier": "核心必考", "title": "平面简谐波方程与相位差", "text": "沿 $+x$ 方向传播：$y=A\\cos[\\omega(t{{-x/u}})+\\varphi_0]$；沿 $-x$ 方向取{{加号}}。波速 $u={{\\lambda\\nu}}$；同一时刻相距 $\\Delta x$ 两点相位差 $\\Delta\\varphi={{2\\pi\\Delta x/\\lambda}}$。"}, {"id": "n24", "ch": "ch8", "tier": "核心必考", "title": "波的干涉与驻波", "text": "相干条件：{{频率相同、振动方向相同、相位差恒定}}。两列振幅相等、相向传播的相干波叠加形成驻波，相邻波节间距与相邻波腹间距均为 ${{\\lambda/2}}$，相邻波节与波腹间距为 ${{\\lambda/4}}$；波节两端质点相位{{相反（差 $\\pi$）}}。"}, {"id": "n25", "ch": "ch3", "tier": "核心必考", "title": "理想气体物态方程与压强", "text": "物态方程 $pV={{\\nu RT}}=NkT$，微观压强公式 $p={{nkT}}=\\frac{1}{3}nm_0\\overline{v^2}$。$R=8.31\\text{ J/(mol}\\cdot\\text{K)}$，$k=1.38\\times 10^{-23}\\text{ J/K}$。"}, {"id": "n26", "ch": "ch3", "tier": "核心必考", "title": "能量均分定理与内能", "text": "平衡态下每个自由度平均分得能量 ${{\\frac{1}{2}kT}}$。单原子气体 $i={{3}}$，刚性双原子 $i={{5}}$，刚性多原子 $i={{6}}$。理想气体内能 $U={{\\frac{i}{2}\\nu RT}}$，仅是{{温度}}的单值函数。"}, {"id": "n27", "ch": "ch3", "tier": "高频易错", "title": "麦克斯韦三种统计速率", "text": "最概然速率 $v_p={{\\sqrt{2RT/M}}}$，平均速率 $\\overline{v}={{\\sqrt{8RT/(\\pi M)}}}$，方均根速率 $v_{\\text{rms}}={{\\sqrt{3RT/M}}}$；三者大小顺序恒为 ${{v_p<\\overline{v}<v_{\\text{rms}}}}$，比例约 $1.41:1.60:1.73$。"}, {"id": "n28", "ch": "ch3", "tier": "高频易错", "title": "液体表面张力与表面能", "text": "表面张力方向沿液面且与分界线{{垂直}}，$F={{\\gamma L}}$；增大液面面积需做功 $\\Delta E={{\\gamma\\Delta S}}$。表面张力系数 $\\gamma$ 单位 $\\text{N/m}$ 等价于 $\\text{J/m}^2$。"}, {"id": "n29", "ch": "ch3", "tier": "核心必考", "title": "弯曲液面附加压强与肺泡", "text": "单一球形液面（液滴/水中气泡）附加压强 $\\Delta p={{\\frac{2\\gamma}{R}}}$，肥皂泡有内外两层膜为 ${{\\frac{4\\gamma}{R}}}$。两气泡连通时，半径小的泡压强{{高}}，气体从{{小泡流向大泡}}。肺泡表面活性物质降低 $\\gamma$ 防止小肺泡塌陷。"}, {"id": "n30", "ch": "ch3", "tier": "核心必考", "title": "毛细现象与薄壁应力（勘误）", "text": "毛细管液面上升高度 $h={{\\frac{2\\gamma\\cos\\theta}{\\rho g r}}}$（润湿 $\\theta<90^\\circ$ 上升）。薄壁拉普拉斯应力：球壳 $\\sigma={{\\frac{pr}{2h}}}$，圆柱形血管环向应力 $\\sigma_\\theta={{\\frac{pr}{h}}}$、轴向应力 $\\sigma_z=\\frac{pr}{2h}$。"}, {"id": "n31", "ch": "ch4", "tier": "核心必考", "title": "热力学第一定律符号规定", "text": "本书约定 $\\Delta U={{Q-W}}$，其中 $Q>0$ 为系统{{吸热}}，$W>0$ 为系统{{对外做功}}。循环过程中 $\\Delta U=0$，故净功等于净吸热 $W_{\\text{净}}=Q_1-Q_2$。"}, {"id": "n32", "ch": "ch4", "tier": "核心必考", "title": "四大准静态过程特征", "text": "等体：$W=0, Q=\\Delta U=\\nu C_V\\Delta T$；等压：$W=p\\Delta V=\\nu R\\Delta T, Q=\\nu C_p\\Delta T$（迈耶公式 $C_p-C_V={{R}}$）；等温：$\\Delta U=0, Q=W={{\\nu RT\\ln(V_2/V_1)}}$；绝热：$Q=0, pV^\\gamma=\\text{常量}$，$\\gamma={{C_p/C_V}}$。"}, {"id": "n33", "ch": "ch4", "tier": "高频易错", "title": "绝热线与等温线斜率对比", "text": "在 $p$-$V$ 图上过同一点的绝热线比等温线{{更陡}}，因为绝热线斜率是等温线斜率的 ${{\\gamma}}$ 倍（$\\gamma>1$）。绝热膨胀时气体温度{{降低}}。"}, {"id": "n34", "ch": "ch4", "tier": "核心必考", "title": "卡诺循环与热机可行性", "text": "卡诺热机效率 $\\eta={{1-T_2/T_1}}$（$T_1,T_2$ 必须用{{开尔文 K}}）。判断实际热机是否可行：若 $\\eta>1-T_2/T_1$ 则违背{{热力学第二定律}}，若 $\\eta\\le 1-T_2/T_1$ 且符合热一律则可行。制冷系数 $e=T_2/(T_1-T_2)$。"}, {"id": "n35", "ch": "ch4", "tier": "高频易错", "title": "熵与孤立系统熵增加原理", "text": "可逆过程熵变 $\\Delta S={{\\int \\frac{\\delta Q}{T}}}$；熵是{{状态函数}}，理想气体自由膨胀（绝热不可逆）与等温膨胀始末态相同时 $\\Delta S={{\\nu R\\ln(V_2/V_1)>0}}$。孤立系统一切自发过程总熵{{永不减小}}（$\\Delta S_{\\text{孤}}\\ge 0$）。"}, {"id": "n36", "ch": "ch5", "tier": "核心必考", "title": "高斯定理与典型场强", "text": "静电场高斯定理：$\\oint \\mathbf{E}\\cdot d\\mathbf{S}={{\\sum q_{\\text{内}}/\\varepsilon_0}}$。均匀带电球面内 $E={{0}}$，外 $E=\\frac{Q}{4\\pi\\varepsilon_0 r^2}$；无限大均匀带电平面两侧 $E={{\\sigma/(2\\varepsilon_0)}}$；无限长带电直线外 $E=\\frac{\\lambda}{2\\pi\\varepsilon_0 r}$。"}, {"id": "n37", "ch": "ch5", "tier": "高频易错", "title": "均匀带电球体内部电势（勘误）", "text": "半径 $R$、带电量 $Q$ 的均匀带电绝缘球体，球内（$r<R$）场强 $E=\\frac{Qr}{4\\pi\\varepsilon_0 R^3}$，内部电势 $V(r)={{\\frac{Q(3R^2-r^2)}{8\\pi\\varepsilon_0 R^3}}}$；球心电势是球面电势的{{1.5倍}}。"}, {"id": "n38", "ch": "ch5", "tier": "核心必考", "title": "电势与场强关系及环路定理", "text": "静电场是保守场，环路定理 $\\oint \\mathbf{E}\\cdot d\\mathbf{l}={{0}}$。场强指向电势{{降低最快}}的方向，满足 $E_x={{-\\frac{\\partial V}{\\partial x}}}$；在等势面上移动电荷，静电力做功为{{0}}。"}, {"id": "n39", "ch": "ch5", "tier": "核心必考", "title": "电偶极子场强与电势", "text": "电偶极矩 $\\mathbf{p}=q\\mathbf{l}$（从负指向正）。远场（$r\\gg l$）电势 $V={{\\frac{p\\cos\\theta}{4\\pi\\varepsilon_0 r^2}}}$：中垂线（$\\theta=90^\\circ$）处电势为{{0}}，轴线上场强大小是中垂线同距离处的{{2倍}}。"}, {"id": "n40", "ch": "ch5", "tier": "高频易错", "title": "导体静电平衡与静电屏蔽", "text": "处于静电平衡的导体内部场强处处为{{0}}，整个导体是{{等势体}}，净电荷只分布在{{外表面}}（曲率越大电荷面密度越大）。空腔内无电荷时，空腔表面无电荷，可实现静电屏蔽。"}, {"id": "n41", "ch": "ch5", "tier": "核心必考", "title": "电介质极化、电容器与电场能", "text": "各向同性介质中 $E={{E_0/\\varepsilon_r}}$，$\\mathbf{D}=\\varepsilon_0\\varepsilon_r\\mathbf{E}$。电容器插入电介质（$C$ 增大为 $\\varepsilon_r C_0$）：接电源时{{$U$ 不变}}、$Q$ 增大、$W$ 增大；断开电源时{{$Q$ 不变}}、$U$ 减小、$W$ 减小。电场能量密度 $w={{\\frac{1}{2}\\varepsilon E^2}}$。"}, {"id": "n42", "ch": "ch6", "tier": "核心必考", "title": "毕奥-萨伐尔定律常用结论", "text": "无限长直导线外 $B={{\\frac{\\mu_0 I}{2\\pi r}}}$；圆心角为 $\\theta$ 的载流圆弧在圆心处 $B={{\\frac{\\mu_0 I\\theta}{4\\pi R}}}$（整圆 $\\frac{\\mu_0 I}{2R}$）；直导线{{延长线}}经过的点产生磁感应强度为{{0}}。"}, {"id": "n43", "ch": "ch6", "tier": "核心必考", "title": "安培环路定理与变电流密度", "text": "磁场高斯定理 $\\oint \\mathbf{B}\\cdot d\\mathbf{S}={{0}}$（无磁单极子）；安培环路定理 $\\oint \\mathbf{B}\\cdot d\\mathbf{l}={{\\mu_0 \\sum I_{\\text{内}}}}$。遇非均匀电流密度 $J(r)$ 时，需用积分 $I_{\\text{内}}={{\\int_0^r J(r')\\cdot 2\\pi r'\\,dr'}}$ 计算。"}, {"id": "n44", "ch": "ch6", "tier": "核心必考", "title": "洛伦兹力、质谱仪与速度选择器", "text": "洛伦兹力永远与速度垂直，{{不做功}}。带电粒子垂直进入匀强磁场做圆周运动，半径 $R={{\\frac{mv}{qB}}}$，周期 $T={{\\frac{2\\pi m}{qB}}}$（与速率{{无关}}）。速度选择器要求 $v={{E/B}}$，质谱仪据此按荷质比分离同位素。"}, {"id": "n45", "ch": "ch6", "tier": "高频易错", "title": "磁介质分类与超导迈斯纳效应", "text": "顺磁质 $\\mu_r>1$（略大，如氧气、铝）；抗磁质 $\\mu_r<1$（略小，如水、铜）；铁磁质 $\\mu_r\\gg 1$（如铁、钴、镍，有磁滞）。超导体临界温度下电阻为 0 且具有{{完全抗磁性（迈斯纳效应）}}。"}, {"id": "n46", "ch": "ch6", "tier": "核心必考", "title": "法拉第定律与楞次定律", "text": "感应电动势 $\\mathcal{E}={{-N\\frac{d\\Phi}{dt}}}$。楞次定律三步法：原磁场方向$\\to$磁通量增减$\\to$感应电流磁场总是{{阻碍}}原磁通量的变化（增反减同）。"}, {"id": "n47", "ch": "ch6", "tier": "高频易错", "title": "动生电动势与感生电动势", "text": "动生电动势由{{洛伦兹力}}的非静电力提供，$\\mathcal{E}=\\int (\\mathbf{v}\\times\\mathbf{B})\\cdot d\\mathbf{l}$；感生电动势由{{变化磁场激起的涡旋电场}}提供，感生电场线是闭合曲线，属于{{非保守场}}（$\\oint \\mathbf{E}_i\\cdot d\\mathbf{l}\\ne 0$）。"}, {"id": "n48", "ch": "ch6", "tier": "核心必考", "title": "自感与磁场能量密度", "text": "自感电动势 $\\mathcal{E}_L=-L\\frac{dI}{dt}$，螺线管自感 $L=\\mu_0 n^2 V$。电感储能 $W_m={{\\frac{1}{2}LI^2}}$，磁场能量密度 $w_m={{\\frac{B^2}{2\\mu_0}}}$（对比电场 $w_e=\\frac{1}{2}\\varepsilon E^2$）。"}, {"id": "n49", "ch": "ch9", "tier": "核心必考", "title": "声强、声压与声强级", "text": "声强 $I={{\\frac{p_m^2}{2\\rho u}}}$，声强级 $L={{10\\lg(I/I_0)}}$（基准 $I_0=10^{-12}\\text{ W/m}^2$，痛阈 $120\\text{ dB}$）。$n$ 个相同独立声源同时发声，总声强级增加 ${{10\\lg n}}$（2 个约 $+3\\text{ dB}$，10 个 $+10\\text{ dB}$）。"}, {"id": "n50", "ch": "ch9", "tier": "核心必考", "title": "声波多普勒效应", "text": "接收频率 $\\nu'={{\\frac{u\\pm v_o}{u\\mp v_s}\\nu}}$。口诀：{{观察者靠近分子加，声源靠近分母减}}。远离时取相反符号；医用超声血流仪测血细胞多普勒频移属于“双倍频移”（声波往返两次）。"}, {"id": "n51", "ch": "ch9", "tier": "高频易错", "title": "声阻抗与超声耦合剂", "text": "特性声阻抗 $Z={{\\rho u}}$。两种介质声阻抗相差越大，界面反射越强；人体皮肤与空气声阻抗差异极大，涂抹{{超声耦合剂}}（声阻抗接近软组织）可排除空气、减少反射、增强透射成像。"}, {"id": "n52", "ch": "ch9", "tier": "高频易错", "title": "超声频率与分辨力", "text": "超声波频率 $>20\\text{ kHz}$，次声波 $<20\\text{ Hz}$。超声最小分辨尺寸约 $d\\approx{{\\lambda/2}}$；提高频率可缩短波长、提高{{分辨力}}，但组织吸收衰减加剧、{{穿透深度}}下降。"}, {"id": "n53", "ch": "ch10", "tier": "核心必考", "title": "杨氏双缝干涉与插介质片", "text": "光程 $L={{nr}}$。杨氏双缝相邻明/暗条纹间距 $\\Delta x={{\\frac{D\\lambda}{d}}}$。若在其中一缝后插入厚 $t$、折射率 $n$ 的薄片，光程增加 $(n-1)t$，中央明纹向{{插片一侧}}移动 $N={{\\frac{(n-1)t}{\\lambda}}}$ 个条纹间距。"}, {"id": "n54", "ch": "ch10", "tier": "高频易错", "title": "薄膜干涉与半波损失（勘误）", "text": "光从低折射率射向高折射率反射时产生{{半波损失（附加光程差 $\\lambda/2$）}}。增透膜若满足 $n_1<n_2<n_3$（如空气$\\to$膜$\\to$玻璃），上下两界面均发生半波损失而{{抵消}}，最小厚度 $e_{\\min}={{\\frac{\\lambda}{4n_2}}}$；仅当 $n_2$ 最大或最小时才净剩一次半波损失，$e_{\\min}={{\\frac{\\lambda}{2n_2}}}$。"}, {"id": "n55", "ch": "ch10", "tier": "核心必考", "title": "单缝衍射与半波带法", "text": "基于惠更斯-菲涅尔原理，将单缝波阵面按光程差 $\\lambda/2$ 分割为半波带：含偶数个半波带成暗纹，满足 $a\\sin\\theta={{\\pm k\\lambda}}$（$k=1,2,3\\dots$）。中央明纹宽 $\\Delta x_0={{\\frac{2D\\lambda}{a}}}$，是其他各级明纹宽度的{{2倍}}。"}, {"id": "n56", "ch": "ch10", "tier": "核心必考", "title": "光栅方程、缺级与瑞利判据", "text": "光栅方程 $d\\sin\\theta={{k\\lambda}}$（$d=a+b$）；当 ${{d/a=k/k'}}$（整数比）时，第 $k$ 级主极大因落在单缝暗纹处而{{缺级}}。圆孔衍射瑞利判据：最小分辨角 $\\theta_{\\min}={{\\frac{1.22\\lambda}{D}}}$（注意统一单位为米）。"}, {"id": "n57", "ch": "ch10", "tier": "核心必考", "title": "偏振、马吕斯与布儒斯特定律", "text": "自然光通过第一块偏振片光强变为 ${{\\frac{1}{2}I_0}}$；线偏振光通过检偏器遵循马吕斯定律 $I={{I_1\\cos^2\\alpha}}$。当入射角满足布儒斯特定律 $\\tan i_0={{n_2/n_1}}$ 时，反射光为{{完全线偏振光}}，且反射光线与折射光线{{相互垂直}}。"}, {"id": "n58", "ch": "legacy", "tier": "旧真题防漏", "title": "稳恒电流密度与串联场强", "text": "欧姆定律微分形式 $j={{\\sigma E}}$（$\\sigma=1/\\rho$ 为电导率）。等粗铜线与铝线串联时电流密度 $j$ 相同，因此内部场强之比 $E_{\\text{铜}}/E_{\\text{铝}}={{\\rho_{\\text{铜}}/\\rho_{\\text{铝}}}}$。"}, {"id": "n59", "ch": "legacy", "tier": "旧真题防漏", "title": "霍尔效应与载流子判别", "text": "载流薄片置于垂直磁场中产生霍尔电压 $U_H={{\\frac{IB}{nqd}}}$（$d$ 为沿磁场方向厚度）。用左手定则判洛伦兹力偏转方向：金属导体为{{负电子}}导电，偏转聚集侧电势低；p型半导体为空穴（正电荷）导电，偏转侧电势高。"}, {"id": "n60", "ch": "legacy", "tier": "旧真题防漏", "title": "麦克斯韦位移电流假说", "text": "电容器极板间虽无传导电流，但存在变化的电场，麦克斯韦定义位移电流 $I_d={{\\varepsilon_0\\frac{d\\Phi_E}{dt}}}$，将安培环路定理推广为全电流形式：$\\oint\\mathbf{B}\\cdot d\\mathbf{l}=\\mu_0(I_{\\text{传}}+I_d)$，表明变化电场也能激发磁场。"}];
+const FLASHCARDS = [{"id": "f1", "ch": "ch1a", "q": "质点做匀速率圆周运动，加速度为 0 吗？切向与法向加速度各是多少？", "a": "不为 0！速率不变只说明 $a_t=dv/dt=0$，但速度方向时刻改变，法向加速度 $a_n=v^2/R$ 指向圆心。"}, {"id": "f2", "ch": "ch1a", "q": "判断：只要合外力对系统不做功，系统机械能就一定守恒。", "a": "错！还必须要求系统内部没有非保守力（如滑动摩擦力）做功，即 $W_{\\text{外}}+W_{\\text{非保内}}=0$。"}, {"id": "f3", "ch": "ch1a", "q": "炸弹在空中炸裂，总动量和总动能分别怎么变？", "a": "爆炸瞬间内力远大于重力，总动量近似守恒；但化学能转化为动能，总动能显著增加，机械能不守恒。"}, {"id": "f4", "ch": "ch1b", "q": "【勘误】均质细杆绕端点从水平静止下摆到竖直，末端线速度是多少？轻杆挂质点呢？", "a": "均质细杆：$v=\\sqrt{3gL}$（$\\omega=\\sqrt{3g/L}$）；轻杆挂质点：$v=\\sqrt{2gL}$（$\\omega=\\sqrt{2g/L}$）。切勿混用！"}, {"id": "f5", "ch": "ch1b", "q": "花样滑冰运动员收拢手臂后转动变快，角动量 $L$ 和转动动能 $E_k$ 怎么变？", "a": "合外力矩为 0，角动量 $L=J\\omega$ 守恒；转动惯量 $J$ 减小导致 $\\omega$ 增大，由 $E_k=L^2/(2J)$ 知动能增大（肌肉内力做正功）。"}, {"id": "f6", "ch": "ch1b", "q": "【撞车符号】字母 $J$ 在力学和电学里分别代表什么物理量？", "a": "在刚体力学中 $J$ 是转动惯量（$\\text{kg}\\cdot\\text{m}^2$）；在电学中 $j$ 或 $J$ 是电流密度（$\\text{A/m}^2$）。"}, {"id": "f7", "ch": "ch1b", "q": "把一根铜丝拉长一倍、截面积减半，杨氏模量 $E$ 变不变？", "a": "不变！杨氏模量 $E=\\sigma/\\varepsilon$ 是材料的固有属性，与试件长度、粗细无关。"}, {"id": "f8", "ch": "ch2", "q": "血压测量或血管狭窄处，理想流体速度增大时静态压强怎么变？", "a": "水平管中由伯努利方程 $p+\\frac{1}{2}\\rho v^2=\\text{常量}$，流速增大处静压强必然减小（文丘里效应）。"}, {"id": "f9", "ch": "ch2", "q": "【医学接口】动脉粥样硬化使血管内半径缩小为原来的 80%，维持相同血流量需心压差增加几倍？", "a": "由泊肃叶公式 $R_f\\propto r^{-4}$，新流阻为 $0.8^{-4}\\approx 2.44$ 倍，压差需增大为约 $2.44$ 倍（增加约 144%）。"}, {"id": "f10", "ch": "ch2", "q": "常温水虹吸管的最高点能不能超过 12 m？为什么？", "a": "不能！1 标准大气压最多支持 $h=p_0/(\\rho g)\\approx 10.3\\text{ m}$ 水柱，超过则水柱在顶端汽化断开。"}, {"id": "f11", "ch": "ch2", "q": "泊肃叶公式成立的两个核心前提是什么？", "a": "必须是牛顿流体（粘度 $\\eta$ 为常数），且在刚性圆管内作定常层流（片流）。"}, {"id": "f12", "ch": "ch8", "q": "简谐振动 $t=0$ 时质点在 $x=+A/2$ 且向负方向运动，初相 $\\varphi_0$ 是多少？", "a": "用旋转矢量法：投影在正半轴且向 $-x$ 走，矢量在第一象限，故 $\\varphi_0=+\\pi/3$。"}, {"id": "f13", "ch": "ch8", "q": "波源频率 $256\\text{ Hz}$ 和 $260\\text{ Hz}$ 叠加，听到拍的频率是多少？合成振动本身频率是多少？", "a": "拍频 $\\nu_{\\text{拍}}=|260-256|=4\\text{ Hz}$；合成振动本身的高频载体频率为平均值 $258\\text{ Hz}$。"}, {"id": "f14", "ch": "ch8", "q": "判断波函数 $y=0.02\\cos(10\\pi t+2\\pi x)$ 的传播方向和波速。", "a": "$t$ 与 $x$ 前符号相同（同为正），沿 $-x$ 方向传播；波速 $u=\\omega/k=10\\pi/(2\\pi)=5\\text{ m/s}$。"}, {"id": "f15", "ch": "ch8", "q": "驻波中，同一波腹与波节之间的所有质点振动相位关系如何？相邻两波腹间呢？", "a": "同一个半波段（两相邻波节之间）所有质点同相位；越过波节后的相邻段之间相位相反（差 $\\pi$）。"}, {"id": "f16", "ch": "ch8", "q": "【撞车符号】$\\omega$ 和 $\\nu$ 有什么区别？分别叫什么？", "a": "$\\omega$ 是角频率（$\\text{rad/s}$），$\\nu$ 是频率（$\\text{Hz}$），满足 $\\omega=2\\pi\\nu$。"}, {"id": "f17", "ch": "ch3", "q": "相同温度下，氢气和氧气分子的平均平动动能谁大？方均根速率谁大？", "a": "平均平动动能均为 $\\frac{3}{2}kT$，一样大！但氢气摩尔质量 $M$ 小，方均根速率 $v_{\\text{rms}}=\\sqrt{3RT/M}$ 更大。"}, {"id": "f18", "ch": "ch3", "q": "麦克斯韦速率分布曲线温度升高时，峰值怎么移动？曲线下面积怎么变？", "a": "峰值向右移动且变矮（分布更宽）；但曲线下总面积恒等于 1（归一化条件），保持不变。"}, {"id": "f19", "ch": "ch3", "q": "两个大小不同的肥皂泡通过细管连通，哪个泡会变大？为什么？", "a": "大泡会变大、小泡会缩小！因为附加压强 $\\Delta p=4\\gamma/R$，小泡压强大于大泡，气体被压向大泡。"}, {"id": "f20", "ch": "ch3", "q": "【勘误】肺泡（近似球壳）和主动脉（薄壁圆管）的拉普拉斯壁应力公式一样吗？", "a": "不一样！球壳壁应力 $\\sigma=pr/(2h)$；圆柱形血管环向应力 $\\sigma_\\theta=pr/h$（是轴向应力的 2 倍），轴向应力 $\\sigma_z=pr/(2h)$。"}, {"id": "f21", "ch": "ch3", "q": "【撞车符号】符号 $\\gamma$ 在流体/分子物理和热力学里各代表什么？", "a": "在分子物理/表面现象中 $\\gamma$ 是表面张力系数（$\\text{N/m}$）；在热力学中 $\\gamma=C_p/C_V$ 是绝热指数（无量纲）。"}, {"id": "f22", "ch": "ch4", "q": "理想气体从同一初态出发，经等温膨胀和绝热膨胀到达同一末体积，谁做的功多？末温谁高？", "a": "绝热线更陡位于等温线下方，故等温膨胀围成面积更大，做功更多；绝热膨胀内能减少，末温更低。"}, {"id": "f23", "ch": "ch4", "q": "理想气体向真空自由膨胀，温度、内能、做功、热量、熵各怎么变？", "a": "$W=0, Q=0, \\Delta U=0, \\Delta T=0$（不对外做功不吸热）；但属于不可逆过程，熵增加 $\\Delta S=\\nu R\\ln(V_2/V_1)>0$。"}, {"id": "f24", "ch": "ch4", "q": "某热机从 $127^\\circ\\text{C}$ 热源吸热，向 $27^\\circ\\text{C}$ 冷源放热，最大可能效率是 $1-27/127$ 吗？", "a": "错！必须换成开尔文：$T_1=400\\text{ K}, T_2=300\\text{ K}$，最大卡诺效率为 $1-300/400=25\\%$。"}, {"id": "f25", "ch": "ch4", "q": "孤立系统内发生的不可逆过程，总熵怎么变？局部系统熵能不能减小？", "a": "孤立系统总熵必增大（$\\Delta S_{\\text{孤}}>0$）；但非孤立的局部子系统（如冰箱内水结冰）熵可以减小，代价是环境熵增加更多。"}, {"id": "f26", "ch": "ch5", "q": "【勘误】半径 $0.1\\text{ m}$ 带电 $10^{-8}\\text{ C}$ 的均匀绝缘球体，内部 $r=0.05\\text{ m}$ 处电势是多少？", "a": "用 $V=\\frac{Q(3R^2-r^2)}{8\\pi\\varepsilon_0 R^3}=\\frac{9\\times 10^9\\times 10^{-8}\\times(0.03-0.0025)}{2\\times 0.001}=1237.5\\text{ V}\\approx 1.24\\times 10^3\\text{ V}$。绝不是 $1.24\\times 10^2\\text{ V}$！"}, {"id": "f27", "ch": "ch5", "q": "静电平衡的空心导体球壳内部场强为 0，那么内部电势一定为 0 吗？", "a": "不一定！场强为 0 只说明电势处处相等（等势体），等于球壳表面电势，只有接地或壳外无净电荷且无穷远为零时才为 0。"}, {"id": "f28", "ch": "ch5", "q": "平行板电容器充电后断开电源，再插入相对介电常数 $\\varepsilon_r=4$ 的玻璃板，场强、电压、储能怎么变？", "a": "断开电源电荷 $Q$ 不变，$C$ 变为 4 倍，所以 $U=Q/C$ 变为 $1/4$，$E=U/d$ 变为 $1/4$，储能 $W=Q^2/(2C)$ 变为 $1/4$（静电力拉入介质做正功）。"}, {"id": "f29", "ch": "ch5", "q": "【撞车符号】字母 $E$ 在力学和电磁学里分别代表什么？", "a": "力学中 $E$ 是杨氏模量（$\\text{Pa}$）或能量（$\\text{J}$）；电磁学中 $E$ 是电场强度（$\\text{V/m}$ 或 $\\text{N/C}$）或电动势（常用 $\\mathcal{E}$）。"}, {"id": "f30", "ch": "ch6", "q": "一束带电粒子垂直飞入匀强磁场，速度提高一倍，圆周运动半径 $R$ 和周期 $T$ 各怎么变？", "a": "半径 $R=mv/(qB)$ 变为 2 倍；周期 $T=2\\pi m/(qB)$ 与速率无关，保持不变！"}, {"id": "f31", "ch": "ch6", "q": "磁场对运动电荷做的功和磁力对载流导线做的功一样吗？", "a": "洛伦兹力永远与电荷瞬时速度垂直，对运动电荷绝不做功；宏观上安培力能对运动导线做功（实质是电源电能提供能量）。"}, {"id": "f32", "ch": "ch6", "q": "静电场的环路积分与感生电场的环路积分有什么本质区别？", "a": "静电场保守：$\\oint \\mathbf{E}\\cdot d\\mathbf{l}=0$；感生（涡旋）电场非保守：$\\oint \\mathbf{E}_i\\cdot d\\mathbf{l}=-\\frac{d\\Phi_B}{dt}\\ne 0$，不能定义电势。"}, {"id": "f33", "ch": "ch6", "q": "顺磁质、抗磁质、铁磁质中，氧气属于哪一类？超导体呢？", "a": "氧气是顺磁质（$\\mu_r>1$）；水、铜是抗磁质；超导体在超导态表现出完全抗磁性（迈斯纳效应，$B_{\\text{内}}=0$）。"}, {"id": "f34", "ch": "ch9", "q": "两台完全相同的机器各产生 $60\\text{ dB}$ 噪声，同时开动时总声强级是 $120\\text{ dB}$ 吗？", "a": "错！声强级是对数标度，声强加倍仅增加 $10\\lg 2\\approx 3.0\\text{ dB}$，总声强级约为 $63\\text{ dB}$。"}, {"id": "f35", "ch": "ch9", "q": "救护车鸣笛向静止站立的你驶来，听到频率怎么变？用哪个符号？", "a": "声源靠近观察者，分母取减号：$\\nu'=\\frac{u}{u-v_s}\\nu$，频率升高。"}, {"id": "f36", "ch": "ch10", "q": "【勘误】空气($1.0$)$\\to$氟化镁增透膜($1.38$)$\\to$玻璃($1.5$)，最小增透膜厚度是 $\\frac{\\lambda}{4n}$ 还是 $\\frac{\\lambda}{2n}$？", "a": "$1.0<1.38<1.5$，上下界面都发生半波损失而抵消！$\\delta=2ne=\\lambda/2\\implies e_{\\min}=\\frac{\\lambda}{4n}$。仅当 $n_2$ 最大或最小时才是 $\\frac{\\lambda}{2n}$。"}, {"id": "f37", "ch": "ch10", "q": "杨氏双缝干涉中，若在上缝后覆盖一块透明玻璃片，中央明纹向哪个方向移动？", "a": "向上方（插片一侧）移动，因为光线经过玻璃片光程变大，等光程点必须向几何路程较短的上缝一侧偏移。"}, {"id": "f38", "ch": "ch10", "q": "单缝衍射中央明纹宽度与其他明纹宽度有什么关系？", "a": "中央明纹宽度 $\\Delta x_0=2D\\lambda/a$，恰好是其他各级明纹宽度（$D\\lambda/a$）的 2 倍。"}, {"id": "f39", "ch": "ch10", "q": "光栅常数 $d=3a$ 时，哪些级次的主极大出现缺级？", "a": "缺级条件 $k=(d/a)k'=3k'$，故 $k=\\pm 3, \\pm 6, \\pm 9\\dots$ 级缺级。"}, {"id": "f40", "ch": "legacy", "q": "【旧真题防漏】判断金属导体霍尔电压正负极性与电流密度关系的易错点？", "a": "金属载流子是负电子（定向速度与电流 $I$ 方向相反），用左手定则判其受力偏转方向，电子聚集面电势较低。电流密度 $j=\\sigma E$，串联细处 $j$ 大场强也大。"}];
+const TEMPLATES = [{"id": "t1", "ch": "ch1a", "title": "母题1：微积分运动学与变力做功/动量守恒", "signal": "题目给出 $a(t)$、$v(t)$、$x(t)$ 或变力 $F(x)$，或涉及碰撞/爆炸/质心位移。", "steps": ["识别变量关系：已知 $a(t)$ 求 $v(t), x(t)$ 用 $\\int a\\,dt$；已知 $a(x)$ 用 $a=v\\frac{dv}{dx}$ 分离变量积分。", "求变力功：$W=\\int_{x_1}^{x_2} F(x)\\,dx$，再用动能定理 $W=\\frac{1}{2}mv_2^2-\\frac{1}{2}mv_1^2$。", "检查系统守恒：有无外力冲量（判动量）？有无非保守力做功（判机械能）？", "代入初值与单位核验（注意矢量方向正负号）。"], "pitfall": "忘记加积分初值 $v_0, x_0$；误把非弹性碰撞当作机械能守恒。", "example": "例：质量 $m=2.0\\text{ kg}$ 质点初速为 0，在变力 $F(x)=(6x+4)\\text{ N}$ 作用下从 $x=0$ 移至 $x=2.0\\text{ m}$。求末速度。", "solution": "功 $W=\\int_0^2 (6x+4)\\,dx = [3x^2+4x]_0^2 = 12+8 = 20\\text{ J}$。由动能定理 $\\frac{1}{2}mv^2=W\\implies v=\\sqrt{2\\times 20/2}=\\sqrt{20}\\approx 4.47\\text{ m/s}$。"}, {"id": "t2", "ch": "ch1b", "title": "母题2：刚体定轴转动（联立牛顿定律 & 角动量守恒）", "signal": "出现圆盘挂重物、滑轮绳子、转盘上人走动、细杆绕端点下摆或碰撞。", "steps": ["判断类型：受恒力矩加速用 $M=J\\alpha$；无外力矩或瞬间碰撞用 $J_1\\omega_1=J_2\\omega_2$。", "画受力图列方程：重物 $mg-T=ma$，圆盘 $TR=J\\alpha$，运动学约束 $a=R\\alpha$。", "正确写转动惯量：圆盘 $\\frac{1}{2}MR^2$，细杆绕端 $\\frac{1}{3}mL^2$，附加质点 $+mr^2$。", "检查是否要求能量变化：$\\Delta E_k=\\frac{1}{2}J_2\\omega_2^2-\\frac{1}{2}J_1\\omega_1^2$。"], "pitfall": "绕线轮张力 $T$ 绝不等于重物重力 $mg$；细杆下摆误用质点公式 $\\sqrt{2g/L}$。", "example": "例：均质圆盘 $M=4.0\\text{ kg}, R=0.20\\text{ m}$ 绕中心轴无摩擦转动，绳端挂 $m=2.0\\text{ kg}$ 重物（取 $g=10\\text{ m/s}^2$）。求重物下落加速度。", "solution": "$J=\\frac{1}{2}MR^2$。联立 $mg-T=ma$、$TR=J(a/R)=\\frac{1}{2}MaR\\implies T=\\frac{1}{2}Ma$。相加得 $mg=(m+\\frac{1}{2}M)a\\implies a=\\frac{2\\times 10}{2+2}=5.0\\text{ m/s}^2$，张力 $T=10\\text{ N}$。"}, {"id": "t3", "ch": "ch2", "title": "母题3：伯努利方程与泊肃叶血管流阻计算", "signal": "题目出现管道变径、流速/压强差、小孔射流、血管狭窄/流量变化或粘度 $\\eta$。", "steps": ["先判流体类型：理想流体（无 $\\eta$）走连续性+伯努利；粘性流体（有 $\\eta$、求流量/压差）走泊肃叶。", "理想流体：$v_1 S_1=v_2 S_2$，再写 $p_1+\\frac{1}{2}\\rho v_1^2+\\rho gh_1=p_2+\\frac{1}{2}\\rho v_2^2+\\rho gh_2$。", "粘性圆管：$Q=\\frac{\\pi r^4\\Delta p}{8\\eta L}$，流阻 $R_f=\\frac{8\\eta L}{\\pi r^4}$。", "严核单位：半径、长度统一换算为 $\\text{m}$，密度用 $\\text{kg/m}^3$，压强用 $\\text{Pa}$。"], "pitfall": "把管径 $d$ 当半径 $r$ 代入四次方；忽略 $r$ 由 $\\text{cm}$ 换 $\\text{m}$。", "example": "例：水平管处 $S_1=20\\text{ cm}^2, v_1=1.0\\text{ m/s}, p_1=1.5\\times 10^5\\text{ Pa}$，缩至 $S_2=10\\text{ cm}^2$（水 $\\rho=1000\\text{ kg/m}^3$）。求 $p_2$。", "solution": "$v_2=\\frac{S_1}{S_2}v_1=2.0\\text{ m/s}$。$p_2=p_1+\\frac{1}{2}\\rho(v_1^2-v_2^2)=1.5\\times 10^5+500\\times(1-4)=1.485\\times 10^5\\text{ Pa}$。"}, {"id": "t4", "ch": "ch8", "title": "母题4：简谐振动方程、波函数与驻波综合", "signal": "给出 $x(t)$ 初态求方程、已知某点振动求波函数、求两点相位差或驻波波节位置。", "steps": ["振动方程三要素：振幅 $A$、角频率 $\\omega=2\\pi/T$、初相 $\\varphi_0$（画旋转矢量图定位象限）。", "写波函数：沿 $+x$ 传播用 $t-x/u$，沿 $-x$ 用 $t+x/u$，将已知点坐标替换 $x$。", "求相位差：同一点不同时刻 $\\Delta\\varphi=\\omega\\Delta t$；同一时刻不同点 $\\Delta\\varphi=2\\pi\\Delta x/\\lambda$。", "驻波：相邻波节/波腹距离 $\\lambda/2$，相邻波腹与波节距离 $\\lambda/4$。"], "pitfall": "把波速 $u$ 和质点振动速度 $v=\\partial y/\\partial t$ 混淆；写波函数弄反传播方向正负号。", "example": "例：简谐波沿 $+x$ 传播，$A=0.05\\text{ m}, T=0.5\\text{ s}, \\lambda=2.0\\text{ m}$，原点处 $t=0$ 时 $y=0$ 且向 $+y$ 运动。求波函数及 $x=0.5\\text{ m}$ 处与原点的相位差。", "solution": "$\\omega=2\\pi/T=4\\pi\\text{ rad/s}$，$u=\\lambda/T=4.0\\text{ m/s}$。原点 $t=0$ 在 0 向 $+y$，旋转矢量在负 $y$ 轴，初相 $\\varphi_0=-\\pi/2$。波函数 $y=0.05\\cos(4\\pi t-\\pi x-\\pi/2)\\text{ m}$。相位差 $\\Delta\\varphi=2\\pi(0.5)/2.0=\\pi/2$。"}, {"id": "t5", "ch": "ch4", "title": "母题5：理想气体循环（$Q, W, \\Delta U, \\eta$）与熵变", "signal": "给出 $p$-$V$ 或 $T$-$V$ 循环图（含等体、等压、等温、绝热过程）或问热机效率/熵变。", "steps": ["识别气体自由度 $i$（单原子 3、双原子 5），锁定 $C_V=\\frac{i}{2}R, C_p=C_V+R$。", "逐段列表算 $\\Delta U, W, Q$：所有段 $\\Delta U=\\nu C_V\\Delta T$；吸热段 $Q>0$ 加总得 $Q_1$。", "算效率：$\\eta=W_{\\text{净}}/Q_1=1-|Q_2|/Q_1$，并与卡诺上限 $1-T_{\\min}/T_{\\max}$ 比较自检。", "算熵变：用任意连接初末态的可逆路径积分 $\\Delta S=\\nu C_V\\ln\\frac{T_2}{T_1}+\\nu R\\ln\\frac{V_2}{V_1}$。"], "pitfall": "把放热过程误计入总吸热 $Q_1$；温度没换算成开尔文 K。", "example": "例：$1.0\\text{ mol}$ 单原子气体由 $300\\text{ K}$ 等压膨胀至体积加倍（$V_2=2V_1$）。求 $W, \\Delta U, Q$（$R=8.31\\text{ J/(mol}\\cdot\\text{K)}$）。", "solution": "等压 $T_2=600\\text{ K}, \\Delta T=300\\text{ K}$。$W=\\nu R\\Delta T=8.31\\times 300=2493\\text{ J}$；$\\Delta U=\\frac{3}{2}\\nu R\\Delta T=3739.5\\text{ J}$；$Q=\\Delta U+W=6232.5\\text{ J}$。"}, {"id": "t6", "ch": "ch5", "title": "母题6：高斯定理分段求 $E(r)$ 与积分求 $V(r)$", "signal": "题目给出球对称（均匀带电球体、球壳、同心导体球壳）或柱对称电荷分布。", "steps": ["按电荷分布半径边界分段（例如 $r<R_1$, $R_1<r<R_2$, $r>R_2$）。", "每段选同心球面（或同轴圆柱面）作高斯面，算面内净电荷 $q_{\\text{内}}$，得 $E(r)=\\frac{q_{\\text{内}}}{4\\pi\\varepsilon_0 r^2}$。", "从无穷远（$V(\\infty)=0$）向内逐段积分：$V(r)=\\int_r^\\infty E(r')\\,dr'$。", "利用边界连续性验算：若内部电势比外边界还低（正电荷），必有计算错误！"], "pitfall": "均匀带电球体内部误代 $q_{\\text{内}}=Q$；忘在边界处累加外层电势积分。", "example": "例：半径 $R=0.10\\text{ m}$ 均匀带电绝缘球体 $Q=1.0\\times 10^{-8}\\text{ C}$（$k=9.0\\times 10^9$），求 $r=0.05\\text{ m}$ 和 $r=0.20\\text{ m}$ 处电势。", "solution": "球外 $r=0.20\\text{ m}$：$V=\\frac{kQ}{r}=\\frac{90}{0.20}=450\\text{ V}$。球内 $r=0.05\\text{ m}$：$V=\\frac{kQ(3R^2-r^2)}{2R^3}=\\frac{90\\times(0.03-0.0025)}{0.002}=1237.5\\text{ V}$。"}, {"id": "t7", "ch": "ch6", "title": "母题7：毕奥-萨伐尔叠加与变电流密度安培环路", "signal": "给出“直导线+圆弧”组合载流回路求圆心 $B$，或给出 $J(r)$ 实心圆柱求内外 $B(r)$。", "steps": ["组合回路：拆分成直段与圆弧段；凡延长线过圆心的直段贡献为 0；半无限长直导线在端点垂距 $R$ 处 $B=\\frac{\\mu_0 I}{4\\pi R}$。", "用右手螺旋定则标明每段在圆心处方向（垂直纸面向里或向外），再代数相加。", "变电流密度：选半径 $r$ 的同轴圆作环路，先积分 $I_{\\text{内}}=\\int_0^r J(r')2\\pi r'\\,dr'$。", "由 $B(2\\pi r)=\\mu_0 I_{\\text{内}}$ 解出 $B(r)$，检查边界 $r=R$ 处内外公式值是否相等。"], "pitfall": "把 $I_{\\text{内}}$ 错写成 $J(r)\\pi r^2$（仅当 $J$ 为常量才成立）；忽略各段磁场方向相反。", "example": "例：半径 $R$ 圆柱通有 $J(r)=cr$（$c$ 为常数）的轴向电流。求 $r<R$ 处 $B(r)$。", "solution": "$I_{\\text{内}}=\\int_0^r c r'(2\\pi r')\\,dr'=\\frac{2\\pi c r^3}{3}$。由安培环路定理 $B\\cdot 2\\pi r=\\mu_0 I_{\\text{内}}\\implies B(r)=\\frac{\\mu_0 c r^2}{3}$。"}, {"id": "t8", "ch": "ch6", "title": "母题8：法拉第电磁感应（动生/感生）与质谱仪", "signal": "出现金属棒切割磁感线、随时间变化磁场 $B(t)$、或粒子进入速度选择器与偏转磁场。", "steps": ["动生直棒：若匀速垂直切割，$\\mathcal{E}=BLv$；若绕端轴旋转，$\\mathcal{E}=\\frac{1}{2}B\\omega L^2$。", "感生回路：先算 $\\Phi(t)=B(t)S\\cos\\theta$，再求导 $\\mathcal{E}=|-N\\frac{d\\Phi}{dt}|$，感应电流 $I=\\mathcal{E}/R$。", "楞次定律判方向：确定原磁场方向与增减趋势，取阻碍方向用右手定则定电流。", "质谱仪：选择器 $v=E/B_1$，偏转区 $R=mv/(qB_2)$，打点间距 $D=2R$。"], "pitfall": "旋转棒误用 $BLv_{\\text{端}}$ 漏掉 $\\frac{1}{2}$；感生电场强求用 $E=-dV/dr$。", "example": "例：单匝面积 $0.04\\text{ m}^2$ 线圈垂直于 $B(t)=(0.5+2.0t)\\text{ T}$ 磁场中，电阻 $R=2.0\\text{ }\\Omega$。求感应电流。", "solution": "$\\mathcal{E}=\\frac{d(BS)}{dt}=2.0\\times 0.04=0.08\\text{ V}$，感应电流 $I=0.08/2.0=0.04\\text{ A}$。"}, {"id": "t9", "ch": "ch9", "title": "母题9：声强级叠加与多普勒效应（含医学超声血流）", "signal": "题干出现 $\\text{dB}$、声压幅值 $p_m$、多声源叠加、移动声源或超声测血流速度。", "steps": ["声强级换算：$L=10\\lg(I/I_0)\\iff I=I_0\\cdot 10^{L/10}$（$I_0=10^{-12}\\text{ W/m}^2$）。", "多独立声源：先相加声强 $I_{\\text{总}}=\\sum I_k$ 再取对数；$n$ 个同源直接 $L+10\\lg n$。", "普通多普勒：$\\nu'=\\frac{u\\pm v_o}{u\\mp v_s}\\nu$，先定“靠近还是远离”再选正负号。", "超声测血流（反射回波）：两次多普勒近似 $\\Delta\\nu\\approx\\frac{2v\\cos\\theta}{u}\\nu_0$。"], "pitfall": "把两台声源的 $\\text{dB}$ 数值直接相加；超声血流漏乘因子 2。", "example": "例：声源频率 $1000\\text{ Hz}$ 以 $34\\text{ m/s}$ 驶向静止观察者（声速 $u=340\\text{ m/s}$）。求接收频率。", "solution": "声源靠近分母减：$\\nu'=\\frac{340}{340-34}\\times 1000=\\frac{340}{306}\\times 1000\\approx 1111\\text{ Hz}$。"}, {"id": "t10", "ch": "ch10", "title": "母题10：干涉、衍射（含缺级）、瑞利判据与偏振", "signal": "出现双缝间距、插玻璃片、增透膜厚度、单缝暗纹、光栅缺级、偏振片夹角或布儒斯特角。", "steps": ["双缝与薄膜：双缝 $\\Delta x=D\\lambda/d$，插片位移 $N=(n-1)t/\\lambda$；薄膜先判 $n_1,n_2,n_3$ 定半波损失次数再列 $\\delta$。", "单缝衍射：暗纹 $a\\sin\\theta=\\pm k\\lambda$，中央明纹全宽 $\\Delta x_0=2D\\lambda/a$。", "光栅与缺级：$d\\sin\\theta=k\\lambda$，同时满足 $d/a=k/k'$ 即缺级。", "偏振：自然光先 $\\times\\frac{1}{2}$，再每过一偏振片乘 $\\cos^2\\alpha$；布儒斯特角 $\\tan i_0=n_2/n_1$。"], "pitfall": "增透膜盲目套 $\\lambda/(2n)$ 不比折射率；瑞利判据把 $\\text{mm}$ 当 $\\text{m}$。", "example": "例：自然光强 $I_0=100\\text{ W/m}^2$ 依次通过夹角为 $30^\\circ$ 和 $60^\\circ$（相对首片）的 3 片偏振片（即相邻夹角均为 $30^\\circ$），求透射光强。", "solution": "过第 1 片：$I_1=50\\text{ W/m}^2$；过第 2 片：$I_2=50\\cos^2 30^\\circ=37.5\\text{ W/m}^2$；过第 3 片：$I_3=37.5\\cos^2 30^\\circ=28.125\\text{ W/m}^2$。"}];
+const EXAMS = {"A": {"title": "全真模拟卷A", "subtitle": "基础夯实与高频必考全覆盖（稳冲 75–85 分）", "mcq": [{"id": "A_m1", "ch": "ch1a", "tier": "核心必考", "q": "一质点沿 $x$ 轴做直线运动，其加速度满足 $a(t)=6t$（SI 单位）。已知 $t=0$ 时 $x_0=0, v_0=2\\text{ m/s}$，则 $t=2\\text{ s}$ 时质点的位移 $x$ 为（ ）。", "opts": ["$8\\text{ m}$", "$12\\text{ m}$", "$16\\text{ m}$", "$20\\text{ m}$"], "ans": 1, "exp": "积分一次得 $v(t)=v_0+\\int_0^t 6t\\,dt=2+3t^2$；再积分得 $x(t)=2t+t^3$。代入 $t=2\\text{ s}$ 得 $x=4+8=12\\text{ m}$。"}, {"id": "A_m2", "ch": "ch1b", "tier": "高频易错", "q": "一根长度为 $L$、质量为 $m$ 的均质细杆，绕通过其一端的光滑水平轴从水平位置静止释放，摆至竖直位置时细杆末端的线速度大小为（ ）。", "opts": ["$\\sqrt{2gL}$", "$\\sqrt{3gL}$", "$\\sqrt{gL}$", "$\\sqrt{6gL}$"], "ans": 1, "exp": "勘误重点：细杆质心下降 $L/2$，转动惯量 $J=\\frac{1}{3}mL^2$。由机械能守恒 $mg\\frac{L}{2}=\\frac{1}{2}(\\frac{1}{3}mL^2)\\omega^2\\implies \\omega=\\sqrt{\\frac{3g}{L}}$，末端线速度 $v=\\omega L=\\sqrt{3gL}$。若为轻杆挂质点摆球才是 $\\sqrt{2gL}$。"}, {"id": "A_m3", "ch": "ch1b", "tier": "核心必考", "q": "关于骨骼与生物材料的杨氏模量 $E$，下列说法正确的是（ ）。", "opts": ["杨氏模量与试件的长度成正比", "杨氏模量与试件的横截面积成反比", "长骨中空结构是因为在等质量下抗弯抗扭能力更强", "骨骼属于理想各向同性弹性体"], "ans": 2, "exp": "杨氏模量 $E=\\sigma/\\varepsilon$ 仅由材料本身决定，与长短粗细无关；骨骼具有明显各向异性且抗压大于抗拉；长骨中空能提高截面惯性矩。"}, {"id": "A_m4", "ch": "ch2", "tier": "核心必考", "q": "按泊肃叶公式，若一段水平刚性血管的内半径因狭窄减小为原来的 $\\frac{1}{2}$，其他条件不变，要维持原有的血流量 $Q$，两端所需的血压差 $\\Delta p$ 应变为原来的（ ）。", "opts": ["$2$ 倍", "$4$ 倍", "$8$ 倍", "$16$ 倍"], "ans": 3, "exp": "由泊肃叶公式 $Q=\\frac{\\pi r^4\\Delta p}{8\\eta L}$ 可知 $\\Delta p\\propto r^{-4}$。半径减半，$(1/2)^{-4}=16$ 倍。"}, {"id": "A_m5", "ch": "ch2", "tier": "高频易错", "q": "理想流体在水平变径圆管中作定常流动，管子变细处（ ）。", "opts": ["流速增大，静压强增大", "流速增大，静压强减小", "流速减小，静压强增大", "流速减小，静压强减小"], "ans": 1, "exp": "由连续性方程 $S_1v_1=S_2v_2$ 知细处流速增大；由水平管伯努利方程 $p+\\frac{1}{2}\\rho v^2=\\text{常量}$ 知静压强减小。"}, {"id": "A_m6", "ch": "ch8", "tier": "核心必考", "q": "一质点作简谐振动，周期为 $T$。若 $t=0$ 时质点位于 $x=+\\frac{A}{2}$ 处，且正朝 $x$ 轴正方向运动，则其初相 $\\varphi_0$ 为（ ）。", "opts": ["$+\\frac{\\pi}{3}$", "$-\\frac{\\pi}{3}$", "$+\\frac{\\pi}{6}$", "$-\\frac{\\pi}{6}$"], "ans": 1, "exp": "由旋转矢量法，投影 $x=+A/2$ 且向 $+x$ 方向运动，对应矢量位于第四象限，故 $\\cos\\varphi_0=1/2$ 且 $\\sin\\varphi_0<0$，即 $\\varphi_0=-\\pi/3$。"}, {"id": "A_m7", "ch": "ch8", "tier": "核心必考", "q": "两列振幅相同、频率分别为 $440\\text{ Hz}$ 和 $444\\text{ Hz}$ 的声波在同一地点叠加，每秒钟听到的“拍”的次数为（ ）。", "opts": ["$2$ 次", "$4$ 次", "$442$ 次", "$884$ 次"], "ans": 1, "exp": "拍频 $\\nu_{\\text{拍}}=|\\nu_2-\\nu_1|=|444-440|=4\\text{ Hz}$，即每秒强弱变化 4 次。"}, {"id": "A_m8", "ch": "ch3", "tier": "核心必考", "q": "在相同温度下，氢气（$M=2\\text{ g/mol}$）和氧气（$M=32\\text{ g/mol}$）均可看作理想气体，它们的分子平均平动动能之比与方均根速率之比分别为（ ）。", "opts": ["$1:1$，$4:1$", "$1:1$，$1:4$", "$16:1$，$4:1$", "$1:16$，$1:4$"], "ans": 0, "exp": "平均平动动能 $\\overline{\\varepsilon}_t=\\frac{3}{2}kT$ 仅取决于温度，故之比为 $1:1$；方均根速率 $v_{\\text{rms}}=\\sqrt{3RT/M}$，之比为 $\\sqrt{32/2}=4:1$。"}, {"id": "A_m9", "ch": "ch3", "tier": "高频易错", "q": "一个表面张力系数为 $\\gamma$、半径为 $R$ 的肥皂泡（内外两层膜），其泡内压强比外部大气压高出（ ）。", "opts": ["$\\frac{\\gamma}{R}$", "$\\frac{2\\gamma}{R}$", "$\\frac{4\\gamma}{R}$", "$\\frac{8\\gamma}{R}$"], "ans": 2, "exp": "液滴或水中气泡只有一层气液界面，附加压强为 $\\frac{2\\gamma}{R}$；肥皂泡有内外两层界面，附加压强为 $\\frac{4\\gamma}{R}$。"}, {"id": "A_m10", "ch": "ch4", "tier": "核心必考", "q": "一台工作在 $227^\\circ\\text{C}$ 高温热源和 $27^\\circ\\text{C}$ 低温热源之间的热机，其理论最大效率（卡诺效率）为（ ）。", "opts": ["$88\\%$", "$40\\%$", "$60\\%$", "$25\\%$"], "ans": 1, "exp": "必须使用开尔文温度：$T_1=227+273=500\\text{ K}$，$T_2=27+273=300\\text{ K}$。卡诺效率 $\\eta=1-\\frac{300}{500}=0.40=40\\%$。"}, {"id": "A_m11", "ch": "ch5", "tier": "高频易错", "q": "一平行板电容器充电后断开电源，然后在两极板间充满相对介电常数 $\\varepsilon_r=3$ 的均匀电介质，则两极板间的电压 $U$ 与电容器储能 $W$ 分别变为原来的（ ）。", "opts": ["$3$ 倍，$3$ 倍", "$\\frac{1}{3}$，$3$ 倍", "$\\frac{1}{3}$，$\\frac{1}{3}$", "不变，$\\frac{1}{3}$"], "ans": 2, "exp": "断开电源电荷 $Q$ 恒定，插入介质后电容 $C=\\varepsilon_r C_0=3C_0$。因此 $U=Q/C$ 变为 $\\frac{1}{3}$，$W=Q^2/(2C)$ 变为 $\\frac{1}{3}$。"}, {"id": "A_m12", "ch": "ch6", "tier": "核心必考", "q": "一质子以速度 $v$ 垂直射入匀强磁场 $B$ 中做匀速圆周运动。若将其速度加倍（仍垂直于 $B$），则轨道半径 $R$ 和运动周期 $T$ 的变化是（ ）。", "opts": ["$R$ 加倍，$T$ 加倍", "$R$ 加倍，$T$ 不变", "$R$ 不变，$T$ 减半", "$R$ 变为 $4$ 倍，$T$ 不变"], "ans": 1, "exp": "半径 $R=\\frac{mv}{qB}$ 与 $v$ 成正比，故加倍；周期 $T=\\frac{2\\pi m}{qB}$ 与速率 $v$ 无关，保持不变。"}, {"id": "A_m13", "ch": "ch9", "tier": "核心必考", "q": "一台监护仪报警器的声强级为 $60\\text{ dB}$，若病房内同时有 $10$ 台完全相同的独立报警器同时发声，则总声强级为（ ）。", "opts": ["$600\\text{ dB}$", "$63\\text{ dB}$", "$70\\text{ dB}$", "$120\\text{ dB}$"], "ans": 2, "exp": "$n$ 个相同独立声源叠加，声强级增加 $10\\lg n$。$10$ 台增加 $10\\lg 10=10\\text{ dB}$，总声强级为 $60+10=70\\text{ dB}$。"}, {"id": "A_m14", "ch": "ch10", "tier": "高频易错", "q": "在玻璃（$n_3=1.50$）镜片表面镀一层氟化镁（$n_2=1.38$）增透膜以增强波长为 $\\lambda$ 的绿光垂直透射（空气 $n_1=1.00$），则该膜的最小厚度应为（ ）。", "opts": ["$\\frac{\\lambda}{2n_2}$", "$\\frac{\\lambda}{4n_2}$", "$\\frac{\\lambda}{2}$", "$\\frac{\\lambda}{4}$"], "ans": 1, "exp": "勘误重点：因 $n_1(1.00)<n_2(1.38)<n_3(1.50)$，前后两个界面反射光均发生半波损失，净效果抵消！光程差 $\\delta=2n_2 e$。反射相消条件 $2n_2 e=(2k+1)\\frac{\\lambda}{2}$，取 $k=0$ 得 $e_{\\min}=\\frac{\\lambda}{4n_2}$。"}, {"id": "A_m15", "ch": "legacy", "tier": "旧真题防漏", "q": "【旧真题防漏】截面相等的铜导线和铝导线串联通电，已知铝的电阻率大于铜（$\\rho_{\\text{铝}}>\\rho_{\\text{铜}}$），则导线内部的电场强度大小满足（ ）。", "opts": ["$E_{\\text{铜}}>E_{\\text{铝}}$", "$E_{\\text{铜}}<E_{\\text{铝}}$", "$E_{\\text{铜}}=E_{\\text{铝}}$", "无法比较"], "ans": 1, "exp": "串联等粗导线电流密度 $j=I/S$ 相等。由欧姆定律微分形式 $E=\\rho j$ 知，电阻率越大内部场强越大，故 $E_{\\text{铜}}<E_{\\text{铝}}$。"}], "tf": [{"id": "A_t1", "ch": "ch1a", "tier": "高频易错", "q": "只要合外力对系统做功为零，系统的机械能就一定守恒。", "ans": false, "exp": "错。若系统内部存在滑动摩擦力等非保守内力做功，机械能仍不守恒。"}, {"id": "A_t2", "ch": "ch1b", "tier": "高频易错", "q": "人站在无摩擦可自由转动的水平转台上将伸开的双臂收拢时，人-台系统的角动量守恒，转动动能增加。", "ans": true, "exp": "对。无外力矩时 $L=J\\omega$ 守恒；收臂减小 $J$ 使 $E_k=L^2/(2J)$ 增大，能量来自人体肌肉内力做功。"}, {"id": "A_t3", "ch": "ch2", "tier": "高频易错", "q": "在标准大气压下，常温水的虹吸管最高点只要出口足够低，就可以超过 $15\\text{ m}$。", "ans": false, "exp": "错。大气压最多支持约 $10.3\\text{ m}$ 水柱，超过时顶部压强降到汽化压以下产生汽柱断裂。"}, {"id": "A_t4", "ch": "ch8", "tier": "核心必考", "q": "受迫振动达到稳定状态后，系统的振动频率等于驱动力的频率。", "ans": true, "exp": "对。稳态受迫振动频率完全由驱动力决定，与系统固有频率无关。"}, {"id": "A_t5", "ch": "ch3", "tier": "高频易错", "q": "在薄壁容器中，球壳（如肺泡）和圆柱形血管壁的环向应力都等于 $\\frac{pr}{2h}$。", "ans": false, "exp": "错（勘误）。薄壁球壳为 $\\frac{pr}{2h}$，但薄壁圆柱血管的环向应力为 $\\frac{pr}{h}$，轴向应力才是 $\\frac{pr}{2h}$。"}, {"id": "A_t6", "ch": "ch4", "tier": "核心必考", "q": "理想气体向真空绝热自由膨胀后，温度不变，系统的熵增加。", "ans": true, "exp": "对。自由膨胀 $Q=0, W=0\\implies \\Delta U=0\\implies \\Delta T=0$；不可逆绝热过程熵增 $\\Delta S=\\nu R\\ln(V_2/V_1)>0$。"}, {"id": "A_t7", "ch": "ch5", "tier": "高频易错", "q": "处于静电平衡的导体空腔内部电场强度处处为零，因此内部电势也必然为零。", "ans": false, "exp": "错。场强为零只说明电势处处相等（等势体），电势值取决于壳面电势，不一定为零。"}, {"id": "A_t8", "ch": "ch6", "tier": "高频易错", "q": "洛伦兹力永远与运动电荷的速度垂直，因此它对运动电荷不做功。", "ans": true, "exp": "对。$\\mathbf{F}\\cdot\\mathbf{v}=0$，洛伦兹力只改变速度方向，不改变速率。"}, {"id": "A_t9", "ch": "ch9", "tier": "核心必考", "q": "提高医用超声频率可以提高空间分辨力，但会降低在软组织中的穿透深度。", "ans": true, "exp": "对。频率高波长短，最小分辨约 $\\lambda/2$ 变小（分辨力提高），但组织衰减随频率升高而增强。"}, {"id": "A_t10", "ch": "ch10", "tier": "高频易错", "q": "杨氏双缝干涉中，若在一缝后插入一块透明玻璃片，中央明纹会向未插片一侧移动。", "ans": false, "exp": "错。插片使该路光程增加，等光程点必须向几何路程缩短的一侧即插片一侧移动。"}], "fill": [{"id": "A_f1", "ch": "ch1b", "tier": "核心必考", "q": "一均质圆盘绕通过圆心且垂直盘面的轴转动，质量为 $M=2.0\\text{ kg}$，半径为 $R=0.50\\text{ m}$，其转动惯量 $J=$ ____ $\\text{kg}\\cdot\\text{m}^2$。", "ansDisplay": "$0.25\\text{ kg}\\cdot\\text{m}^2$", "numeric": 0.25, "tol": 0.02, "accept": ["0.25", "1/4", "0.250"], "exp": "$J=\\frac{1}{2}MR^2=\\frac{1}{2}\\times 2.0\\times 0.50^2=0.25\\text{ kg}\\cdot\\text{m}^2$。"}, {"id": "A_f2", "ch": "ch8", "tier": "核心必考", "q": "一平面简谐波的波动方程为 $y=0.04\\cos(4\\pi t-2\\pi x)$（SI 单位），其波长 $\\lambda=$ ____ $\\text{m}$。", "ansDisplay": "$1\\text{ m}$", "numeric": 1.0, "tol": 0.02, "accept": ["1", "1.0", "1.00"], "exp": "由 $k=\\frac{2\\pi}{\\lambda}=2\\pi$ 得 $\\lambda=1.0\\text{ m}$。"}, {"id": "A_f3", "ch": "ch3", "tier": "核心必考", "q": "$1\\text{ mol}$ 刚性双原子理想气体在温度 $T=300\\text{ K}$ 时的内能 $U=$ ____ $\\text{J}$。（取 $R=8.31\\text{ J/(mol}\\cdot\\text{K)}$，保留整数）", "ansDisplay": "$6233\\text{ J}$（或 $6232.5\\text{ J}$）", "numeric": 6232.5, "tol": 0.01, "accept": ["6232.5", "6233", "6232"], "exp": "双原子气体自由度 $i=5$，$U=\\frac{5}{2}\\nu RT=2.5\\times 1\\times 8.31\\times 300=6232.5\\text{ J}$。"}, {"id": "A_f4", "ch": "ch5", "tier": "高频易错", "q": "【勘误】半径 $R=0.10\\text{ m}$、总电荷量 $Q=1.0\\times 10^{-8}\\text{ C}$ 的均匀带电绝缘球体，在球内 $r=0.05\\text{ m}$ 处的电势 $V=$ ____ $\\text{V}$。（取 $k=9.0\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$，保留一位小数）", "ansDisplay": "$1237.5\\text{ V}$", "numeric": 1237.5, "tol": 0.01, "accept": ["1237.5", "1238", "1.24e3", "1.2375e3"], "exp": "由球内电势公式 $V(r)=\\frac{kQ(3R^2-r^2)}{2R^3}=\\frac{90\\times(0.03-0.0025)}{0.002}=1237.5\\text{ V}$。原资料误写为 $124\\text{ V}$。"}, {"id": "A_f5", "ch": "ch10", "tier": "核心必考", "q": "在双缝干涉实验中，双缝间距 $d=0.50\\text{ mm}$，缝到屏的距离 $D=1.0\\text{ m}$，入射光波长 $\\lambda=500\\text{ nm}$，则相邻明条纹间距 $\\Delta x=$ ____ $\\text{mm}$。", "ansDisplay": "$1.0\\text{ mm}$", "numeric": 1.0, "tol": 0.02, "accept": ["1", "1.0", "1.00"], "exp": "$\\Delta x=\\frac{D\\lambda}{d}=\\frac{1.0\\times 500\\times 10^{-9}}{0.50\\times 10^{-3}}=1.0\\times 10^{-3}\\text{ m}=1.0\\text{ mm}$。"}], "calc": [{"id": "A_c1", "ch": "ch1b", "tier": "核心必考", "title": "计算题1（第1章 力学基础与刚体转动｜10分）", "q": "质量 $M=4.0\\text{ kg}$、半径 $R=0.50\\text{ m}$ 的均质水平圆盘可绕通过中心的竖直光滑固定轴转动，初始角速度 $\\omega_0=2.0\\text{ rad/s}$。一质量 $m=1.0\\text{ kg}$ 的小物块（可视为质点）以轻柔方式竖直落到距中心 $r=0.50\\text{ m}$ 的盘边并立即随盘一起转动。（1）求圆盘初始转动惯量 $J_0$ 与末角速度 $\\omega$；（2）求这一过程中系统损失的机械能 $\\Delta E_{\\text{损}}$；（3）若此后施加恒定制动力矩使系统在 $4.0\\text{ s}$ 内均匀停下，求制动力矩大小 $M_{\\text{制}}$。", "rubric": [{"label": "正确算出圆盘转动惯量 $J_0=\\frac{1}{2}MR^2=0.50\\text{ kg}\\cdot\\text{m}^2$ 与末总转动惯量 $J=0.75\\text{ kg}\\cdot\\text{m}^2$", "pts": 3}, {"label": "列出角动量守恒 $J_0\\omega_0=J\\omega$ 并求得 $\\omega=4/3\\approx 1.33\\text{ rad/s}$", "pts": 2}, {"label": "求出初末转动动能及机械能损失 $\\Delta E_{\\text{损}}=\\frac{1}{3}\\approx 0.33\\text{ J}$", "pts": 3}, {"label": "由角加速度 $\\alpha=\\omega/t$ 及 $M_{\\text{制}}=J\\alpha$ 求得 $M_{\\text{制}}=0.25\\text{ N}\\cdot\\text{m}$", "pts": 2}], "solution": "（1）圆盘转动惯量 $J_0=\\frac{1}{2}MR^2=\\frac{1}{2}\\times 4.0\\times 0.50^2=0.50\\text{ kg}\\cdot\\text{m}^2$。\n放上物块后总转动惯量 $J=J_0+mr^2=0.50+1.0\\times 0.50^2=0.75\\text{ kg}\\cdot\\text{m}^2$。\n竖直落盘过程系统对竖直轴合外力矩为零，角动量守恒：$J_0\\omega_0=J\\omega$，故\n$$\\omega=\\frac{J_0\\omega_0}{J}=\\frac{0.50\\times 2.0}{0.75}=\\frac{4}{3}\\text{ rad/s}\\approx 1.33\\text{ rad/s}$$\n（2）初动能 $E_0=\\frac{1}{2}J_0\\omega_0^2=\\frac{1}{2}\\times 0.50\\times 4.0=1.00\\text{ J}$；末动能 $E_1=\\frac{1}{2}J\\omega^2=\\frac{1}{2}\\times 0.75\\times\\frac{16}{9}=\\frac{2}{3}\\text{ J}\\approx 0.67\\text{ J}$。\n损失机械能 $\\Delta E_{\\text{损}}=E_0-E_1=\\frac{1}{3}\\text{ J}\\approx 0.33\\text{ J}$。\n（3）角加速度大小 $\\alpha=\\frac{\\omega}{t}=\\frac{4/3}{4.0}=\\frac{1}{3}\\text{ rad/s}^2$。\n制动力矩 $M_{\\text{制}}=J\\alpha=0.75\\times\\frac{1}{3}=0.25\\text{ N}\\cdot\\text{m}$。", "pitfall": "切勿错误套用机械能守恒求 $\\omega$（物块与盘面摩擦发热）；物块转动惯量是 $mr^2$ 不是 $\\frac{1}{2}mr^2$。"}, {"id": "A_c2", "ch": "ch2", "tier": "核心必考", "title": "计算题2（第2章 流体的运动｜10分）", "q": "（1）一水平放置的粗细不均匀理想流体管，粗端截面积 $S_1=20\\text{ cm}^2$、流速 $v_1=1.0\\text{ m/s}$、静态压强 $p_1=1.2\\times 10^5\\text{ Pa}$，细端截面积 $S_2=5.0\\text{ cm}^2$，液体密度 $\\rho=1000\\text{ kg/m}^3$。求细端流速 $v_2$ 与静压强 $p_2$；（2）一段长 $L=0.10\\text{ m}$、内半径 $r=2.0\\text{ mm}$ 的血管内血液（粘度 $\\eta=4.0\\times 10^{-3}\\text{ Pa}\\cdot\\text{s}$）作定常层流，流量 $Q=2.0\\times 10^{-6}\\text{ m}^3/\\text{s}$。求该血管段的流阻 $R_f$ 与所需两端血压差 $\\Delta p$（结果保留三位有效数字，$\\pi$ 取 $3.1416$）。", "rubric": [{"label": "连续性方程 $S_1v_1=S_2v_2$ 求出 $v_2=4.0\\text{ m/s}$", "pts": 2}, {"label": "水平伯努利方程求出 $p_2=1.125\\times 10^5\\text{ Pa}$", "pts": 3}, {"label": "泊肃叶流阻公式正确换算 $r=2.0\\times 10^{-3}\\text{ m}$ 并算出 $R_f\\approx 6.37\\times 10^7\\text{ Pa}\\cdot\\text{s/m}^3$", "pts": 3}, {"label": "算出压差 $\\Delta p=QR_f\\approx 127\\text{ Pa}$", "pts": 2}], "solution": "（1）由连续性方程 $S_1v_1=S_2v_2$ 得\n$$v_2=\\frac{S_1}{S_2}v_1=\\frac{20}{5.0}\\times 1.0=4.0\\text{ m/s}$$\n水平管 $h_1=h_2$，由伯努利方程 $p_1+\\frac{1}{2}\\rho v_1^2=p_2+\\frac{1}{2}\\rho v_2^2$ 得\n$$p_2=1.2\\times 10^5+\\frac{1}{2}\\times 1000\\times(1.0^2-4.0^2)=1.2\\times 10^5-7500=1.125\\times 10^5\\text{ Pa}$$\n（2）注意单位统一：$r=2.0\\times 10^{-3}\\text{ m}$，则 $r^4=1.6\\times 10^{-11}\\text{ m}^4$。\n流阻：\n$$R_f=\\frac{8\\eta L}{\\pi r^4}=\\frac{8\\times 4.0\\times 10^{-3}\\times 0.10}{\\pi\\times 1.6\\times 10^{-11}}=\\frac{2\\times 10^8}{\\pi}\\approx 6.37\\times 10^7\\text{ Pa}\\cdot\\text{s/m}^3$$\n血压差：\n$$\\Delta p=QR_f=2.0\\times 10^{-6}\\times\\frac{2\\times 10^8}{\\pi}=\\frac{400}{\\pi}\\approx 127\\text{ Pa}$$", "pitfall": "切勿忘记将 $\\text{mm}$ 换算为 $\\text{m}$；$r$ 的四次方计算要小心指数 $10^{-12}$ 与 $2^4=16$。"}, {"id": "A_c3", "ch": "ch4", "tier": "核心必考", "title": "计算题3（第4章 热力学基础｜10分）", "q": "$1.0\\text{ mol}$ 刚性双原子理想气体经历循环 $1\\to 2\\to 3\\to 1$：初态 $T_1=300\\text{ K}, V_1=10\\text{ L}$；$1\\to 2$ 为等体升压至 $T_2=600\\text{ K}$；$2\\to 3$ 为等温膨胀至 $V_3=2V_1$；$3\\to 1$ 为冷却降压闭合（设此处改作可逆标准计算：仅求 $1\\to 2$ 与 $2\\to 3$ 两段各自的 $W, \\Delta U, Q$，以及 $2\\to 3$ 段的熵变 $\\Delta S_{23}$）。已知 $R=8.31\\text{ J/(mol}\\cdot\\text{K)}$，$\\ln 2\\approx 0.6931$。", "rubric": [{"label": "正确确定刚性双原子气体 $C_V=\\frac{5}{2}R$，算出 $1\\to 2$ 段 $W_{12}=0$ 且 $\\Delta U_{12}=Q_{12}=6232.5\\text{ J}$", "pts": 3}, {"label": "正确判定 $2\\to 3$ 等温过程 $\\Delta U_{23}=0$", "pts": 2}, {"label": "算出 $W_{23}=Q_{23}=\\nu RT_2\\ln 2\\approx 3456.0\\text{ J}$", "pts": 3}, {"label": "算出 $2\\to 3$ 熵变 $\\Delta S_{23}=\\nu R\\ln 2\\approx 5.76\\text{ J/K}$", "pts": 2}], "solution": "刚性双原子理想气体自由度 $i=5$，$C_V=\\frac{5}{2}R$。\n（1）$1\\to 2$ 等体升温过程（$V_2=V_1=10\\text{ L}, \\Delta T=600-300=300\\text{ K}$）：\n$W_{12}=0$，\n$$\\Delta U_{12}=Q_{12}=\\nu C_V\\Delta T=1.0\\times\\frac{5}{2}\\times 8.31\\times 300=6232.5\\text{ J}$$\n（2）$2\\to 3$ 等温膨胀过程（$T_2=T_3=600\\text{ K}, V_3/V_2=2$）：\n$\\Delta U_{23}=0$，\n$$W_{23}=Q_{23}=\\nu RT_2\\ln\\frac{V_3}{V_2}=1.0\\times 8.31\\times 600\\times\\ln 2=4986\\ln 2\\approx 3456.0\\text{ J}$$\n（3）$2\\to 3$ 段熵变：\n$$\\Delta S_{23}=\\frac{Q_{23}}{T_2}=\\nu R\\ln 2=8.31\\times 0.6931\\approx 5.76\\text{ J/K}$$", "pitfall": "双原子气体不要误用单原子的 $C_V=\\frac{3}{2}R$；熵变单位是 $\\text{J/K}$ 而非 $\\text{J}$。"}, {"id": "A_c4", "ch": "ch5", "tier": "高频易错", "title": "计算题4（第5章 静电场｜10分，含勘误）", "q": "一半径 $R=0.10\\text{ m}$ 的均匀带电绝缘球体，带电量 $Q=1.0\\times 10^{-8}\\text{ C}$。取无穷远处电势为零，静电力常量 $k=\\frac{1}{4\\pi\\varepsilon_0}=9.0\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$。（1）用高斯定理求球内（$r<R$）和球外（$r\\ge R$）电场强度表达式 $E(r)$；（2）由场强积分求球内（$r<R$）电势表达式 $V(r)$；（3）计算 $r=0.05\\text{ m}$ 与 $r=0.20\\text{ m}$ 处的电势数值，并验证是否合理。", "rubric": [{"label": "高斯定理正确分段给出球外 $E=\\frac{kQ}{r^2}$ 与球内 $E=\\frac{kQr}{R^3}$", "pts": 4}, {"label": "正确从无穷远向内分段积分得到球内 $V(r)=\\frac{kQ(3R^2-r^2)}{2R^3}$", "pts": 3}, {"label": "算出 $V(0.20)=450\\text{ V}$ 和 $V(0.05)=1237.5\\text{ V}$", "pts": 2}, {"label": "合理性检验：正电荷球体内部电势高于球面（$900\\text{ V}$）和球外（$450\\text{ V}$）", "pts": 1}], "solution": "（1）以球心作半径 $r$ 的同心球面为高斯面：\n- 当 $r\\ge R$ 时，$q_{\\text{内}}=Q$，故 $E(r)=\\frac{Q}{4\\pi\\varepsilon_0 r^2}=\\frac{kQ}{r^2}$（径向向外）。\n- 当 $r<R$ 时，$q_{\\text{内}}=Q\\frac{r^3}{R^3}$，故 $E(r)=\\frac{Qr}{4\\pi\\varepsilon_0 R^3}=\\frac{kQr}{R^3}$（径向向外）。\n（2）选 $V(\\infty)=0$，分段积分：\n- 球外（$r\\ge R$）：$V(r)=\\int_r^\\infty \\frac{kQ}{r'^2}\\,dr'=\\frac{kQ}{r}$。\n- 球内（$r<R$）：\n$$V(r)=\\int_r^R \\frac{kQr'}{R^3}\\,dr'+\\int_R^\\infty \\frac{kQ}{r'^2}\\,dr'=\\frac{kQ(R^2-r^2)}{2R^3}+\\frac{kQ}{R}=\\frac{kQ(3R^2-r^2)}{2R^3}$$\n（3）代入 $kQ=9.0\\times 10^9\\times 1.0\\times 10^{-8}=90\\text{ V}\\cdot\\text{m}$：\n- $V(0.20)=\\frac{90}{0.20}=450\\text{ V}$；\n- 球面处 $V(0.10)=\\frac{90}{0.10}=900\\text{ V}$；\n- $V(0.05)=\\frac{90\\times(3\\times 0.10^2-0.05^2)}{2\\times 0.10^3}=\\frac{90\\times 0.0275}{0.002}=1237.5\\text{ V}$。\n检验：沿径向向外电势递减，$V(0.05)=1237.5\\text{ V}>V(0.10)=900\\text{ V}>V(0.20)=450\\text{ V}$，完全合理（原资料误写成 $1.24\\times 10^2\\text{ V}$）。", "pitfall": "求球内电势时常忘加上 $\\int_R^\\infty E_{\\text{外}}\\,dr'=\\frac{kQ}{R}$ 这一项；算完必须检查大小顺序。"}, {"id": "A_c5", "ch": "ch10", "tier": "高频易错", "title": "计算题5（第10章 波动光学｜10分，含勘误）", "q": "（1）杨氏双缝实验中，双缝间距 $d=0.40\\text{ mm}$，缝到屏距离 $D=1.0\\text{ m}$，入射单色光波长 $\\lambda=600\\text{ nm}$。求相邻明条纹间距 $\\Delta x$；若在其中一缝后插入厚 $t=6.0\\times 10^{-6}\\text{ m}$、折射率 $n=1.50$ 的玻璃片，求中央明纹移动的条纹级数 $N$ 和移动距离 $s$；（2）在折射率 $n_3=1.50$ 的玻璃镜片上镀折射率 $n_2=1.38$ 的增透膜（空气 $n_1=1.00$），对正入射的 $\\lambda=552\\text{ nm}$ 光波实现反射相消，判断半波损失情况并求膜的最小厚度 $e_{\\min}$。", "rubric": [{"label": "正确计算双缝条纹间距 $\\Delta x=\\frac{D\\lambda}{d}=1.50\\text{ mm}$", "pts": 2}, {"label": "算出插片附加光程 $(n-1)t=3.0\\times 10^{-6}\\text{ m}$、移动 $N=5$ 级及距离 $s=7.50\\text{ mm}$（并说明向插片一侧移）", "pts": 4}, {"label": "正确判断 $n_1<n_2<n_3$ 时两界面均发生半波损失而抵消，$\\delta=2n_2 e$", "pts": 2}, {"label": "由 $2n_2 e_{\\min}=\\lambda/2$ 求得 $e_{\\min}=100\\text{ nm}$", "pts": 2}], "solution": "（1）双缝相邻明纹间距：\n$$\\Delta x=\\frac{D\\lambda}{d}=\\frac{1.0\\times 600\\times 10^{-9}}{0.40\\times 10^{-3}}=1.50\\times 10^{-3}\\text{ m}=1.50\\text{ mm}$$\n插入薄片后光程增加 $\\Delta L=(n-1)t=(1.50-1)\\times 6.0\\times 10^{-6}=3.0\\times 10^{-6}\\text{ m}$。\n移动条纹数：\n$$N=\\frac{(n-1)t}{\\lambda}=\\frac{3.0\\times 10^{-6}}{6.0\\times 10^{-7}}=5$$\n移动距离 $s=N\\Delta x=5\\times 1.50=7.50\\text{ mm}$，方向向插入玻璃片的一侧。\n（2）比较折射率：$n_1(1.00)<n_2(1.38)<n_3(1.50)$。光在空气/膜界面与膜/玻璃界面反射时均为光疏射向光密，两次反射都产生半波损失，二者相差 $\\lambda/2-\\lambda/2=0$（抵消）。\n总光程差 $\\delta=2n_2 e$。反射相消条件为 $2n_2 e=(2k+1)\\frac{\\lambda}{2}$，取 $k=0$：\n$$e_{\\min}=\\frac{\\lambda}{4n_2}=\\frac{552}{4\\times 1.38}=100\\text{ nm}$$", "pitfall": "切勿误套 $e_{\\min}=\\lambda/(2n_2)$；移动级数公式是 $(n-1)t/\\lambda$ 而不是 $nt/\\lambda$。"}]}, "B": {"title": "全真模拟卷B", "subtitle": "新旧考纲补漏与综合变式（冲刺 85+ 分）", "mcq": [{"id": "B_m1", "ch": "ch1a", "tier": "核心必考", "q": "质量为 $2\\text{ kg}$ 和 $3\\text{ kg}$ 的两个质点分别位于 $x_1=1\\text{ m}$ 和 $x_2=6\\text{ m}$ 处，该系统的质心位置 $x_c$ 为（ ）。", "opts": ["$3.0\\text{ m}$", "$3.5\\text{ m}$", "$4.0\\text{ m}$", "$4.5\\text{ m}$"], "ans": 2, "exp": "$x_c=\\frac{m_1x_1+m_2x_2}{m_1+m_2}=\\frac{2\\times 1+3\\times 6}{2+3}=\\frac{20}{5}=4.0\\text{ m}$。"}, {"id": "B_m2", "ch": "ch1a", "tier": "高频易错", "q": "质点在变力 $F(x)=3x^2$（SI 单位）作用下沿 $x$ 轴从 $x=0$ 运动到 $x=2\\text{ m}$，该力所做的功为（ ）。", "opts": ["$6\\text{ J}$", "$8\\text{ J}$", "$12\\text{ J}$", "$24\\text{ J}$"], "ans": 1, "exp": "$W=\\int_0^2 3x^2\\,dx=[x^3]_0^2=8\\text{ J}$。"}, {"id": "B_m3", "ch": "ch1b", "tier": "核心必考", "q": "某薄壁圆柱形血管内壁承受跨壁血压 $p$、半径 $r$、壁厚 $h$（$h\\ll r$），则血管壁的环向应力 $\\sigma_\\theta$ 与轴向应力 $\\sigma_z$ 之比为（ ）。", "opts": ["$1:2$", "$1:1$", "$2:1$", "$4:1$"], "ans": 2, "exp": "勘误重点：薄壁圆管 $\\sigma_\\theta=\\frac{pr}{h}$，$\\sigma_z=\\frac{pr}{2h}$，故环向应力是轴向应力的 $2$ 倍，即 $2:1$。"}, {"id": "B_m4", "ch": "ch2", "tier": "核心必考", "q": "直径为 $d$ 的圆管中流过粘度为 $\\eta$、密度为 $\\rho$ 的液体，判断其处于层流还是湍流状态的无量纲准数是（ ）。", "opts": ["泊肃叶数", "雷诺数 $Re=\\frac{\\rho\\overline{v}d}{\\eta}$", "拉普拉斯数", "斯托克斯数"], "ans": 1, "exp": "雷诺数 $Re$ 反映惯性力与粘性力之比，圆管中一般 $Re<2000$ 为层流，$Re>4000$ 为湍流。"}, {"id": "B_m5", "ch": "ch8", "tier": "核心必考", "q": "沿 $-x$ 方向传播、周期为 $T$、波长为 $\\lambda$ 的平面简谐波表达式可写作（ ）。", "opts": ["$y=A\\cos[2\\pi(\\frac{t}{T}-\\frac{x}{\\lambda})+\\varphi_0]$", "$y=A\\cos[2\\pi(\\frac{t}{T}+\\frac{x}{\\lambda})+\\varphi_0]$", "$y=A\\cos(\\frac{t}{T}+\\frac{x}{\\lambda})$", "$y=A\\sin(\\frac{x}{\\lambda}-\\frac{t}{T})$"], "ans": 1, "exp": "沿 $-x$ 方向传播时，$t$ 和 $x$ 前符号必须相同（同为正号），且相位系数为 $2\\pi$。"}, {"id": "B_m6", "ch": "ch8", "tier": "高频易错", "q": "驻波中，一个波腹与紧邻它的波节之间的距离为（ ）。", "opts": ["$\\lambda$", "$\\frac{\\lambda}{2}$", "$\\frac{\\lambda}{4}$", "$\\frac{\\lambda}{8}$"], "ans": 2, "exp": "相邻波节间距或相邻波腹间距为 $\\frac{\\lambda}{2}$，波腹与相邻波节间距为其一半，即 $\\frac{\\lambda}{4}$。"}, {"id": "B_m7", "ch": "ch3", "tier": "高频易错", "q": "两根粗细不同的同种玻璃毛细管同时竖直插入水中（水润湿玻璃），较细的那根管中液面上升高度（ ）。", "opts": ["更低", "更高", "一样高", "无法确定"], "ans": 1, "exp": "由毛细上升公式 $h=\\frac{2\\gamma\\cos\\theta}{\\rho g r}$ 知，$h$ 与管内半径 $r$ 成反比，管越细液面越高。"}, {"id": "B_m8", "ch": "ch4", "tier": "高频易错", "q": "在 $p$-$V$ 图像上通过同一状态点，绝热线与等温线的陡峭程度关系是（ ）。", "opts": ["等温线更陡", "绝热线更陡，斜率是等温线的 $\\gamma$ 倍", "两条曲线斜率相等", "取决于气体是否膨胀"], "ans": 1, "exp": "绝热线满足 $pV^\\gamma=\\text{常量}$，斜率绝对值为 $\\gamma p/V$，大于等温线斜率 $p/V$（因 $\\gamma=C_p/C_V>1$）。"}, {"id": "B_m9", "ch": "ch5", "tier": "核心必考", "q": "关于电偶极子在远场（$r\\gg l$）处的电势与场强，下列说法正确的是（ ）。", "opts": ["中垂线上各点电势为 0，场强也为 0", "中垂线上各点电势为 0，场强不为 0", "延长线（轴线）上各点电势为 0", "轴线与中垂线同距离处场强大小相等"], "ans": 1, "exp": "电偶极子电势 $V=\\frac{p\\cos\\theta}{4\\pi\\varepsilon_0 r^2}$，中垂线 $\\theta=90^\\circ$ 故 $V=0$，但场强大小 $E=\\frac{p}{4\\pi\\varepsilon_0 r^3}\\ne 0$，且轴线场强是中垂线的 2 倍。"}, {"id": "B_m10", "ch": "ch6", "tier": "高频易错", "q": "下列物质中属于在超导态表现出“迈斯纳效应”（完全抗磁性）的是（ ）。", "opts": ["常温下的纯铁", "常温下的氧气", "临界温度以下的超导体", "常温下的玻璃"], "ans": 2, "exp": "超导体在临界温度 $T_c$ 以下不仅零电阻，而且将内部磁感线全部排出（$B_{\\text{内}}=0$），称迈斯纳效应。"}, {"id": "B_m11", "ch": "ch6", "tier": "核心必考", "q": "某质谱仪的速度选择器中匀强电场 $E=2.0\\times 10^4\\text{ V/m}$ 与匀强磁场 $B=0.40\\text{ T}$ 互相垂直，能沿直线匀速通过的粒子速率为（ ）。", "opts": ["$8.0\\times 10^3\\text{ m/s}$", "$5.0\\times 10^4\\text{ m/s}$", "$2.0\\times 10^4\\text{ m/s}$", "$8.0\\times 10^4\\text{ m/s}$"], "ans": 1, "exp": "受力平衡 $qE=qvB\\implies v=\\frac{E}{B}=\\frac{2.0\\times 10^4}{0.40}=5.0\\times 10^4\\text{ m/s}$。"}, {"id": "B_m12", "ch": "ch9", "tier": "核心必考", "q": "声源频率为 $1000\\text{ Hz}$，以 $34\\text{ m/s}$ 速度驶向静止的观察者（空气中声速 $340\\text{ m/s}$），观察者听到的频率约为（ ）。", "opts": ["$900\\text{ Hz}$", "$909\\text{ Hz}$", "$1100\\text{ Hz}$", "$1111\\text{ Hz}$"], "ans": 3, "exp": "声源靠近观察者分母减：$\\nu'=\\frac{340}{340-34}\\times 1000=\\frac{10000}{9}\\approx 1111\\text{ Hz}$。"}, {"id": "B_m13", "ch": "ch10", "tier": "核心必考", "q": "用衍射光栅进行光谱实验，若光栅常数 $d=4a$（$a$ 为透光缝宽），则屏幕上出现缺级现象的主极大级次是（ ）。", "opts": ["$k=\\pm 2, \\pm 4\\dots$", "$k=\\pm 3, \\pm 6\\dots$", "$k=\\pm 4, \\pm 8\\dots$", "不会出现缺级"], "ans": 2, "exp": "缺级条件为 $\\frac{d}{a}=\\frac{k}{k'}$，即 $k=4k'$（$k'=\\pm 1,\\pm 2\\dots$），故 $k=\\pm 4, \\pm 8\\dots$ 级缺级。"}, {"id": "B_m14", "ch": "ch10", "tier": "核心必考", "q": "一束自然光强度为 $I_0$，垂直通过两块透振方向夹角为 $60^\\circ$ 的理想偏振片后，出射光强为（ ）。", "opts": ["$\\frac{1}{2}I_0$", "$\\frac{1}{4}I_0$", "$\\frac{1}{8}I_0$", "$\\frac{3}{8}I_0$"], "ans": 2, "exp": "自然光过第一块减半为 $\\frac{1}{2}I_0$；再过第二块按马吕斯定律乘以 $\\cos^2 60^\\circ=\\frac{1}{4}$，得 $\\frac{1}{8}I_0$。"}, {"id": "B_m15", "ch": "legacy", "tier": "旧真题防漏", "q": "【旧真题防漏】麦克斯韦提出“位移电流”假说，其核心物理意义是（ ）。", "opts": ["只有传导电流才能产生磁场", "变化的电场等效于位移电流，也能激发磁场", "电容器极板间有自由电子高速穿过", "变化的磁场激发静电场"], "ans": 1, "exp": "位移电流 $I_d=\\varepsilon_0\\frac{d\\Phi_E}{dt}$ 并不是真实电荷流动，而是用来表征变化电场也能产生磁场，使安培环路定理闭合。"}], "tf": [{"id": "B_t1", "ch": "ch1a", "tier": "高频易错", "q": "质点系的任何内力都不能改变系统质心的运动状态。", "ans": true, "exp": "对。由质心运动定律 $M\\mathbf{a}_c=\\mathbf{F}_{\\text{外}}$，内力成对抵消。"}, {"id": "B_t2", "ch": "ch1b", "tier": "高频易错", "q": "杨氏模量 $E$ 的大小会随着所测金属丝长度的增加而变大。", "ans": false, "exp": "错。$E$ 是材料固有属性，与尺寸无关。"}, {"id": "B_t3", "ch": "ch2", "tier": "高频易错", "q": "泊肃叶公式适用于任何高速湍流状态的血液流动计算。", "ans": false, "exp": "错。仅适用于牛顿液体在刚性圆管内的定常层流。"}, {"id": "B_t4", "ch": "ch8", "tier": "核心必考", "q": "在简谐振动中，当质点的动能等于势能时，其速度大小为最大速度的 $\\frac{1}{\\sqrt{2}}$。", "ans": true, "exp": "对。$\\frac{1}{2}mv^2=\\frac{1}{2}E=\\frac{1}{4}mv_{\\max}^2\\implies v=v_{\\max}/\\sqrt{2}$。"}, {"id": "B_t5", "ch": "ch3", "tier": "高频易错", "q": "两个大小不同的肥皂泡通过细管连通后，小泡会因压强更高而逐渐缩小，大泡会变大。", "ans": true, "exp": "对。$\\Delta p=4\\gamma/R$，小泡 $R$ 小压强高，气体流向大泡。"}, {"id": "B_t6", "ch": "ch4", "tier": "核心必考", "q": "孤立系统内可能发生总熵减小的自发物理过程。", "ans": false, "exp": "错。违背熵增加原理，孤立系统一切自发过程总熵必增大。"}, {"id": "B_t7", "ch": "ch5", "tier": "高频易错", "q": "电介质极化后，各向同性均匀电介质内部的合场强小于外加真空场强（$E=E_0/\\varepsilon_r$）。", "ans": true, "exp": "对。极化电荷产生反方向附加电场，削弱了原外电场。"}, {"id": "B_t8", "ch": "ch6", "tier": "高频易错", "q": "感生（涡旋）电场与静电场一样，都是保守场，可以定义统一的电势函数。", "ans": false, "exp": "错。感生电场线闭合，$\\oint \\mathbf{E}_i\\cdot d\\mathbf{l}\\ne 0$，属于非保守场，不能定义电势。"}, {"id": "B_t9", "ch": "ch9", "tier": "核心必考", "q": "临床做 B 超时涂抹耦合剂是为了减小探头与皮肤间的声阻抗差，减少声波反射。", "ans": true, "exp": "对。排除空气后声阻抗匹配更好，声波能顺利透入人体组织。"}, {"id": "B_t10", "ch": "ch10", "tier": "核心必考", "q": "单缝夫琅禾费衍射中，中央明纹的宽度与其他各级明纹宽度相等。", "ans": false, "exp": "错。中央明纹宽 $2D\\lambda/a$，是其他各级明纹宽度的 $2$ 倍。"}], "fill": [{"id": "B_f1", "ch": "ch3", "tier": "核心必考", "q": "一圆柱形玻璃毛细管内半径 $r=0.50\\text{ mm}$ 竖直插入纯水中（完全润湿 $\\cos\\theta=1$，表面张力系数 $\\gamma=7.3\\times 10^{-2}\\text{ N/m}$，$\\rho=1000\\text{ kg/m}^3, g=9.8\\text{ m/s}^2$），管内水柱上升高度 $h\\approx$ ____ $\\text{cm}$。（保留两位小数）", "ansDisplay": "$2.98\\text{ cm}$", "numeric": 2.98, "tol": 0.02, "accept": ["2.98", "3.0", "2.980"], "exp": "$h=\\frac{2\\gamma\\cos\\theta}{\\rho g r}=\\frac{2\\times 0.073\\times 1}{1000\\times 9.8\\times 0.50\\times 10^{-3}}=0.0298\\text{ m}=2.98\\text{ cm}$。"}, {"id": "B_f2", "ch": "ch6", "tier": "核心必考", "q": "电流 $I=10\\text{ A}$ 沿无限长直导线流动，距导线垂直距离 $r=0.10\\text{ m}$ 处的磁感应强度大小 $B=$ ____ $\\times 10^{-5}\\text{ T}$。（取 $\\mu_0=4\\pi\\times 10^{-7}\\text{ T}\\cdot\\text{m/A}$）", "ansDisplay": "$2.0\\times 10^{-5}\\text{ T}$（填 2 或 2.0）", "numeric": 2.0, "tol": 0.02, "accept": ["2", "2.0", "2.00"], "exp": "$B=\\frac{\\mu_0 I}{2\\pi r}=\\frac{4\\pi\\times 10^{-7}\\times 10}{2\\pi\\times 0.10}=2.0\\times 10^{-5}\\text{ T}$。"}, {"id": "B_f3", "ch": "ch6", "tier": "核心必考", "q": "一单匝圆形线圈面积 $S=0.05\\text{ m}^2$ 垂直置于匀强磁场中，磁感应强度按 $B(t)=0.2+4.0t$（SI）均匀增大，线圈中感应电动势大小 $\\mathcal{E}=$ ____ $\\text{V}$。", "ansDisplay": "$0.20\\text{ V}$", "numeric": 0.2, "tol": 0.02, "accept": ["0.2", "0.20", "1/5"], "exp": "$\\mathcal{E}=|\\frac{d(BS)}{dt}|=4.0\\times 0.05=0.20\\text{ V}$。"}, {"id": "B_f4", "ch": "ch10", "tier": "高频易错", "q": "光从空气（$n_1=1.0$）射入折射率 $n_2=\\sqrt{3}$ 的介质表面，使反射光成为完全线偏振光的布儒斯特角 $i_0=$ ____ 度。", "ansDisplay": "$60^\\circ$", "numeric": 60, "tol": 0.01, "accept": ["60", "60°", "60.0"], "exp": "由 $\\tan i_0=\\frac{n_2}{n_1}=\\sqrt{3}$ 得 $i_0=60^\\circ$。"}, {"id": "B_f5", "ch": "ch9", "tier": "高频易错", "q": "人耳听觉阈值声强为 $I_0=10^{-12}\\text{ W/m}^2$。若某处声波声强为 $I=10^{-5}\\text{ W/m}^2$，其声强级 $L=$ ____ $\\text{dB}$。", "ansDisplay": "$70\\text{ dB}$", "numeric": 70, "tol": 0.01, "accept": ["70", "70.0"], "exp": "$L=10\\lg\\frac{10^{-5}}{10^{-12}}=10\\lg 10^7=70\\text{ dB}$。"}], "calc": [{"id": "B_c1", "ch": "ch1a", "tier": "核心必考", "title": "计算题1（第1章 力学基本定律与刚体转动｜10分）", "q": "质量 $M=4.0\\text{ kg}$、半径 $R=0.20\\text{ m}$ 的均质实心圆盘绕水平光滑中心轴转动，盘边缘绕有轻绳并悬挂质量 $m=2.0\\text{ kg}$ 的重物（取 $g=10\\text{ m/s}^2$，绳与盘无相对滑动）。（1）写出重物平动方程、圆盘转动方程和运动学约束，求出重物下落加速度 $a$ 和绳中张力 $T$；（2）重物从静止下落 $h=1.0\\text{ m}$ 时，求其速度 $v$ 及圆盘的角速度 $\\omega$（结果保留三位有效数字）。", "rubric": [{"label": "正确写出 $mg-T=ma$、$TR=J\\alpha$、$a=R\\alpha$ 及 $J=\\frac{1}{2}MR^2$", "pts": 4}, {"label": "联立求出加速度 $a=5.0\\text{ m/s}^2$ 与张力 $T=10.0\\text{ N}$", "pts": 3}, {"label": "求出下落 $1.0\\text{ m}$ 末速度 $v=\\sqrt{10}\\approx 3.16\\text{ m/s}$ 和角速度 $\\omega\\approx 15.8\\text{ rad/s}$", "pts": 3}], "solution": "（1）圆盘转动惯量 $J=\\frac{1}{2}MR^2$。列方程：\n- 重物：$mg-T=ma$\n- 圆盘：$TR=J\\alpha=\\frac{1}{2}MR^2\\alpha$\n- 无滑约束：$a=R\\alpha$\n由后两式得 $T=\\frac{1}{2}Ma$。代入第一式：\n$$a=\\frac{m}{m+\\frac{1}{2}M}g=\\frac{2.0}{2.0+2.0}\\times 10=5.0\\text{ m/s}^2$$\n$$T=\\frac{1}{2}Ma=\\frac{1}{2}\\times 4.0\\times 5.0=10.0\\text{ N}$$\n（2）由匀加速公式 $v^2=2ah$ 得：\n$$v=\\sqrt{2\\times 5.0\\times 1.0}=\\sqrt{10}\\approx 3.16\\text{ m/s}$$\n圆盘角速度：\n$$\\omega=\\frac{v}{R}=\\frac{\\sqrt{10}}{0.20}=5\\sqrt{10}\\approx 15.8\\text{ rad/s}$$", "pitfall": "切勿误写 $T=mg=20\\text{ N}$；也可利用机械能守恒 $mgh=\\frac{1}{2}mv^2+\\frac{1}{2}J\\omega^2$ 交叉验证第（2）问。"}, {"id": "B_c2", "ch": "ch8", "tier": "核心必考", "title": "计算题2（第8章 振动和波与声学｜10分）", "q": "一平面简谐波沿 $+x$ 方向传播，振幅 $A=0.05\\text{ m}$，周期 $T=0.40\\text{ s}$，波长 $\\lambda=2.0\\text{ m}$。已知 $t=0$ 时原点 $x=0$ 处质点位移 $y=0$ 且向 $+y$ 方向运动。（1）求角频率 $\\omega$、波速 $u$ 和原点初相 $\\varphi_0$，并写出波函数 $y(x,t)$；（2）求同一时刻 $x_1=0.5\\text{ m}$ 与 $x_2=1.5\\text{ m}$ 两质点的相位差 $\\Delta\\varphi$；（3）若该声波在空气（$u=340\\text{ m/s}$）中传播，遇迎面以 $v_o=17\\text{ m/s}$ 跑来的观察者，且声源本身频率 $\\nu=1000\\text{ Hz}$ 静止不动，求观察者接收到的频率 $\\nu'$。", "rubric": [{"label": "求得 $\\omega=5\\pi\\text{ rad/s}$、波速 $u=5.0\\text{ m/s}$ 和初相 $\\varphi_0=-\\pi/2$", "pts": 3}, {"label": "正确写出波函数 $y=0.05\\cos(5\\pi t-\\pi x-\\frac{\\pi}{2})\\text{ m}$", "pts": 3}, {"label": "算出相位差 $\\Delta\\varphi=\\pi$（反相）", "pts": 2}, {"label": "观察者靠近分子加，算出 $\\nu'=1050\\text{ Hz}$", "pts": 2}], "solution": "（1）$\\omega=\\frac{2\\pi}{T}=\\frac{2\\pi}{0.40}=5\\pi\\text{ rad/s}$，$u=\\frac{\\lambda}{T}=\\frac{2.0}{0.40}=5.0\\text{ m/s}$，$k=\\frac{2\\pi}{\\lambda}=\\pi\\text{ m}^{-1}$。\n$t=0, x=0$ 时 $y=0$ 且 $v>0$，由旋转矢量法知矢量在负 $y$ 轴（$-\\pi/2$ 位置），故 $\\varphi_0=-\\frac{\\pi}{2}$。\n沿 $+x$ 传播的波函数为：\n$$y(x,t)=0.05\\cos\\left(5\\pi t-\\pi x-\\frac{\\pi}{2}\\right)\\text{ m}$$\n（2）同一时刻两点相位差：\n$$\\Delta\\varphi=\\frac{2\\pi(x_2-x_1)}{\\lambda}=\\frac{2\\pi(1.5-0.5)}{2.0}=\\pi$$\n即两质点振动反相。\n（3）声源静止、观察者靠近（分子加）：\n$$\\nu'=\\frac{u+v_o}{u}\\nu=\\frac{340+17}{340}\\times 1000=1050\\text{ Hz}$$", "pitfall": "旋转矢量法中向 $+y$ 运动时 $\\sin\\varphi_0<0$，切勿将初相误写为 $+\\pi/2$。"}, {"id": "B_c3", "ch": "ch3", "tier": "核心必考", "title": "计算题3（第3章 分子动理论与液体表面｜10分）", "q": "（1）在温度 $T=300\\text{ K}$ 下，求氧气（摩尔质量 $M=0.032\\text{ kg/mol}$）分子的最概然速率 $v_p$、平均速率 $\\overline{v}$ 与方均根速率 $v_{\\text{rms}}$（取 $R=8.31\\text{ J/(mol}\\cdot\\text{K)}$，保留整数）；（2）已知肺泡半径 $R=0.050\\text{ mm}$，正常表面活性物质覆盖时表面张力系数 $\\gamma=0.025\\text{ N/m}$，求肺泡内部所需的附加压强 $\\Delta p$（单层球形液面）。", "rubric": [{"label": "正确列出三种速率公式并代值算出 $v_p\\approx 395\\text{ m/s}$", "pts": 2}, {"label": "算出 $\\overline{v}\\approx 445\\text{ m/s}$ 与 $v_{\\text{rms}}\\approx 483\\text{ m/s}$ 并核对 $v_p<\\overline{v}<v_{\\text{rms}}$", "pts": 4}, {"label": "判断肺泡内壁为单层球形液面，选 $\\Delta p=\\frac{2\\gamma}{R}$ 而非 $\\frac{4\\gamma}{R}$", "pts": 2}, {"label": "单位换算正确并算出 $\\Delta p=1000\\text{ Pa}$", "pts": 2}], "solution": "（1）注意摩尔质量用国际单位 $M=0.032\\text{ kg/mol}$：\n- 最概然速率：$v_p=\\sqrt{\\frac{2RT}{M}}=\\sqrt{\\frac{2\\times 8.31\\times 300}{0.032}}\\approx 395\\text{ m/s}$；\n- 平均速率：$\\overline{v}=\\sqrt{\\frac{8RT}{\\pi M}}=\\sqrt{\\frac{8\\times 8.31\\times 300}{\\pi\\times 0.032}}\\approx 445\\text{ m/s}$；\n- 方均根速率：$v_{\\text{rms}}=\\sqrt{\\frac{3RT}{M}}=\\sqrt{\\frac{3\\times 8.31\\times 300}{0.032}}\\approx 483\\text{ m/s}$。\n检验：满足 $v_p(395)<\\overline{v}(445)<v_{\\text{rms}}(483)$。\n（2）肺泡内壁为单层球形液膜，附加压强：\n$$\\Delta p=\\frac{2\\gamma}{R}=\\frac{2\\times 0.025}{0.050\\times 10^{-3}}=1000\\text{ Pa}$$", "pitfall": "摩尔质量误用 $32\\text{ g/mol}$ 未换算成 $0.032\\text{ kg/mol}$；肺泡误按双层肥皂泡计算。"}, {"id": "B_c4", "ch": "ch6", "tier": "核心必考", "title": "计算题4（第6章 磁场与电磁感应｜10分）", "q": "（1）一载有电流 $I=5.0\\text{ A}$ 的长导线弯成“半无限长直段 + 半径 $R=0.10\\text{ m}$ 的半圆弧 + 半无限长直段”形状，且两条直段延长线均过圆心 $O$。求圆心 $O$ 处的磁感应强度大小 $B_O$；（2）在某质谱仪中，一带正电离子（$q=1.6\\times 10^{-19}\\text{ C}, m=3.2\\times 10^{-26}\\text{ kg}$）通过速度选择器（$E=2.0\\times 10^4\\text{ V/m}, B_1=0.40\\text{ T}$）后垂直进入偏转磁场 $B_2=0.50\\text{ T}$。求离子速率 $v$、偏转半圆轨道半径 $R_{\\text{轨}}$ 及打在底片上与狭缝的距离 $D$（取 $\\mu_0=4\\pi\\times 10^{-7}\\text{ T}\\cdot\\text{m/A}$，保留三位有效数字）。", "rubric": [{"label": "说明两段直导线延长线过圆心，对 $O$ 点磁场贡献均为 0", "pts": 2}, {"label": "由半圆环公式 $B_O=\\frac{\\mu_0 I}{4R}$ 求得 $B_O\\approx 1.57\\times 10^{-5}\\text{ T}$", "pts": 2}, {"label": "由速度选择器 $v=E/B_1$ 求得 $v=5.0\\times 10^4\\text{ m/s}$", "pts": 2}, {"label": "由 $R_{\\text{轨}}=mv/(qB_2)$ 求得 $R_{\\text{轨}}=0.020\\text{ m}=2.00\\text{ cm}$，距离 $D=2R_{\\text{轨}}=4.00\\text{ cm}$", "pts": 4}], "solution": "（1）两段直导线的延长线均穿过圆心 $O$，由毕奥-萨伐尔定律 $d\\mathbf{l}\\times\\mathbf{r}=0$，它们在 $O$ 处产生的磁场均为 0。\n半圆弧（圆心角 $\\pi$）在 $O$ 处的磁感应强度：\n$$B_O=\\frac{\\mu_0 I\\pi}{4\\pi R}=\\frac{\\mu_0 I}{4R}=\\frac{4\\pi\\times 10^{-7}\\times 5.0}{4\\times 0.10}=5\\pi\\times 10^{-6}\\approx 1.57\\times 10^{-5}\\text{ T}$$\n（2）速度选择器内受力平衡 $qE=qvB_1$：\n$$v=\\frac{E}{B_1}=\\frac{2.0\\times 10^4}{0.40}=5.0\\times 10^4\\text{ m/s}$$\n偏转磁场内洛伦兹力提供向心力 $qvB_2=\\frac{mv^2}{R_{\\text{轨}}}$：\n$$R_{\\text{轨}}=\\frac{mv}{qB_2}=\\frac{3.2\\times 10^{-26}\\times 5.0\\times 10^4}{1.6\\times 10^{-19}\\times 0.50}=0.020\\text{ m}=2.00\\text{ cm}$$\n离子打在底片上与狭缝的距离为直径：$D=2R_{\\text{轨}}=0.040\\text{ m}=4.00\\text{ cm}$。", "pitfall": "底片上距狭缝距离是直径 $2R$ 而不是半径 $R$；区分速度选择器磁场 $B_1$ 与偏转磁场 $B_2$。"}, {"id": "B_c5", "ch": "ch10", "tier": "核心必考", "title": "计算题5（第10章 波动光学综合｜10分）", "q": "（1）在单缝夫琅禾费衍射中，缝宽 $a=0.20\\text{ mm}$，透镜焦距（即缝屏距）$D=1.0\\text{ m}$，单色光波长 $\\lambda=600\\text{ nm}$。用半波带法说明第一级暗纹形成条件，并求中央明纹宽度 $\\Delta x_0$；（2）一束波长 $\\lambda=600\\text{ nm}$ 的平行光垂直照射光栅，已知光栅常数 $d=2.4\\times 10^{-6}\\text{ m}$、缝宽 $a=0.8\\times 10^{-6}\\text{ m}$，求该光栅在空气中最多能看到的最高级次 $k_{\\max}$ 并指出哪些级次缺级；（3）一束光强 $I_0=80\\text{ W/m}^2$ 的自然光依次通过偏振化方向夹角为 $30^\\circ$ 的两片偏振片，求最终透射光强 $I$。", "rubric": [{"label": "说明单缝两边缘光程差为 $\\lambda$ 时可分为 2 个半波带成对相消（第1暗纹），求出 $\\Delta x_0=\\frac{2D\\lambda}{a}=6.00\\text{ mm}$", "pts": 4}, {"label": "由 $|k|<d/\\lambda=4$ 得理论最高级次 3，结合 $d/a=3$ 判定 $k=\\pm 3$ 缺级，实际可见最高级次为 2", "pts": 3}, {"label": "自然光过首片减半并套马吕斯定律算出 $I=30.0\\text{ W/m}^2$", "pts": 3}], "solution": "（1）半波带法：当单缝上下边缘光束光程差 $a\\sin\\theta=\\lambda$ 时，波阵面恰好分成 2 个面积相等的半波带，两带对应子波光程差为 $\\lambda/2$ 而两两相消，形成第一级暗纹。小角近似下 $\\theta_1\\approx\\lambda/a$，中央明纹全宽：\n$$\\Delta x_0=\\frac{2D\\lambda}{a}=\\frac{2\\times 1.0\\times 600\\times 10^{-9}}{0.20\\times 10^{-3}}=6.00\\times 10^{-3}\\text{ m}=6.00\\text{ mm}$$\n（2）光栅方程 $d\\sin\\theta=k\\lambda$。由 $|\\sin\\theta|<1$（$90^\\circ$ 无法在屏上显现）：\n$$|k|<\\frac{d}{\\lambda}=\\frac{2.4\\times 10^{-6}}{6.0\\times 10^{-7}}=4$$\n故理论最大级次为 $k=3$。又 $\\frac{d}{a}=\\frac{2.4}{0.8}=3$，由缺级条件 $k=3k'$ 知 $k=\\pm 3$ 级恰好缺级！因此实际能观察到的明条纹级次为 $k=0, \\pm 1, \\pm 2$（最高可见级次为 2）。\n（3）自然光过第一块偏振片：$I_1=\\frac{1}{2}I_0=40\\text{ W/m}^2$。\n过第二块偏振片：$I=I_1\\cos^2 30^\\circ=40\\times\\frac{3}{4}=30.0\\text{ W/m}^2$。", "pitfall": "自然光过首片偏振片漏乘 $\\frac{1}{2}$；光栅算出的 $k=3$ 必须再检查是否缺级！"}]}};
+
+const CH_MAP = {};
+CHAPTERS.forEach(c => { CH_MAP[c.id] = c; });
+
+const DEFAULT_STATE = {
+  donePlan: {},
+  masteredNotes: {},
+  masteredCards: {},
+  masteredTemplates: {},
+  answers: { A: {}, B: {} },
+  fillInputs: { A: {}, B: {} },
+  fillChecked: { A: {}, B: {} },
+  submitted: { A: false, B: false },
+  calcNotes: {},
+  calcRubric: {},
+  wrongIds: [],
+};
+
+let state = loadState();
+let currentTab = 'dashboard';
+let notesTier = '全部';
+let notesChapter = 'ALL';
+let notesQuery = '';
+let clozeMode = false;
+let revealedCloze = {};
+let cardChapter = 'ALL';
+let cardDeck = FLASHCARDS.map(c => c.id);
+let cardIdx = 0;
+let cardFlipped = false;
+let currentPaper = 'A';
+let chapterQuizId = 'ch1a';
+let calcOpenMap = {};
+let tplOpenMap = {};
+let timerSec = 30 * 60;
+let timerInitial = 30 * 60;
+let timerHandle = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    const parsed = JSON.parse(raw);
+    return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed, {
+      answers: Object.assign({ A: {}, B: {} }, parsed.answers || {}),
+      fillInputs: Object.assign({ A: {}, B: {} }, parsed.fillInputs || {}),
+      fillChecked: Object.assign({ A: {}, B: {} }, parsed.fillChecked || {}),
+      submitted: Object.assign({ A: false, B: false }, parsed.submitted || {}),
+    });
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateHeaderStats();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/* Lightweight 100% offline LaTeX -> HTML renderer */
+const SYM_MAP = {
+  alpha: '&alpha;', beta: '&beta;', gamma: '&gamma;', delta: '&delta;',
+  varepsilon: '&epsilon;', epsilon: '&epsilon;', eta: '&eta;', theta: '&theta;',
+  lambda: '&lambda;', mu: '&mu;', nu: '&nu;', pi: '&pi;', rho: '&rho;',
+  sigma: '&sigma;', tau: '&tau;', varphi: '&phi;', phi: '&phi;', omega: '&omega;',
+  Delta: '&Delta;', Sigma: '&Sigma;', Omega: '&Omega;', Phi: '&Phi;',
+  times: '&times;', cdot: '&middot;', pm: '&plusmn;', mp: '&#x2213;',
+  le: '&le;', ge: '&ge;', ne: '&ne;', approx: '&asymp;', propto: '&prop;',
+  infty: '&infin;', oint: '&#x222E;', int: '&int;', partial: '&part;',
+  sum: '&Sigma;', to: '&rarr;', implies: '&rArr;', iff: '&hArr;',
+  circ: '&deg;', dots: '&hellip;', ldots: '&hellip;',
+  lg: 'lg', ln: 'ln', sin: 'sin', cos: 'cos', tan: 'tan',
+  max: 'max', min: 'min',
+};
+
+function readBalanced(str, pos) {
+  while (pos < str.length && str[pos] === ' ') pos++;
+  if (str[pos] === '{') {
+    let depth = 0, i = pos;
+    while (i < str.length) {
+      if (str[i] === '{') depth++;
+      else if (str[i] === '}') {
+        depth--;
+        if (depth === 0) return { content: str.slice(pos + 1, i), next: i + 1 };
+      }
+      i++;
+    }
+    return { content: str.slice(pos + 1), next: str.length };
+  }
+  if (str[pos] === '\\') {
+    const m = str.slice(pos).match(/^\\[a-zA-Z]+/);
+    if (m) return { content: m[0], next: pos + m[0].length };
+  }
+  return { content: str[pos] || '', next: pos + 1 };
+}
+
+function texToHtml(tex) {
+  let s = String(tex);
+  let out = '';
+  let i = 0;
+  while (i < s.length) {
+    const ch = s[i];
+    if (ch === '\\') {
+      if (s[i + 1] === ',' || s[i + 1] === ';') { out += '&thinsp;'; i += 2; continue; }
+      if (s[i + 1] === ' ') { out += ' '; i += 2; continue; }
+      if (s[i + 1] === '{' || s[i + 1] === '}') { out += s[i + 1]; i += 2; continue; }
+      const m = s.slice(i).match(/^\\([a-zA-Z]+)/);
+      if (m) {
+        const cmd = m[1];
+        i += m[0].length;
+        if (cmd === 'frac' || cmd === 'dfrac') {
+          const a = readBalanced(s, i);
+          const b = readBalanced(s, a.next);
+          out += `<span class="frac"><span class="num">${texToHtml(a.content)}</span><span class="den">${texToHtml(b.content)}</span></span>`;
+          i = b.next;
+          continue;
+        }
+        if (cmd === 'sqrt') {
+          const a = readBalanced(s, i);
+          out += `<span class="sqrt">&radic;<span class="rad">${texToHtml(a.content)}</span></span>`;
+          i = a.next;
+          continue;
+        }
+        if (cmd === 'vec') {
+          const a = readBalanced(s, i);
+          out += `<span class="vec">${texToHtml(a.content)}</span>`;
+          i = a.next;
+          continue;
+        }
+        if (cmd === 'mathbf') {
+          const a = readBalanced(s, i);
+          out += `<span style="font-weight:700;font-style:normal">${texToHtml(a.content)}</span>`;
+          i = a.next;
+          continue;
+        }
+        if (cmd === 'overline' || cmd === 'bar') {
+          const a = readBalanced(s, i);
+          out += `<span class="bar">${texToHtml(a.content)}</span>`;
+          i = a.next;
+          continue;
+        }
+        if (cmd === 'text' || cmd === 'mathrm') {
+          const a = readBalanced(s, i);
+          out += `<span style="font-style:normal">${escapeHtml(a.content)}</span>`;
+          i = a.next;
+          continue;
+        }
+        if (cmd === 'mathcal') {
+          const a = readBalanced(s, i);
+          out += `<span style="font-style:italic;font-weight:600">${escapeHtml(a.content)}</span>`;
+          i = a.next;
+          continue;
+        }
+        if (cmd === 'left' || cmd === 'right') {
+          continue;
+        }
+        if (SYM_MAP[cmd] !== undefined) {
+          out += SYM_MAP[cmd];
+          continue;
+        }
+        out += escapeHtml(cmd);
+        continue;
+      }
+      i++;
+      continue;
+    }
+    if (ch === '^' || ch === '_') {
+      const tag = ch === '^' ? 'sup' : 'sub';
+      const a = readBalanced(s, i + 1);
+      out += `<${tag}>${texToHtml(a.content)}</${tag}>`;
+      i = a.next;
+      continue;
+    }
+    if (ch === '{' || ch === '}') { i++; continue; }
+    if (ch === "'") { out += '&prime;'; i++; continue; }
+    if (ch === '-') { out += '&minus;'; i++; continue; }
+    if (ch === '<') { out += '&lt;'; i++; continue; }
+    if (ch === '>') { out += '&gt;'; i++; continue; }
+    if (ch === '&') { out += '&amp;'; i++; continue; }
+    out += ch;
+    i++;
+  }
+  return out;
+}
+
+function renderMath(raw) {
+  const s = String(raw || '');
+  const parts = s.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
+  return parts.map(p => {
+    if (p.length > 4 && p.startsWith('$$') && p.endsWith('$$')) {
+      return `<div class="math-block">${texToHtml(p.slice(2, -2))}</div>`;
+    }
+    if (p.length > 2 && p.startsWith('$') && p.endsWith('$')) {
+      return `<span class="math">${texToHtml(p.slice(1, -1))}</span>`;
+    }
+    return escapeHtml(p);
+  }).join('');
+}
+
+function readCloze(str, start) {
+  // start points at '{{'
+  let i = start + 2;
+  let depth = 0;
+  while (i < str.length) {
+    if (str[i] === '{') depth++;
+    else if (str[i] === '}') {
+      if (depth === 0 && str[i + 1] === '}') {
+        return { content: str.slice(start + 2, i), next: i + 2 };
+      }
+      if (depth > 0) depth--;
+    }
+    i++;
+  }
+  return { content: str.slice(start + 2), next: str.length };
+}
+
+function renderClozeText(note) {
+  const s = String(note.text || '');
+  let out = '';
+  let i = 0;
+  let inMath = false;
+  let blankIdx = 0;
+  let buf = '';
+  const flush = () => {
+    if (!buf) return;
+    out += inMath ? `<span class="math">${texToHtml(buf)}</span>` : escapeHtml(buf);
+    buf = '';
+  };
+  while (i < s.length) {
+    if (s[i] === '$' && s[i + 1] !== '$') {
+      flush();
+      inMath = !inMath;
+      i++;
+      continue;
+    }
+    if (s[i] === '{' && s[i + 1] === '{') {
+      flush();
+      const cl = readCloze(s, i);
+      const inner = cl.content;
+      let rendered;
+      if (inMath) {
+        rendered = `<span class="math">${texToHtml(inner)}</span>`;
+      } else if (inner.includes('$')) {
+        rendered = renderMath(inner);
+      } else if (inner.includes('\\') || inner.includes('^') || inner.includes('_')) {
+        rendered = `<span class="math">${texToHtml(inner)}</span>`;
+      } else {
+        rendered = escapeHtml(inner);
+      }
+      if (!clozeMode) {
+        out += `<span style="border-bottom:1.5px solid var(--primary);padding:0 2px;font-weight:500">${rendered}</span>`;
+      } else {
+        const key = note.id + '_' + blankIdx++;
+        const rev = !!revealedCloze[key];
+        out += `<span class="cloze-blank ${rev ? 'revealed' : ''}" data-ckey="${key}">${rendered}</span>`;
+      }
+      i = cl.next;
+      continue;
+    }
+    buf += s[i];
+    i++;
+  }
+  flush();
+  return out;
+}
+
+/* Fill-in-the-blank smart checker */
+function normalizeFillStr(str) {
+  return String(str || '').trim().toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/°|度/g, '')
+    .replace(/，/g, '.')
+    .replace(/×10\^/g, 'e')
+    .replace(/×10\*\*/g, 'e');
+}
+
+function checkFillAnswer(q, userStr) {
+  const norm = normalizeFillStr(userStr);
+  if (!norm) return false;
+  if (Array.isArray(q.accept)) {
+    for (const acc of q.accept) {
+      if (norm === normalizeFillStr(acc)) return true;
+    }
+  }
+  if (typeof q.numeric === 'number') {
+    const numMatch = norm.replace(/[^\d.eE+\-\/]/g, '');
+    let val = NaN;
+    if (numMatch.includes('/')) {
+      const ps = numMatch.split('/');
+      if (ps.length === 2 && Number(ps[1]) !== 0) val = Number(ps[0]) / Number(ps[1]);
+    } else {
+      val = Number(numMatch);
+    }
+    if (!Number.isNaN(val)) {
+      const tol = typeof q.tol === 'number' ? q.tol : 0.02;
+      if (q.numeric === 0) return Math.abs(val) < 1e-6;
+      return Math.abs(val - q.numeric) <= Math.abs(q.numeric) * tol + 1e-9;
+    }
+  }
+  return false;
+}
+
+function tierClass(tier) {
+  if (tier === '核心必考') return 'tag-core';
+  if (tier === '高频易错') return 'tag-trap';
+  return 'tag-legacy';
+}
+
+function findQuestionById(qid) {
+  for (const p of ['A', 'B']) {
+    const m = EXAMS[p].mcq.find(x => x.id === qid);
+    if (m) return { paper: p, type: 'mcq', item: m };
+    const t = EXAMS[p].tf.find(x => x.id === qid);
+    if (t) return { paper: p, type: 'tf', item: t };
+    const f = EXAMS[p].fill.find(x => x.id === qid);
+    if (f) return { paper: p, type: 'fill', item: f };
+  }
+  return null;
+}
+
+function syncWrongPool(paperKey) {
+  const p = EXAMS[paperKey];
+  const ansMap = state.answers[paperKey] || {};
+  const addOrRemove = (qid, isRight) => {
+    const idx = state.wrongIds.indexOf(qid);
+    if (!isRight && idx === -1) state.wrongIds.push(qid);
+    if (isRight && idx !== -1) state.wrongIds.splice(idx, 1);
+  };
+  p.mcq.forEach(q => { if (ansMap[q.id] !== undefined) addOrRemove(q.id, ansMap[q.id] === q.ans); });
+  p.tf.forEach(q => { if (ansMap[q.id] !== undefined) addOrRemove(q.id, ansMap[q.id] === q.ans); });
+  p.fill.forEach(q => {
+    if (state.fillChecked[paperKey][q.id]) {
+      const ok = checkFillAnswer(q, state.fillInputs[paperKey][q.id] || '');
+      addOrRemove(q.id, ok);
+    }
+  });
+}
+
+function calcChapterMastery(chId) {
+  const notes = NOTES_DATA.filter(n => n.ch === chId);
+  const cards = FLASHCARDS.filter(c => c.ch === chId);
+  let total = notes.length + cards.length;
+  let done = notes.filter(n => state.masteredNotes[n.id]).length + cards.filter(c => state.masteredCards[c.id]).length;
+  let qTotal = 0, qRight = 0;
+  for (const p of ['A', 'B']) {
+    EXAMS[p].mcq.filter(q => q.ch === chId).forEach(q => {
+      qTotal++;
+      if (state.answers[p][q.id] === q.ans) qRight++;
+    });
+    EXAMS[p].tf.filter(q => q.ch === chId).forEach(q => {
+      qTotal++;
+      if (state.answers[p][q.id] === q.ans) qRight++;
+    });
+    EXAMS[p].fill.filter(q => q.ch === chId).forEach(q => {
+      qTotal++;
+      if (state.fillChecked[p][q.id] && checkFillAnswer(q, state.fillInputs[p][q.id] || '')) qRight++;
+    });
+  }
+  total += qTotal;
+  done += qRight;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  return { pct, done, total, noteDone: notes.filter(n => state.masteredNotes[n.id]).length, noteTotal: notes.length, cardDone: cards.filter(c => state.masteredCards[c.id]).length, cardTotal: cards.length, qRight, qTotal };
+}
+
+function updateHeaderStats() {
+  const donePlan = PLAN_MODULES.filter(m => state.donePlan[m.id]).length;
+  document.getElementById('stat-plan').textContent = `${donePlan} / ${PLAN_MODULES.length} 次`;
+  let totalItems = 0, doneItems = 0;
+  CHAPTERS.forEach(c => {
+    const m = calcChapterMastery(c.id);
+    totalItems += m.total;
+    doneItems += m.done;
+  });
+  const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+  document.getElementById('stat-mastery').textContent = `${pct}%`;
+  document.getElementById('stat-wrong').textContent = `${state.wrongIds.length} 题`;
+}
+
+function updateTimerUI() {
+  const m = Math.floor(timerSec / 60);
+  const s = timerSec % 60;
+  document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  document.getElementById('timer-toggle').textContent = timerHandle ? '暂停' : '开始';
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'panel-' + tab));
+  if (tab === 'dashboard') renderDashboard();
+  if (tab === 'notes') renderNotes();
+  if (tab === 'cards') renderCard();
+  if (tab === 'exam') renderExam();
+  if (tab === 'templates') renderTemplates();
+}
+
+function renderDashboard() {
+  let totalItems = 0, doneItems = 0;
+  const matHtml = CHAPTERS.map(ch => {
+    const m = calcChapterMastery(ch.id);
+    totalItems += m.total;
+    doneItems += m.done;
+    const statusCls = m.pct >= 80 ? 'ok' : (m.pct >= 50 ? 'warn' : 'err');
+    const statusLbl = m.pct >= 80 ? '已达标' : (m.pct >= 50 ? '待巩固' : '薄弱预警');
+    return `
+      <div class="subcard stack-sm" data-jump-ch="${ch.id}" style="cursor:pointer">
+        <div class="row between">
+          <span class="xs bold">${escapeHtml(ch.short)}</span>
+          <span class="pill" style="font-size:10px">${escapeHtml(ch.hours)}</span>
+        </div>
+        <div class="row between xs">
+          <span class="mono bold">${m.pct}%</span>
+          <span style="color:var(--${statusCls === 'ok' ? 'success' : (statusCls === 'warn' ? 'warning' : 'error')});font-weight:600">${statusLbl}</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill ${statusCls}" style="width:${m.pct}%"></div></div>
+        <div class="muted" style="font-size:11px">考点 ${m.noteDone}/${m.noteTotal} · 闪卡 ${m.cardDone}/${m.cardTotal} · 题 ${m.qRight}/${m.qTotal}</div>
+      </div>`;
+  }).join('');
+  document.getElementById('matrix-grid').innerHTML = matHtml;
+  document.querySelectorAll('[data-jump-ch]').forEach(el => {
+    el.addEventListener('click', () => {
+      chapterQuizId = el.dataset.jumpCh;
+      currentPaper = 'CHAPTER';
+      document.querySelectorAll('.paper-btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.paper === 'CHAPTER'));
+      switchTab('exam');
+    });
+  });
+
+  const overall = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+  document.getElementById('dash-summary').textContent = `总体掌握 ${overall}%（${doneItems}/${totalItems}）`;
+  const bar = document.getElementById('dash-bar');
+  bar.style.width = `${overall}%`;
+  bar.className = 'bar-fill ' + (overall >= 80 ? 'ok' : (overall >= 50 ? 'warn' : ''));
+
+  document.getElementById('syllabus-diff-list').innerHTML = SYLLABUS_DIFF.map(d =>
+    `<div class="subcard xs"><div class="bold mb-1">${escapeHtml(d.category)}</div><div>${renderMath(d.detail)}</div></div>`
+  ).join('');
+  document.getElementById('errata-list').innerHTML = ERRATA_LIST.map((e, idx) =>
+    `<div class="subcard xs"><div class="bold mb-1" style="color:var(--error)">勘误${idx + 1}：${escapeHtml(e.title)}</div><div>${renderMath(e.detail)}</div></div>`
+  ).join('');
+
+  const donePlan = PLAN_MODULES.filter(m => state.donePlan[m.id]).length;
+  document.getElementById('plan-pct').textContent = `已打卡 ${donePlan} / ${PLAN_MODULES.length}`;
+  document.getElementById('plan-list').innerHTML = PLAN_MODULES.map(mod => {
+    const checked = !!state.donePlan[mod.id];
+    return `
+      <div class="subcard stack-sm" style="${checked ? 'border-color:var(--success)' : ''}">
+        <div class="row between">
+          <label class="row xs bold" style="cursor:pointer;flex:1">
+            <input type="checkbox" class="plan-chk" data-pid="${mod.id}" ${checked ? 'checked' : ''} style="accent-color:var(--primary)" />
+            <span style="${checked ? 'text-decoration:line-through;opacity:0.75' : ''}">${escapeHtml(mod.title)}</span>
+          </label>
+          <span class="pill">${escapeHtml(mod.tag)}</span>
+        </div>
+        <div class="xs muted">${escapeHtml(mod.desc)}</div>
+        <ol class="xs" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px">
+          ${mod.items.map(it => `<li>${renderMath(it)}</li>`).join('')}
+        </ol>
+      </div>`;
+  }).join('');
+  document.querySelectorAll('.plan-chk').forEach(el => {
+    el.addEventListener('change', () => {
+      state.donePlan[el.dataset.pid] = el.checked;
+      saveState();
+      renderDashboard();
+    });
+  });
+}
+
+function initFilters() {
+  const chOpts = '<option value="ALL">全部章节（11板块）</option>' + CHAPTERS.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+  const nc = document.getElementById('notes-chapter');
+  nc.innerHTML = chOpts;
+  nc.addEventListener('change', () => { notesChapter = nc.value; renderNotes(); });
+
+  const cc = document.getElementById('card-chapter');
+  cc.innerHTML = chOpts;
+  cc.addEventListener('change', () => { cardChapter = cc.value; cardIdx = 0; cardFlipped = false; renderCard(); });
+
+  const cqs = document.getElementById('chapter-quiz-select');
+  cqs.innerHTML = CHAPTERS.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+  cqs.addEventListener('change', () => { chapterQuizId = cqs.value; renderExam(); });
+
+  document.querySelectorAll('.tier-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      notesTier = btn.dataset.tier;
+      document.querySelectorAll('.tier-btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.tier === notesTier));
+      renderNotes();
+    });
+  });
+  document.getElementById('notes-search').addEventListener('input', e => { notesQuery = e.target.value.trim(); renderNotes(); });
+  document.getElementById('toggle-cloze').addEventListener('change', e => { clozeMode = e.target.checked; renderNotes(); });
+  document.getElementById('btn-reveal-all').addEventListener('click', () => {
+    NOTES_DATA.forEach(n => { for (let i = 0; i < 8; i++) revealedCloze[n.id + '_' + i] = true; });
+    renderNotes();
+  });
+  document.getElementById('btn-hide-all').addEventListener('click', () => { revealedCloze = {}; renderNotes(); });
+}
+
+function renderNotes() {
+  const list = NOTES_DATA.filter(n => {
+    if (notesTier !== '全部' && n.tier !== notesTier) return false;
+    if (notesChapter !== 'ALL' && n.ch !== notesChapter) return false;
+    if (notesQuery) {
+      const q = notesQuery.toLowerCase();
+      if (!(n.title + n.text + (CH_MAP[n.ch]?.name || '')).toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+  document.getElementById('notes-count').textContent = `共 ${list.length} 条（已掌握 ${list.filter(n => state.masteredNotes[n.id]).length}）`;
+  document.getElementById('notes-list').innerHTML = list.map(n => {
+    const done = !!state.masteredNotes[n.id];
+    const chName = CH_MAP[n.ch] ? CH_MAP[n.ch].short : n.ch;
+    return `
+      <div class="card stack-sm" style="${done ? 'border-color:var(--success)' : ''}">
+        <div class="row between">
+          <div class="row">
+            <span class="${tierClass(n.tier)}">${n.tier}</span>
+            <span class="pill">${escapeHtml(chName)}</span>
+            <span class="sm bold">${escapeHtml(n.title)}</span>
+          </div>
+          <button class="btn note-master-btn ${done ? 'btn-ok' : ''}" data-nid="${n.id}">${done ? '已掌握' : '标记掌握'}</button>
+        </div>
+        <div class="sm" style="line-height:1.85">${renderClozeText(n)}</div>
+      </div>`;
+  }).join('') || '<div class="card muted xs" style="text-align:center;padding:24px">无匹配考点，请调整筛选条件。</div>';
+
+  document.querySelectorAll('.note-master-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.nid;
+      state.masteredNotes[id] = !state.masteredNotes[id];
+      saveState();
+      renderNotes();
+    });
+  });
+  document.querySelectorAll('.cloze-blank').forEach(el => {
+    el.addEventListener('click', () => {
+      const k = el.dataset.ckey;
+      revealedCloze[k] = !revealedCloze[k];
+      el.classList.toggle('revealed', revealedCloze[k]);
+    });
+  });
+}
+
+function getActiveCardDeck() {
+  const onlyUn = document.getElementById('card-unmastered-only').checked;
+  return cardDeck.filter(id => {
+    const c = FLASHCARDS.find(x => x.id === id);
+    if (!c) return false;
+    if (cardChapter !== 'ALL' && c.ch !== cardChapter) return false;
+    if (onlyUn && state.masteredCards[id]) return false;
+    return true;
+  });
+}
+
+function renderCard() {
+  const deck = getActiveCardDeck();
+  const masteredCnt = FLASHCARDS.filter(c => state.masteredCards[c.id]).length;
+  document.getElementById('card-stats').textContent = `已掌握 ${masteredCnt} / ${FLASHCARDS.length}`;
+  if (!deck.length) {
+    document.getElementById('card-pos').textContent = '0 / 0';
+    document.getElementById('card-meta').textContent = '已完成';
+    document.getElementById('card-side-tag').textContent = '全部掌握';
+    document.getElementById('card-body').textContent = '当前筛选队列已全部掌握，取消勾选“仅刷未掌握”或切换章节可继续复习。';
+    return;
+  }
+  if (cardIdx >= deck.length) cardIdx = 0;
+  if (cardIdx < 0) cardIdx = deck.length - 1;
+  const card = FLASHCARDS.find(c => c.id === deck[cardIdx]);
+  document.getElementById('card-pos').textContent = `${cardIdx + 1} / ${deck.length}`;
+  document.getElementById('card-meta').textContent = `${CH_MAP[card.ch] ? CH_MAP[card.ch].name : card.ch}${state.masteredCards[card.id] ? ' · 已掌握' : ''}`;
+  document.getElementById('card-side-tag').textContent = cardFlipped ? '背面：标准答案与避坑（点击翻回）' : '正面：高频考问（点击翻面）';
+  document.getElementById('card-body').innerHTML = renderMath(cardFlipped ? card.a : card.q);
+}
+
+function renderQuestionCards(paperKey, qList, mode, isSub) {
+  const ansMap = state.answers[paperKey];
+  return qList.mcq.map((q, i) => {
+    const picked = ansMap[q.id];
+    const rev = (mode === 'practice' && picked !== undefined) || isSub;
+    return `
+      <div class="q-block stack-sm">
+        <div class="sm semi">${i + 1}. ${renderMath(q.q)} <span class="xs muted" style="font-weight:400">(${CH_MAP[q.ch]?.short || q.ch} · ${q.tier})</span></div>
+        <div class="grid-2 xs">
+          ${q.opts.map((opt, idx) => {
+            let cls = 'opt-btn';
+            if (rev && idx === q.ans) cls += ' ok';
+            else if (rev && picked === idx && idx !== q.ans) cls += ' err';
+            else if (!rev && picked === idx) cls += ' picked';
+            return `<button class="${cls}" data-pk="${paperKey}" data-qid="${q.id}" data-type="mcq" data-val="${idx}">${'ABCD'[idx]}. ${renderMath(opt)}</button>`;
+          }).join('')}
+        </div>
+        ${rev ? `<div class="subcard xs"><strong class="${picked === q.ans ? '' : ''}" style="color:var(--${picked === q.ans ? 'success' : 'error'})">${picked === q.ans ? '回答正确' : '回答错误'}</strong> ｜ 答案：${'ABCD'[q.ans]} ｜ ${renderMath(q.exp)}</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function renderExam() {
+  const host = document.getElementById('exam-content');
+  const sum = document.getElementById('exam-summary');
+  const mode = document.getElementById('exam-mode').value;
+  document.getElementById('exam-controls').classList.toggle('hidden', currentPaper === 'WRONG');
+  document.getElementById('chapter-quiz-select').classList.toggle('hidden', currentPaper !== 'CHAPTER');
+  document.getElementById('chapter-quiz-select').value = chapterQuizId;
+  document.getElementById('exam-submit').classList.toggle('hidden', currentPaper === 'CHAPTER');
+  document.getElementById('exam-reset').classList.toggle('hidden', currentPaper === 'CHAPTER');
+  document.getElementById('exam-mode').classList.toggle('hidden', currentPaper === 'CHAPTER');
+
+  if (currentPaper === 'WRONG') {
+    sum.classList.add('hidden');
+    if (!state.wrongIds.length) {
+      host.innerHTML = `<div class="card xs muted" style="text-align:center;padding:30px">错题重练池为空。做错的单选、判断和填空题会自动汇总到这里。</div>`;
+      return;
+    }
+    host.innerHTML = `<div class="card row between xs"><span>共 <strong>${state.wrongIds.length}</strong> 道错题，重新答对后自动移出错题池。</span><button id="wrong-clear" class="btn btn-danger">清空错题池</button></div>` +
+      state.wrongIds.map((qid, i) => {
+        const info = findQuestionById(qid);
+        if (!info) return '';
+        const q = info.item;
+        if (info.type === 'fill') {
+          return `
+            <div class="card stack-sm">
+              <div class="xs muted">来源：模拟卷${info.paper} · ${CH_MAP[q.ch]?.short || q.ch} · 填空题</div>
+              <div class="sm semi">${i + 1}. ${renderMath(q.q)}</div>
+              <div class="row">
+                <input type="text" class="input-box" id="winp-${qid}" placeholder="输入答案重新作答" style="width:200px" />
+                <button class="btn btn-primary wrong-fill-btn" data-qid="${qid}">判分</button>
+              </div>
+              <div id="wfb-${qid}" class="hidden subcard xs"></div>
+            </div>`;
+        }
+        const isMcq = info.type === 'mcq';
+        return `
+          <div class="card stack-sm">
+            <div class="xs muted">来源：模拟卷${info.paper} · ${CH_MAP[q.ch]?.short || q.ch} · ${isMcq ? '单选题' : '判断题'}</div>
+            <div class="sm semi">${i + 1}. ${renderMath(q.q)}</div>
+            <div class="grid-2 xs">
+              ${(isMcq ? q.opts : ['对', '错']).map((opt, idx) => {
+                const val = isMcq ? idx : (idx === 0);
+                return `<button class="opt-btn wrong-opt" data-qid="${qid}" data-val="${val}">${isMcq ? 'ABCD'[idx] + '. ' : ''}${renderMath(opt)}</button>`;
+              }).join('')}
+            </div>
+            <div id="wfb-${qid}" class="hidden subcard xs"></div>
+          </div>`;
+      }).join('');
+    const clr = document.getElementById('wrong-clear');
+    if (clr) clr.addEventListener('click', () => { state.wrongIds = []; saveState(); renderExam(); });
+    host.querySelectorAll('.wrong-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qid = btn.dataset.qid;
+        const info = findQuestionById(qid);
+        if (!info) return;
+        const userVal = info.type === 'mcq' ? Number(btn.dataset.val) : (btn.dataset.val === 'true');
+        const ok = userVal === info.item.ans;
+        const fb = document.getElementById('wfb-' + qid);
+        fb.classList.remove('hidden');
+        fb.innerHTML = `<strong style="color:var(--${ok ? 'success' : 'error'})">${ok ? '答对了，已移出错题池！' : '仍需巩固。'}</strong> 正确答案：${info.type === 'mcq' ? 'ABCD'[info.item.ans] : (info.item.ans ? '对' : '错')} ｜ ${renderMath(info.item.exp)}`;
+        if (ok) {
+          state.answers[info.paper][qid] = userVal;
+          state.wrongIds = state.wrongIds.filter(x => x !== qid);
+          saveState();
+        }
+      });
+    });
+    host.querySelectorAll('.wrong-fill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qid = btn.dataset.qid;
+        const info = findQuestionById(qid);
+        if (!info) return;
+        const inp = document.getElementById('winp-' + qid).value;
+        const ok = checkFillAnswer(info.item, inp);
+        const fb = document.getElementById('wfb-' + qid);
+        fb.classList.remove('hidden');
+        fb.innerHTML = `<strong style="color:var(--${ok ? 'success' : 'error'})">${ok ? '答对了，已移出错题池！' : '仍需巩固。'}</strong> 参考答案：${renderMath(info.item.ansDisplay)} ｜ ${renderMath(info.item.exp)}`;
+        if (ok) {
+          state.fillInputs[info.paper][qid] = inp;
+          state.fillChecked[info.paper][qid] = true;
+          state.wrongIds = state.wrongIds.filter(x => x !== qid);
+          saveState();
+        }
+      });
+    });
+    return;
+  }
+
+  if (currentPaper === 'CHAPTER') {
+    const ch = CH_MAP[chapterQuizId];
+    const m = calcChapterMastery(chapterQuizId);
+    sum.classList.remove('hidden');
+    sum.innerHTML = `<div class="row between"><span class="sm bold">${escapeHtml(ch.name)} 掌握度抽测</span><span class="xs mono">当前掌握度 ${m.pct}%（考点 ${m.noteDone}/${m.noteTotal} · 闪卡 ${m.cardDone}/${m.cardTotal} · 客观题 ${m.qRight}/${m.qTotal}）</span></div><div class="bar-bg"><div class="bar-fill ${m.pct >= 80 ? 'ok' : (m.pct >= 50 ? 'warn' : 'err')}" style="width:${m.pct}%"></div></div>`;
+
+    const blocks = [];
+    ['A', 'B'].forEach(pk => {
+      const p = EXAMS[pk];
+      const mcqs = p.mcq.filter(q => q.ch === chapterQuizId);
+      const tfs = p.tf.filter(q => q.ch === chapterQuizId);
+      const fills = p.fill.filter(q => q.ch === chapterQuizId);
+      const calcs = p.calc.filter(q => q.ch === chapterQuizId);
+      if (mcqs.length) blocks.push(`<div class="card stack"><h3 class="sm bold pb-2">模拟卷${pk} · 单选题</h3>${renderQuestionCards(pk, { mcq: mcqs }, 'practice', false)}</div>`);
+      if (tfs.length) {
+        blocks.push(`<div class="card stack"><h3 class="sm bold pb-2">模拟卷${pk} · 判断题</h3>${tfs.map((q, idx) => renderTfItem(pk, q, idx, 'practice', false)).join('')}</div>`);
+      }
+      if (fills.length) {
+        blocks.push(`<div class="card stack"><h3 class="sm bold pb-2">模拟卷${pk} · 填空题</h3>${fills.map((q, idx) => renderFillItem(pk, q, idx, 'practice', false)).join('')}</div>`);
+      }
+      if (calcs.length) {
+        blocks.push(`<div class="card stack"><h3 class="sm bold pb-2">模拟卷${pk} · 计算大题</h3>${calcs.map(q => renderCalcItem(q)).join('')}</div>`);
+      }
+    });
+    host.innerHTML = blocks.join('') || '<div class="card xs muted" style="text-align:center;padding:24px">本章暂未分配独立试卷题，请到“考点挖空”和“闪卡”刷满。</div>';
+    bindExamDynamicEvents(host, 'practice', false);
+    return;
+  }
+
+  const p = EXAMS[currentPaper];
+  const ansMap = state.answers[currentPaper];
+  const isSub = !!state.submitted[currentPaper];
+
+  let scoreMcq = 0, scoreTf = 0, scoreFill = 0, scoreCalc = 0, answeredCnt = 0;
+  p.mcq.forEach(q => { if (ansMap[q.id] !== undefined) { answeredCnt++; if (ansMap[q.id] === q.ans) scoreMcq += 2; } });
+  p.tf.forEach(q => { if (ansMap[q.id] !== undefined) { answeredCnt++; if (ansMap[q.id] === q.ans) scoreTf += 1; } });
+  p.fill.forEach(q => {
+    if (state.fillChecked[currentPaper][q.id] || isSub) {
+      if ((state.fillInputs[currentPaper][q.id] || '').trim()) answeredCnt++;
+      if (checkFillAnswer(q, state.fillInputs[currentPaper][q.id] || '')) scoreFill += 2;
+    }
+  });
+  p.calc.forEach(c => c.rubric.forEach((r, idx) => { if (state.calcRubric[c.id + '_' + idx]) scoreCalc += r.pts; }));
+
+  if (isSub || (mode === 'practice' && answeredCnt > 0)) {
+    sum.classList.remove('hidden');
+    let diagHtml = '';
+    if (isSub) {
+      const chStats = {};
+      p.mcq.forEach(q => { chStats[q.ch] = chStats[q.ch] || { t: 0, r: 0 }; chStats[q.ch].t += 2; if (ansMap[q.id] === q.ans) chStats[q.ch].r += 2; });
+      p.tf.forEach(q => { chStats[q.ch] = chStats[q.ch] || { t: 0, r: 0 }; chStats[q.ch].t += 1; if (ansMap[q.id] === q.ans) chStats[q.ch].r += 1; });
+      p.fill.forEach(q => { chStats[q.ch] = chStats[q.ch] || { t: 0, r: 0 }; chStats[q.ch].t += 2; if (checkFillAnswer(q, state.fillInputs[currentPaper][q.id] || '')) chStats[q.ch].r += 2; });
+      diagHtml = `<div class="mt-2" style="overflow-x:auto"><table class="diag"><tr><th>章节</th>${Object.keys(chStats).map(k => `<th>${escapeHtml(CH_MAP[k]?.short || k)}</th>`).join('')}</tr><tr><td>客观题得分</td>${Object.keys(chStats).map(k => `<td>${chStats[k].r}/${chStats[k].t}</td>`).join('')}</tr></table></div>`;
+    }
+    sum.innerHTML = `<div class="row between"><span class="sm bold">${escapeHtml(p.title)} 成绩单</span><span class="xs mono">单选 ${scoreMcq}/30 ｜ 判断 ${scoreTf}/10 ｜ 填空 ${scoreFill}/10 ｜ 计算自评 ${scoreCalc}/50 ｜ <strong>总分 ${scoreMcq + scoreTf + scoreFill + scoreCalc}/100</strong></span></div>${diagHtml}`;
+  } else {
+    sum.classList.add('hidden');
+  }
+
+  host.innerHTML = `
+    <div class="card stack">
+      <div class="pb-2">
+        <div class="base bold">${escapeHtml(p.title)} —— ${escapeHtml(p.subtitle)}</div>
+        <div class="xs muted mt-1">题型分值：单选 15×2（30分）+ 判断 10×1（10分）+ 填空 5×2（10分）+ 计算 5×10（50分）。建议限时 120 分钟。</div>
+      </div>
+    </div>
+    <div class="card stack"><h3 class="sm bold pb-2">一、单项选择题（15题 × 2分 = 30分）</h3>${renderQuestionCards(currentPaper, p, mode, isSub)}</div>
+    <div class="card stack"><h3 class="sm bold pb-2">二、概念判断题（10题 × 1分 = 10分）</h3>${p.tf.map((q, i) => renderTfItem(currentPaper, q, i, mode, isSub)).join('')}</div>
+    <div class="card stack"><h3 class="sm bold pb-2">三、核心填空题（5题 × 2分 = 10分｜支持数值误差 ±2% 自动判分）</h3>${p.fill.map((q, i) => renderFillItem(currentPaper, q, i, mode, isSub)).join('')}</div>
+    <div class="card stack"><h3 class="sm bold pb-2">四、计算与综合分析题（5题 × 10分 = 50分｜草稿记录 + 分步采分点自评）</h3>${p.calc.map(c => renderCalcItem(c)).join('')}</div>
+  `;
+  bindExamDynamicEvents(host, mode, isSub);
+}
+
+function renderTfItem(pk, q, idx, mode, isSub) {
+  const picked = state.answers[pk][q.id];
+  const rev = (mode === 'practice' && picked !== undefined) || isSub;
+  return `
+    <div class="q-block stack-sm">
+      <div class="row between">
+        <div class="sm" style="flex:1;min-width:220px">${idx + 1}. ${renderMath(q.q)} <span class="xs muted">(${CH_MAP[q.ch]?.short || q.ch})</span></div>
+        <div class="row xs">
+          ${[true, false].map(val => {
+            let cls = 'opt-btn';
+            if (rev && val === q.ans) cls += ' ok';
+            else if (rev && picked === val && val !== q.ans) cls += ' err';
+            else if (!rev && picked === val) cls += ' picked';
+            return `<button class="${cls}" style="padding:5px 14px" data-pk="${pk}" data-qid="${q.id}" data-type="tf" data-val="${val}">${val ? '对' : '错'}</button>`;
+          }).join('')}
+        </div>
+      </div>
+      ${rev ? `<div class="subcard xs"><strong style="color:var(--${picked === q.ans ? 'success' : 'error'})">${picked === q.ans ? '正确' : '错误'}</strong> ｜ 答案：${q.ans ? '对' : '错'} ｜ ${renderMath(q.exp)}</div>` : ''}
+    </div>`;
+}
+
+function renderFillItem(pk, q, idx, mode, isSub) {
+  const val = state.fillInputs[pk][q.id] || '';
+  const checked = !!state.fillChecked[pk][q.id];
+  const rev = (mode === 'practice' && checked) || isSub;
+  const ok = rev ? checkFillAnswer(q, val) : false;
+  return `
+    <div class="q-block stack-sm">
+      <div class="sm">${idx + 1}. ${renderMath(q.q)} <span class="xs muted">(${CH_MAP[q.ch]?.short || q.ch})</span></div>
+      <div class="row">
+        <input type="text" class="input-box fill-input" data-pk="${pk}" data-qid="${q.id}" value="${escapeHtml(val)}" placeholder="仅填数字（不必带单位）" style="width:200px" />
+        ${mode === 'practice' ? `<button class="btn btn-primary fill-check-btn" data-pk="${pk}" data-qid="${q.id}">判分</button>` : ''}
+      </div>
+      ${rev ? `<div class="subcard xs"><strong style="color:var(--${ok ? 'success' : 'error'})">${ok ? '回答正确' : '回答有误'}</strong> ｜ 标准答案：${renderMath(q.ansDisplay)} ｜ ${renderMath(q.exp)}</div>` : ''}
+    </div>`;
+}
+
+function renderCalcItem(c) {
+  let selfScore = 0;
+  c.rubric.forEach((r, idx) => { if (state.calcRubric[c.id + '_' + idx]) selfScore += r.pts; });
+  const open = !!calcOpenMap[c.id];
+  return `
+    <div class="subcard stack">
+      <div class="row between">
+        <span class="sm bold">${escapeHtml(c.title)}</span>
+        <span class="pill">${CH_MAP[c.ch]?.short || c.ch}</span>
+      </div>
+      <div class="sm" style="line-height:1.7">${renderMath(c.q)}</div>
+      <textarea class="input-box calc-ta" data-cid="${c.id}" rows="3" placeholder="在此记录解题关键方程或草稿（自动本地保存）...">${escapeHtml(state.calcNotes[c.id] || '')}</textarea>
+      <div class="stack-sm">
+        <div class="row between xs">
+          <span class="semi">分步采分点自评（勾选已写出的关键步）</span>
+          <span class="mono bold">自评得分：${selfScore} / 10</span>
+        </div>
+        <div class="grid-2 xs">
+          ${c.rubric.map((r, idx) => {
+            const k = c.id + '_' + idx;
+            const chk = !!state.calcRubric[k];
+            return `<label class="row" style="align-items:flex-start;padding:7px 9px;border:1px solid var(--border);border-radius:8px;background:var(--card);cursor:pointer"><input type="checkbox" class="calc-rubric" data-rkey="${k}" ${chk ? 'checked' : ''} style="margin-top:3px;accent-color:var(--primary)" /><span>${renderMath(r.label)} <strong>(${r.pts}分)</strong></span></label>`;
+          }).join('')}
+        </div>
+      </div>
+      <div>
+        <button class="btn calc-toggle-btn" data-cid="${c.id}" style="border-color:var(--primary);color:var(--primary)">${open ? '收起完整解答与易错提醒' : '展开完整解答与易错提醒'}</button>
+      </div>
+      ${open ? `<div class="card xs stack-sm"><div class="preline" style="line-height:1.8">${renderMath(c.solution)}</div><div class="pt-2" style="color:var(--error)"><strong>易错提醒：</strong>${renderMath(c.pitfall)}</div></div>` : ''}
+    </div>`;
+}
+
+function bindExamDynamicEvents(host, mode, isSub) {
+  host.querySelectorAll('.opt-btn[data-qid]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pk = btn.dataset.pk;
+      const qid = btn.dataset.qid;
+      const val = btn.dataset.type === 'mcq' ? Number(btn.dataset.val) : (btn.dataset.val === 'true');
+      state.answers[pk][qid] = val;
+      if (mode === 'practice' || isSub) syncWrongPool(pk);
+      saveState();
+      renderExam();
+    });
+  });
+  host.querySelectorAll('.fill-input').forEach(inp => {
+    inp.addEventListener('input', () => {
+      state.fillInputs[inp.dataset.pk][inp.dataset.qid] = inp.value;
+      saveState();
+    });
+  });
+  host.querySelectorAll('.fill-check-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pk = btn.dataset.pk;
+      const qid = btn.dataset.qid;
+      state.fillChecked[pk][qid] = true;
+      syncWrongPool(pk);
+      saveState();
+      renderExam();
+    });
+  });
+  host.querySelectorAll('.calc-ta').forEach(ta => {
+    ta.addEventListener('input', () => {
+      state.calcNotes[ta.dataset.cid] = ta.value;
+      saveState();
+    });
+  });
+  host.querySelectorAll('.calc-rubric').forEach(el => {
+    el.addEventListener('change', () => {
+      state.calcRubric[el.dataset.rkey] = el.checked;
+      saveState();
+      renderExam();
+    });
+  });
+  host.querySelectorAll('.calc-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.cid;
+      calcOpenMap[id] = !calcOpenMap[id];
+      renderExam();
+    });
+  });
+}
+
+function renderTemplates() {
+  const host = document.getElementById('templates-list');
+  host.innerHTML = TEMPLATES.map(t => {
+    const open = tplOpenMap[t.id] !== false;
+    const done = !!state.masteredTemplates[t.id];
+    return `
+      <div class="card stack-sm" style="${done ? 'border-color:var(--success)' : ''}">
+        <div class="row between">
+          <div class="stack-sm" style="flex:1">
+            <div class="xs muted">${escapeHtml(CH_MAP[t.ch]?.name || t.ch)} ｜ 破题信号：${renderMath(t.signal)}</div>
+            <h3 class="base bold">${escapeHtml(t.title)}</h3>
+          </div>
+          <div class="row">
+            <button class="btn tpl-toggle-btn" data-tid="${t.id}">${open ? '收起解答' : '显示解答'}</button>
+            <button class="btn tpl-master-btn ${done ? 'btn-ok' : ''}" data-tid="${t.id}">${done ? '已通关' : '标记通关'}</button>
+          </div>
+        </div>
+        ${open ? `
+          <div class="stack-sm xs pt-2" style="line-height:1.75">
+            <div><strong>四步解题骨架：</strong><ol>${t.steps.map(st => `<li>${renderMath(st)}</li>`).join('')}</ol></div>
+            <div class="subcard"><strong>易错红线：</strong><span style="color:var(--error)">${renderMath(t.pitfall)}</span></div>
+            <div class="subcard"><div><strong>验算例题：</strong>${renderMath(t.example)}</div><div class="mt-1"><strong>标准解：</strong>${renderMath(t.solution)}</div></div>
+          </div>` : `<div class="xs muted pt-2">已隐藏步骤与例题解答，请先在草稿纸口述或写下四步骨架后再展开核对。</div>`}
+      </div>`;
+  }).join('');
+  host.querySelectorAll('.tpl-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.tid;
+      tplOpenMap[id] = tplOpenMap[id] === false ? true : false;
+      renderTemplates();
+    });
+  });
+  host.querySelectorAll('.tpl-master-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.tid;
+      state.masteredTemplates[id] = !state.masteredTemplates[id];
+      saveState();
+      renderTemplates();
+    });
+  });
+}
+
+function bindEvents() {
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      const mins = Number(btn.dataset.preset);
+      timerInitial = mins * 60;
+      timerSec = timerInitial;
+      document.getElementById('timer-label').textContent = mins === 120 ? '模考模式' : (mins === 60 ? '突破模式' : '每日切片');
+      updateTimerUI();
+    });
+  });
+  document.getElementById('timer-toggle').addEventListener('click', () => {
+    if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+    else {
+      timerHandle = setInterval(() => {
+        if (timerSec > 0) { timerSec--; updateTimerUI(); }
+        else { clearInterval(timerHandle); timerHandle = null; updateTimerUI(); }
+      }, 1000);
+    }
+    updateTimerUI();
+  });
+  document.getElementById('timer-reset').addEventListener('click', () => {
+    if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+    timerSec = timerInitial;
+    updateTimerUI();
+  });
+
+  document.getElementById('btn-export').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'phy136_progress_backup.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('input-import').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(String(reader.result));
+        state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), obj);
+        saveState();
+        switchTab(currentTab);
+      } catch (err) { alert('备份文件格式无效'); }
+    };
+    reader.readAsText(file);
+  });
+  document.getElementById('btn-reset-all').addEventListener('click', () => {
+    if (!confirm('确认清空全部打卡、掌握标记、作答与错题记录？')) return;
+    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    saveState();
+    switchTab(currentTab);
+  });
+
+  document.getElementById('flashcard').addEventListener('click', () => { cardFlipped = !cardFlipped; renderCard(); });
+  document.getElementById('card-prev').addEventListener('click', () => { cardIdx--; cardFlipped = false; renderCard(); });
+  document.getElementById('card-next').addEventListener('click', () => { cardIdx++; cardFlipped = false; renderCard(); });
+  document.getElementById('card-unmastered-only').addEventListener('change', () => { cardIdx = 0; cardFlipped = false; renderCard(); });
+  document.getElementById('card-shuffle').addEventListener('click', () => {
+    for (let i = cardDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cardDeck[i], cardDeck[j]] = [cardDeck[j], cardDeck[i]];
+    }
+    cardIdx = 0; cardFlipped = false; renderCard();
+  });
+  document.getElementById('card-master').addEventListener('click', () => {
+    const deck = getActiveCardDeck();
+    if (!deck.length) return;
+    const id = deck[cardIdx];
+    state.masteredCards[id] = true;
+    cardFlipped = false;
+    if (!document.getElementById('card-unmastered-only').checked) cardIdx++;
+    saveState();
+    renderCard();
+  });
+  document.getElementById('card-retry').addEventListener('click', () => {
+    const deck = getActiveCardDeck();
+    if (!deck.length) return;
+    const id = deck[cardIdx];
+    state.masteredCards[id] = false;
+    cardFlipped = false;
+    cardIdx++;
+    saveState();
+    renderCard();
+  });
+
+  document.querySelectorAll('.paper-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentPaper = btn.dataset.paper;
+      document.querySelectorAll('.paper-btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.paper === currentPaper));
+      renderExam();
+    });
+  });
+  document.getElementById('exam-mode').addEventListener('change', renderExam);
+  document.getElementById('exam-submit').addEventListener('click', () => {
+    if (currentPaper !== 'A' && currentPaper !== 'B') return;
+    state.submitted[currentPaper] = true;
+    EXAMS[currentPaper].fill.forEach(q => { state.fillChecked[currentPaper][q.id] = true; });
+    syncWrongPool(currentPaper);
+    saveState();
+    renderExam();
+  });
+  document.getElementById('exam-reset').addEventListener('click', () => {
+    if (currentPaper !== 'A' && currentPaper !== 'B') return;
+    state.answers[currentPaper] = {};
+    state.fillInputs[currentPaper] = {};
+    state.fillChecked[currentPaper] = {};
+    state.submitted[currentPaper] = false;
+    saveState();
+    renderExam();
+  });
+
+  document.getElementById('tpl-hide-all').addEventListener('click', () => {
+    TEMPLATES.forEach(t => tplOpenMap[t.id] = false);
+    renderTemplates();
+  });
+  document.getElementById('tpl-show-all').addEventListener('click', () => {
+    TEMPLATES.forEach(t => tplOpenMap[t.id] = true);
+    renderTemplates();
+  });
+
+  const tbtn = document.getElementById('btn-theme');
+  let savedTheme = '';
+  try { savedTheme = localStorage.getItem('phy136_theme') || ''; } catch (e) {}
+  if (savedTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    tbtn.textContent = '浅色模式';
+  }
+  tbtn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      document.documentElement.removeAttribute('data-theme');
+      tbtn.textContent = '深色模式';
+      try { localStorage.setItem('phy136_theme', 'light'); } catch (e) {}
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      tbtn.textContent = '浅色模式';
+      try { localStorage.setItem('phy136_theme', 'dark'); } catch (e) {}
+    }
+  });
+}
+
+initFilters();
+bindEvents();
+updateTimerUI();
+updateHeaderStats();
+switchTab('dashboard');
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

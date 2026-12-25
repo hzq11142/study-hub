@@ -1,0 +1,4126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>医学基础化学 · 14天冲刺交互复习台</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 0;
+      padding: 0;
+    }
+    .surface-card {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+    }
+    .surface-sub {
+      background-color: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .pill-primary {
+      background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .pill-success {
+      background-color: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+    }
+    .pill-warning {
+      background-color: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 32%, transparent);
+    }
+    .pill-error {
+      background-color: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
+    }
+    .pill-muted {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-secondary:hover {
+      background-color: color-mix(in srgb, var(--primary) 10%, var(--secondary));
+    }
+    .tab-btn {
+      color: var(--muted-foreground);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--foreground); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+    .chem-formula {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background-color: color-mix(in srgb, var(--primary) 8%, var(--content));
+      color: var(--code-foreground);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+    .frac .num {
+      border-bottom: 1px solid currentColor;
+      padding: 0 4px 1px;
+    }
+    .frac .den {
+      padding: 1px 4px 0;
+    }
+    .flashcard-inner {
+      transition: transform 0.35s ease;
+      transform-style: preserve-3d;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input, select, textarea {
+      background-color: var(--content);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid color-mix(in srgb, var(--primary) 40%, transparent);
+      border-color: var(--primary);
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted-foreground);
+      font-weight: 600;
+      background-color: var(--content);
+    }
+  </style>
+
+  <style id="offline-theme-vars">
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #0f172a;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --accent: #0ea5e9;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0891b2;
+      --chart-3: #16a34a;
+      --chart-4: #d97706;
+      --chart-5: #dc2626;
+      --chart-6: #7c3aed;
+    }
+    [data-theme="dark"] {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #1e293b;
+      --sidebar: #0f172a;
+      --card-border: #334155;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #e2e8f0;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #334155;
+      --secondary-foreground: #f1f5f9;
+      --accent: #38bdf8;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #06b6d4;
+      --chart-3: #22c55e;
+      --chart-4: #f59e0b;
+      --chart-5: #ef4444;
+      --chart-6: #a78bfa;
+    }
+    /* Offline fallback layout utilities in case Tailwind CDN is unreachable */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:inline { display: inline; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:text-sm { font-size: 0.875rem; }
+      .sm\:text-base { font-size: 1rem; }
+      .sm\:text-lg { font-size: 1.125rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .w-full { width: 100%; }
+    .w-8 { width: 2rem; }
+    .h-8 { height: 2rem; }
+    .w-7 { width: 1.75rem; }
+    .h-7 { height: 1.75rem; }
+    .w-28 { width: 7rem; }
+    .h-28 { height: 7rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-full { height: 100%; }
+    .min-w-0 { min-width: 0; }
+    .min-h-\[170px\] { min-height: 170px; }
+    .max-h-\[88vh\] { max-height: 88vh; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .p-8 { padding: 2rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pb-12 { padding-bottom: 3rem; }
+    .pl-4 { padding-left: 1rem; }
+    .mb-0\.5 { margin-bottom: 0.125rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-4 { margin-top: 1rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-t { border-top: 1px solid var(--border); }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .overflow-hidden { overflow: hidden; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-0 { top: 0; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .cursor-pointer { cursor: pointer; }
+    .list-disc { list-style-type: disc; }
+  
+    /* Completed offline Tailwind utility rules */
+    .-rotate-90 { transform: rotate(-90deg); }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .bg-\[var\(--chart-1\)\] { background-color: var(--chart-1); }
+    .bg-\[var\(--chart-2\)\] { background-color: var(--chart-2); }
+    .bg-\[var\(--chart-3\)\] { background-color: var(--chart-3); }
+    .bg-\[var\(--chart-4\)\] { background-color: var(--chart-4); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-transparent { background-color: transparent; }
+    .border-0 { border-width: 0; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:underline:hover { text-decoration: underline; }
+    .leading-relaxed { line-height: 1.625; }
+    .min-w-\[180px\] { min-width: 180px; }
+    .min-w-\[200px\] { min-width: 200px; }
+    .min-w-\[220px\] { min-width: 220px; }
+    .opacity-90 { opacity: 0.9; }
+    .p-0 { padding: 0; }
+    .pb-0 { padding-bottom: 0; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.12), 0 8px 10px -6px rgba(0,0,0,0.1); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .transition { transition: all 0.15s ease; }
+    button { background-color: transparent; border: 0; color: inherit; font: inherit; }
+    @media (min-width: 640px) {
+      .sm\:gap-3 { gap: 0.75rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+    }
+    /* Minimal Preflight reset for native look without Tailwind CDN */
+    h1, h2, h3, h4, p, ul, ol { margin: 0; }
+    svg { display: inline-block; vertical-align: middle; }
+
+  </style>
+
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body class="antialiased">
+  <div id="app" class="min-w-0 max-w-6xl mx-auto px-3 sm:px-6 pb-12">
+    <!-- 顶栏状态与导航 -->
+    <header class="sticky top-0 z-30 pt-3 pb-0 mb-4 border-b border-[var(--border)]" style="background-color: color-mix(in srgb, var(--background) 92%, transparent); backdrop-filter: blur(8px);">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 pill-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L5.2 18A2 2 0 0 0 7 21h10a2 2 0 0 0 1.8-3L14 9.5V3"/><path d="M7.5 14h9"/></svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">医学基础化学 · 14天冲刺交互台</h1>
+            <p id="header-summary" class="text-xs text-[var(--muted-foreground)] truncate">中大临床2026级A3班 · 半月每日30分钟稳过70+方案</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 30分钟专注计时器 -->
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg surface-sub text-xs">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-[var(--primary)] shrink-0"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            <select id="timer-preset" class="text-xs py-0.5 px-1 border-0 bg-transparent font-medium cursor-pointer" aria-label="计时模式">
+              <option value="1800">30m 日常</option>
+              <option value="900">15m 速刷</option>
+              <option value="5400">90m 模考</option>
+            </select>
+            <span id="timer-display" class="font-mono font-semibold tabular-nums px-1">30:00</span>
+            <button id="timer-toggle" type="button" class="px-2 py-0.5 rounded btn-primary text-xs font-medium">开始</button>
+            <button id="timer-reset" type="button" class="px-1.5 py-0.5 rounded btn-secondary text-xs">重置</button>
+          </div>
+
+          <button id="btn-open-cheatsheet" type="button" class="px-2.5 py-1.5 rounded-lg btn-secondary text-xs font-medium flex items-center gap-1.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+            <span>常数与字母表</span>
+          </button>
+          <button id="btn-offline-theme" type="button" class="px-2.5 py-1.5 rounded-lg btn-secondary text-xs font-medium">深浅切换</button>
+        </div>
+      </div>
+
+      <!-- 主功能页签 -->
+      <nav id="main-tabs" class="flex items-center gap-1 sm:gap-3 overflow-x-auto no-scrollbar whitespace-nowrap text-xs sm:text-sm">
+        <button type="button" data-tab="plan" class="tab-btn active px-2.5 py-2">14天计划</button>
+        <button type="button" data-tab="notes" class="tab-btn px-2.5 py-2">考点精讲</button>
+        <button type="button" data-tab="quiz" class="tab-btn px-2.5 py-2">真题刷题</button>
+        <button type="button" data-tab="calc" class="tab-btn px-2.5 py-2">三大计算</button>
+        <button type="button" data-tab="flash" class="tab-btn px-2.5 py-2">闪卡速记</button>
+        <button type="button" data-tab="review" class="tab-btn px-2.5 py-2">错题复盘</button>
+      </nav>
+    </header>
+
+    <!-- 页面主容器 -->
+    <main id="main-view" class="min-w-0 space-y-4"></main>
+  </div>
+
+  <!-- 常数与符号速查浮层 -->
+  <div id="cheatsheet-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6" style="background-color: rgba(0,0,0,0.55);">
+    <div class="surface-card w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden shadow-xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+        <div>
+          <h2 class="text-base font-bold">考场草稿纸第一行：必背常数、希腊字母与数量级红线</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">随时对照，不翻教材也能看懂所有公式字母</p>
+        </div>
+        <button id="btn-close-cheatsheet" type="button" class="px-2.5 py-1 rounded btn-secondary text-xs font-medium">关闭</button>
+      </div>
+      <div id="cheatsheet-body" class="p-4 overflow-y-auto space-y-4 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+const SCORE_BLUEPRINT = [
+  { id: "mcq", label: "单项选择题", count: "30道 (含5道英文题)", max: 45, target: 30, strategy: "背熟各章一句话结论 + 20道记忆秒杀 + 5道简单计算" },
+  { id: "fill", label: "填空题", count: "20空", max: 20, target: 12, strategy: "8空公式直套 (依数性/pH/A=εbc/I) + 4空命名/周期表" },
+  { id: "tf", label: "判断题", count: "10道", max: 10, target: 7, strategy: "刷透第13讲24个高频判断坑，正确率稳在70%以上" },
+  { id: "calc", label: "计算大题", count: "3道 (缓冲/动力学/电化学)", max: 25, target: 21, strategy: "先写公式再代数字，三大模板步骤分拿满" }
+];
+
+const STUDY_PLAN = [
+  {
+    day: 1, title: "工具箱破冰：认全字母与单位", focus: "第0章 符号/单位/数学动作", roi: "防错根基",
+    chapters: ["ch0"], quizFilter: { chapter: "ch0" }, flashFilter: "formula",
+    tasks: [
+      "10m：通读第0章12个希腊字母与下标语法，分清大写Π(渗透压)与标准态符号",
+      "10m：过一遍常数表与对数/稀释定律/有效数字，做完第0章5道自测",
+      "10m：刷第0章基础换算与读题五动作，记牢T=t+273.15与1000ρw/M"
+    ]
+  },
+  {
+    day: 2, title: "送分第一讲：稀薄溶液依数性", focus: "第1讲 组成标度与凝固点/渗透压", roi: "稳拿8-10分",
+    chapters: ["ch1"], quizFilter: { chapter: "ch1" }, flashFilter: "formula",
+    tasks: [
+      "10m：掌握6个组成标度（b_B分母是溶剂kg！唯一不受温度影响的是b/ω/x）",
+      "10m：默写四公式（ΔTf=Kf·b·i, Π=icRT），记死水Kf=1.86、生理盐水308/5%糖278",
+      "10m：刷完第1讲选择与凝固点求分子量填空/计算"
+    ]
+  },
+  {
+    day: 3, title: "全课地基：电解质与pH计算", focus: "第2讲 Ka·Kb=Kw 与四件套", roi: "支撑后续3章",
+    chapters: ["ch2"], quizFilter: { chapter: "ch2" }, flashFilter: "formula",
+    tasks: [
+      "10m：理解质子理论（Ka·Kb=Kw）与拉平效应（水拉平、非水区分）",
+      "10m：背熟一元弱酸[H+]=√(Ka·c)、两性物质pH=(pKa+pKa')/2与离子强度I=½Σc·z²",
+      "10m：对比同离子效应(压制解离)与盐效应(略微促进)，刷第2讲题"
+    ]
+  },
+  {
+    day: 4, title: "只比一个不等式：沉淀溶解平衡", focus: "第3讲 Ksp与S换算、分级沉淀", roi: "稳拿4-6分",
+    chapters: ["ch3"], quizFilter: { chapter: "ch3" }, flashFilter: "formula",
+    tasks: [
+      "10m：掌握AB型(S=√Ksp)、AB2型(S=³√(Ksp/4))换算，牢记不同型不能直比Ksp",
+      "10m：吃透真题分级沉淀原题（Ag2S→AgCl→Ag2CrO4，必须算所需[Ag+]！）",
+      "10m：记清等体积混合浓度减半再算IP，刷第3讲真题与医学接口(防龋/钡餐)"
+    ]
+  },
+  {
+    day: 5, title: "第一道必考大题：缓冲溶液", focus: "第4讲 H-H方程、β与配制四步", roi: "必考大题7分+",
+    chapters: ["ch4"], quizFilter: { chapter: "ch4" }, flashFilter: "formula",
+    tasks: [
+      "10m：背熟H-H方程 pH=pKa+lg(c碱/c酸) 与共轭酸抗碱/共轭碱抗酸机制",
+      "10m：记血液碳酸系pKa'=6.10、比值20:1、pH=7.40与肺快肾慢调节",
+      "10m：进入「三大计算」完成缓冲溶液配制变体1(真题原题)与变体2"
+    ]
+  },
+  {
+    day: 6, title: "纯概念抢分+真题补漏特训", focus: "第5讲 胶体 + 补漏(比尔定律/滴定)", roi: "1小时全拿下",
+    chapters: ["ch5", "ch_extra"], quizFilter: { chapter: "ch5" }, flashFilter: "formula",
+    tasks: [
+      "10m：区分胶粒(带电)与胶团(电中性)、电泳(胶粒动)与电渗(介质动)、pH与pI关系",
+      "10m：补齐真题截图独有4考点：A=εbc、甲基橙比酚酞偏小、突跃选指示剂、Kd与亲和力",
+      "10m：刷第5讲与补漏专题全部选择题和判断题"
+    ]
+  },
+  {
+    day: 7, title: "第1周复盘：溶液四大讲清零", focus: "前5讲错题清零 + 计算模板①", roi: "锁定前半卷35分",
+    chapters: ["ch1", "ch2", "ch3", "ch4", "ch5", "ch_extra"], quizFilter: { wrongOnly: true }, flashFilter: "formula",
+    tasks: [
+      "10m：复盘D1–D6全部错题并打标四类错因",
+      "10m：在「三大计算」不看提示独立通关缓冲溶液3套变体",
+      "10m：开启「闪卡速记」过完第1–5讲公式卡"
+    ]
+  },
+  {
+    day: 8, title: "全课最讲道理：化学热力学", focus: "第6讲 ΔU=Q+W、ΔG与转折温度", roi: "选择判断高频",
+    chapters: ["ch6"], quizFilter: { chapter: "ch6" }, flashFilter: "formula",
+    tasks: [
+      "10m：区分广度性质(无功/无摩尔量)与强度性质，记死ΔU=Q+W与Qp=Qv+Δn(g)RT",
+      "10m：背标准生成焓为0的指定单质(C石墨/O2/Br2(l)/P白磷，O3不为0!)",
+      "10m：掌握ΔG=ΔH-TΔS四种组合与转折温度T=ΔH/ΔS（真题34kJ/68J→500K）"
+    ]
+  },
+  {
+    day: 9, title: "一个K通吃：化学平衡", focus: "第7讲 K⊖书写、Q与K、Le Chatelier", roi: "每年2道选择+判断",
+    chapters: ["ch7"], quizFilter: { chapter: "ch7" }, flashFilter: "formula",
+    tasks: [
+      "10m：牢记纯固/纯液/水不写进K⊖；系数×2→K平方；K只随温度变，催化剂不移平衡",
+      "10m：连结ΔG⊖=-RTlnK⊖，区分恒容加惰气(不动)与恒压加惰气(相当于减压)",
+      "10m：背医学接口高压氧舱治CO中毒原理，刷第7讲题"
+    ]
+  },
+  {
+    day: 10, title: "第二道必考大题：化学反应速率", focus: "第8讲 一级半衰期与阿伦尼乌斯", roi: "必考大题7分+",
+    chapters: ["ch8"], quizFilter: { chapter: "ch8" }, flashFilter: "formula",
+    tasks: [
+      "10m：记k单位判级数(s⁻¹→一级)，背一级两式 ln(c0/c)=kt 与 t½=0.693/k(与c0无关)",
+      "10m：掌握阿伦尼乌斯两点式 ln(k2/k1)=(Ea/R)(1/T1-1/T2)（温度用K、Ea转kJ）",
+      "10m：进入「三大计算」通关一级反应与阿伦尼乌斯变体1(真题原型)和变体2"
+    ]
+  },
+  {
+    day: 11, title: "第三道必考大题：电化学与Nernst", focus: "第9讲 原电池符号、E与Nernst方程", roi: "必考大题8-11分",
+    chapters: ["ch9"], quizFilter: { chapter: "ch9" }, flashFilter: "formula",
+    tasks: [
+      "10m：记死“负氧正还”、φ为强度性质不能相加减、E=φ正-φ负(>0自发)",
+      "10m：熟背 ΔG⊖=-nFE⊖、lgK⊖=nE⊖/0.05916 与含H+的Nernst方程",
+      "10m：进入「三大计算」通关电化学变体1(真题)与变体2(浓度致方向逆转)"
+    ]
+  },
+  {
+    day: 12, title: "纯记忆抢分最快：原子结构与周期律", focus: "第10讲 四个量子数、4s先填先失、例外", roi: "每年3-4道选择",
+    chapters: ["ch10"], quizFilter: { chapter: "ch10" }, flashFilter: "english",
+    tasks: [
+      "10m：秒杀量子数3条规则(l<n, |m|≤l, n=1时l=0)，记德布罗意λ=h/mv(沙子最弱)",
+      "10m：记4s先填先失(Fe3+=[Ar]3d5)、Cr(3d54s1)/Cu(3d104s1)、I1(N>O,P>S)、EA(Cl最大)、47号Ag",
+      "10m：刷第10讲真题(含原题截图量子数/波长/3d5) + 过15个英文高频词"
+    ]
+  },
+  {
+    day: 13, title: "命名与杂化送分：配位化合物", focus: "第11讲 命名口诀、内/外轨与磁矩、顺铂", roi: "稳拿8-10分",
+    chapters: ["ch11"], quizFilter: { chapter: "ch11" }, flashFilter: "english",
+    tasks: [
+      "10m：记配位数≠配体数(en=2, EDTA=6)，背命名四句口诀与[CrCl(H2O)2]Cl2·2H2O真题",
+      "10m：掌握强场(CN-/NO2-/CO)→重排内轨→μ小；顺铂平面正方形dsp²；EDTA-Ca解铅毒",
+      "10m：刷第11讲题(含英文coordination number & valence state原题)"
+    ]
+  },
+  {
+    day: 14, title: "考前总验收：判断坑+英文词+三大模板", focus: "第12-13讲 闪电模考与速记卡", roi: "锁死70+底线",
+    chapters: ["ch1", "ch4", "ch8", "ch9", "ch10", "ch11"], quizFilter: { onlyExam: true }, flashFilter: "cram",
+    tasks: [
+      "10m：在「真题刷题」用「30分钟迷你模考」或闪电模式扫完24个判断坑",
+      "10m：在「闪卡速记」完成32个英文词英译中快测 + 通读12句保命结论",
+      "10m：看「错题复盘」清零红标错题，在「三大计算」复算一遍核心模板"
+    ]
+  }
+];
+
+const CHAPTERS = [
+  {
+    id: "ch0", num: "第0章", title: "符号、单位与计算工具箱", badge: "零基础必读", roi: "读懂公式字母",
+    examMap: [
+      { qType: "隐含前置", point: "希腊字母、上下标语法、12个常数、单位换算", freq: "全卷每题都用" },
+      { qType: "计算避坑", point: "1000ρw/M、对数pH反算、数量级与有效数字自查", freq: "救回3-5分" }
+    ],
+    symbols: [
+      { sym: "α / β / γ", read: "阿尔法/贝塔/伽马", plain: "解离度 / 缓冲容量或累积常数 / 活度系数", unit: "多无单位" },
+      { sym: "Δ (大写)", read: "德尔塔", plain: "变化量（末态减初态）：ΔT, ΔH, ΔG", unit: "同对应物理量" },
+      { sym: "Π (大写)", read: "派", plain: "渗透压（不是圆周率3.14！）", unit: "Pa, kPa" },
+      { sym: "⊖ 或 °", read: "标准态", plain: "标准压力100 kPa、标准浓度1 mol·L⁻¹（不是角度）", unit: "上标符号" },
+      { sym: "p (前置)", read: "负对数/压力", plain: "跟物质表压力p(H2)；跟常数表负对数pKa=-lgKa", unit: "kPa / 无单位" },
+      { sym: "T vs t", read: "热力学温/摄氏温", plain: "公式里一律用开尔文 T = t + 273.15", unit: "K / ℃" }
+    ],
+    corePoints: [
+      {
+        title: "化学计算万能四步与数量级红线",
+        formula: "c = 1000·ρ·ω / M   |   T(K) = t(℃) + 273.15   |   hc = 1240 eV·nm",
+        plain: "第一步看单位（mL→L，g→kg，℃→K）；第二步求摩尔数 n=m/M=cV；第三步找桥梁公式；第四步算完查数量级。",
+        steps: [
+          "常见数量级自查：pH 应在 0–14；凝固点降低通常零点几 K；电动势 E 通常 0.1–2 V；ΔG 在几十到几百 kJ·mol⁻¹。",
+          "弱酸解离近似判据：当 c/Ka ≥ 500 且 Ka·c ≥ 20Kw 时，直接用 [H⁺] = √(Ka·c)。",
+          "对数必背近似：lg2 ≈ 0.30，lg3 ≈ 0.48，lg5 ≈ 0.70；pH = -lg[H⁺]，每降 1 个 pH，[H⁺] 乘 10。"
+        ],
+        note: "若算出 pH = 25 或 E = 200 V，100% 是单位忘了乘除 1000 或 J/kJ 没统一。"
+      }
+    ],
+    traps: [
+      "把质量摩尔浓度 b_B = n_B/m_A 里的 m_A 当成溶液质量（必须是溶剂 kg）。",
+      "用 R = 8.314 kPa·L·K⁻¹·mol⁻¹ 时，c 必须用 mol·L⁻¹，Π 得出 kPa；若 Π 用 Pa，c 要用 mol·m⁻³。",
+      "温度未换算成 K 直接代入 Π=icRT、ΔG=ΔH-TΔS 或阿伦尼乌斯方程。"
+    ],
+    medLink: [
+      "血压、血气常用 mmHg：1 atm = 101.325 kPa = 760 mmHg，1 mmHg = 0.133 kPa。",
+      "血浆渗透压约 770 kPa，等价渗透浓度 280–320 mmol·L⁻¹。"
+    ],
+    oneLiners: [
+      "见到 pK 就想取负对数 -lgK；见到 Δ 就想末态减初态。",
+      "化学计算 80% 的错误出在单位没统一（mL→L、g→kg、J↔kJ、℃→K）。"
+    ]
+  },
+  {
+    id: "ch1", num: "第1讲", title: "稀薄溶液的依数性", badge: "稳拿8-10分", roi: "极高",
+    examMap: [
+      { qType: "填空/计算", point: "给凝固点降低 ΔTf 求溶质相对分子质量", freq: "每年必考" },
+      { qType: "选择/判断", point: "等渗/低渗/高渗判断；组成标度随温度变化", freq: "每年必考" },
+      { qType: "选择", point: "依数性只与粒子数有关；电解质乘校正因子 i", freq: "高频" }
+    ],
+    symbols: [
+      { sym: "m_B / m_A", read: "溶质/溶剂质量", plain: "B是溶质，A是溶剂（水）", unit: "g, kg" },
+      { sym: "b_B", read: "质量摩尔浓度", plain: "每 kg 溶剂含溶质的 mol 数（不受温度影响）", unit: "mol·kg⁻¹" },
+      { sym: "Kf / Kb", read: "凝固/沸点常数", plain: "只与溶剂有关，水 Kf=1.86，Kb=0.512", unit: "K·kg·mol⁻¹" },
+      { sym: "i", read: "van't Hoff系数", plain: "1个分子实际解离成的微粒数（NaCl→2, CaCl2→3）", unit: "无单位" },
+      { sym: "Π / c_os", read: "渗透压/渗透浓度", plain: "阻止溶剂跨半透膜进入溶液所需压力", unit: "kPa / mmol·L⁻¹" }
+    ],
+    corePoints: [
+      {
+        title: "溶液组成标度与温度关系",
+        formula: "c_B = n_B/V溶液  |  b_B = n_B/m_A(溶剂kg)  |  ω_B = m_B/m溶液  |  x_B = n_B/Σn",
+        plain: "只有物质的量浓度 c_B（及质量浓度 ρ_B）随温度变化，因为溶液体积 V 热胀冷缩；质量分数 ω、摩尔分数 x、质量摩尔浓度 b 不随温度改变。",
+        steps: [
+          "结晶水合物溶于水（如草酸 H2C2O4·2H2O）：必须把结晶水扣出溶质质量并加到溶剂水的质量 m_A 里！",
+          "体积分数 φ_B 分母是混合前各组分体积之和（非混合后体积）。"
+        ],
+        note: "真题最爱考“下列哪个浓度不随温度变化”或“物质的量浓度不随温度变化（错）”。"
+      },
+      {
+        title: "依数性四大公式（电解质必乘 i）",
+        formula: "Δp = p°·x_B  |  ΔTb = i·Kb·b  |  ΔTf = i·Kf·b  |  Π = i·c·R·T",
+        plain: "难挥发非电解质稀溶液中，四项性质只决定于溶质微粒数，与溶质本性无关。",
+        steps: [
+          "测小分子相对分子质量用凝固点降低法：M = i·Kf·m_B / (ΔTf·m_A)，注意 m_A 换 kg！",
+          "测大分子（如血红蛋白）相对分子质量用渗透压法：M = m_B·R·T / (Π·V)，因大分子 b 极小，ΔTf 太小测不准。",
+          "凝固时析出的是纯溶剂晶体（纯冰），不是溶质。"
+        ],
+        note: "渗透压公式务必记住乘 i，非电解质取 i=1。"
+      }
+    ],
+    traps: [
+      "计算 b_B 时把分母当成溶液总质量而非纯溶剂质量 m_A。",
+      "用凝固点降低测分子量时，水质量没从 g 换成 kg。",
+      "拿不同电解质只比质量摩尔浓度不乘 i（CaCl2 有 3 个离子，i≈3，凝固点降得比同浓度 NaCl、葡萄糖更多）。"
+    ],
+    medLink: [
+      "正常血浆渗透浓度等渗范围：280–320 mmol·L⁻¹；生理盐水 0.9% NaCl = 308 mmol·L⁻¹；5% 葡萄糖 = 278 mmol·L⁻¹。",
+      "红细胞在低渗液中吸水溶血，在高渗液中皱缩；临床用 20% 甘露醇脱水降颅压、50% 葡萄糖纠低血糖。",
+      "晶体渗透压（≈770 kPa，小分子维持细胞形态） vs 胶体渗透压（≈3.3 kPa，白蛋白维持血管内外水平衡）。"
+    ],
+    oneLiners: [
+      "依数性只数“微粒个数”，不管颗粒大小脾气。",
+      "小分子测分子量找凝固点（Kf水=1.86），大分子找渗透压（Π=icRT）。"
+    ]
+  },
+  {
+    id: "ch2", num: "第2讲", title: "电解质溶液", badge: "全课地基", roi: "高",
+    examMap: [
+      { qType: "填空", point: "多元弱酸pH及酸根浓度、套公式直接求离子强度 I", freq: "每年必考" },
+      { qType: "选择/判断", point: "质子理论Ka·Kb=Kw、拉平与区分效应、同离子 vs 盐效应", freq: "每年必考" }
+    ],
+    symbols: [
+      { sym: "Ka / Kb / Kw", read: "酸/碱/水常数", plain: "25℃ 时共轭酸碱对 Ka·Kb = Kw = 1.0×10⁻¹⁴", unit: "无单位" },
+      { sym: "I", read: "离子强度", plain: "衡量溶液里所有离子电荷有多“热闹”", unit: "mol·kg⁻¹" },
+      { sym: "α", read: "解离度", plain: "稀释定律 α=√(Ka/c)，越稀 α 越大，但 [H⁺] 反而越小", unit: "% 或无单位" }
+    ],
+    corePoints: [
+      {
+        title: "酸碱质子理论与拉平/区分效应",
+        formula: "Ka · Kb = Kw = 1.0×10⁻¹⁴   |   pKa + pKb = 14.00 (298 K)",
+        plain: "能给 H⁺ 是酸，能接 H⁺ 是碱。酸越强(Ka大)，其共轭碱越弱(Kb小)。水把 HCl、HBr、HI 都拉平为 H₃O⁺（水拉平效应）；冰醋酸能区分出 HI > HBr > HCl（非水区分效应）。",
+        steps: [
+          "离子强度公式：I = ½ Σ b_i · z_i²（二价离子贡献是电荷平方=4倍！别忘乘 ½）。",
+          "25℃ 才成立 pH + pOH = 14；100℃ 时 Kw 增大，中性 pH < 7（约6.13，pH+pOH≈12.25）。"
+        ],
+        note: "口诀：水拉平，非水区分。"
+      },
+      {
+        title: "pH 计算四件套（考试最简式）",
+        formula: "弱酸 [H⁺]=√(Ka·c)  |  弱碱 [OH⁻]=√(Kb·c)  |  两性物质 pH=½(pKa+pKa')",
+        plain: "一元弱酸/弱碱满足 c/Ka≥500 且 Ka·c≥20Kw 时直接开根号；多元弱酸只算第一步，且第二步产物浓度 [A²⁻] ≈ Ka₂（与初始浓度无关！）。",
+        steps: [
+          "强酸太稀（c < 20[OH⁻]，如 10⁻⁸ mol·L⁻¹ HCl）必须考虑水的解离，pH ≈ 6.98，绝不是 8！",
+          "两性物质（如 NaHCO₃、NaH₂PO₄）pH = ½(pKa + pKa')，同样与浓度无关！常用速记：NaH₂PO₄≈4.68、Na₂HPO₄≈9.77、NaHCO₃≈8.34。"
+        ],
+        note: "同离子效应（加共同离子如 HAc 中加 NaAc）大幅抑制解离；盐效应（加无关盐如 NaCl）略微增大解离。"
+      }
+    ],
+    traps: [
+      "弱酸稀释时解离度 α 增大，但溶液总 [H⁺] 下降、pH 升高（别把 α 升当成酸性变强）。",
+      "算离子强度 I = ½Σc·z² 忘记最前面的 ½，或者二价离子没把电荷 z 平方。",
+      "多元弱酸求第二步酸根浓度 [CO₃²⁻] 时误用 Ka₁，正确结论是 [A²⁻] ≈ Ka₂。"
+    ],
+    medLink: [
+      "人体正常血清/脑脊液 pH 7.35–7.45；胃液 0.9–1.5（HCl）；尿液 4.8–7.5。",
+      "尿毒症肾排 H⁺ 障碍导致代谢性酸中毒。"
+    ],
+    oneLiners: [
+      "弱酸 [H⁺]=√(Ka·c)；多元酸只算第一步，[A²⁻]≈Ka₂；两性物质 pH=½(pKa+pKa')。",
+      "同离子压制（效果大），异离子盐效应微弱促进。"
+    ]
+  },
+  {
+    id: "ch3", num: "第3讲", title: "沉淀溶解平衡", badge: "Ksp不等式", roi: "中高",
+    examMap: [
+      { qType: "选择(真题原题)", point: "给 AgCl, Ag2CrO4, Ag2S 的 Ksp，判断同浓度0.1M谁先沉淀", freq: "每年必考" },
+      { qType: "填空/判断", point: "Ksp 与溶解度 S 互换；判断“Ksp 越小溶解度越小（错）”", freq: "高频" }
+    ],
+    symbols: [
+      { sym: "Ksp", read: "溶度积常数", plain: "饱和时离子浓度幂之积，只随温度变（固体不写进式子）", unit: "无单位" },
+      { sym: "S", read: "溶解度", plain: "每升饱和溶液能溶多少 mol", unit: "mol·L⁻¹" },
+      { sym: "IP", read: "离子积", plain: "任意时刻实际离子浓度幂之积（混合先折算浓度再算！）", unit: "无单位" }
+    ],
+    corePoints: [
+      {
+        title: "Ksp 与溶解度 S 换算 + 溶度积规则",
+        formula: "AB型: Ksp=S²  |  AB₂/A₂B型: Ksp=4S³  |  AB₃型: Ksp=27S⁴",
+        plain: "只有同一类型（都是 AB 型）才能直接比 Ksp 大小判溶解度！不同类型必须先算 S 或算所需沉淀剂浓度。",
+        steps: [
+          "溶度积规则：IP < Ksp 不饱和（溶解/无沉淀）；IP = Ksp 平衡；IP > Ksp 过饱和（生成沉淀）。",
+          "等体积混合两种溶液时，每种离子的初始浓度必须先除以 2（折半），再代入计算 IP！"
+        ],
+        note: "记忆法：AmBn 对应 Ksp = m^m · n^n · S^(m+n)。"
+      },
+      {
+        title: "分级沉淀与沉淀溶解（真题高危陷阱）",
+        formula: "沉淀完全判据: 残余离子浓度 < 1.0×10⁻⁵ mol·L⁻¹",
+        plain: "谁先沉淀不看 Ksp 谁最小，而看“让它开始沉淀所需滴加的沉淀剂浓度”谁最小！",
+        steps: [
+          "真题实例：Cl⁻, CrO₄²⁻, S²⁻ 均 0.10 mol·L⁻¹ 滴加 AgNO₃：Ag₂S 需 [Ag⁺]=7.94×10⁻²⁵，AgCl 需 1.77×10⁻⁹，Ag₂CrO₄ 需 3.35×10⁻⁶。顺序：Ag₂S → AgCl → Ag₂CrO₄！",
+          "沉淀溶解三条路：① 生成弱电解质(水/弱酸，如酸溶CaCO₃)；② 生成配合物(氨水溶AgCl)；③ 氧化还原。"
+        ],
+        note: "尽管 Ksp(Ag₂CrO₄)=1.12×10⁻¹² 小于 Ksp(AgCl)=1.77×10⁻¹⁰，却是 AgCl 先沉淀！"
+      }
+    ],
+    traps: [
+      "直接比较不同型难溶物（如 AgCl vs Ag₂CrO₄）的 Ksp 来判断谁溶解度小或谁先沉淀。",
+      "两种溶液混合判断是否沉淀时，忘记按总体积稀释导致浓度算大一倍。",
+      "把溶度积表达式里写进了纯固体。"
+    ],
+    medLink: [
+      "牙齿防龋：羟磷灰石 Ca₁₀(PO₄)₆(OH)₂ 加氟转为更难溶、更抗酸的氟磷灰石 Ca₁₀(PO₄)₆F₂。",
+      "消化道钡餐用 BaSO₄（Ksp极小、不溶于胃酸），绝不能用可溶有毒的 BaCl₂ 或溶于胃酸释放 Ba²⁺ 的 BaCO₃。"
+    ],
+    oneLiners: [
+      "同型比 Ksp，异型必算 S 或算所需沉淀剂浓度。",
+      "先算混合后稀释浓度，再算 IP 与 Ksp 比大小。"
+    ]
+  },
+  {
+    id: "ch4", num: "第4讲", title: "缓冲溶液", badge: "必考大题7分+", roi: "全书最值钱",
+    examMap: [
+      { qType: "计算大题①", point: "给定目标pH选缓冲对，配制指定总浓度缓冲液需固体多少克", freq: "每年必考" },
+      { qType: "选择/填空", point: "抗酸/抗碱成分、缓冲范围 pKa±1、稀释pH不变但β下降、血液pH", freq: "每年必考" }
+    ],
+    symbols: [
+      { sym: "HB / B⁻", read: "共轭酸 / 共轭碱", plain: "酸抗碱（吃掉OH⁻），碱抗酸（吃掉H⁺）", unit: "—" },
+      { sym: "c总", read: "总浓度", plain: "c(HB) + c(B⁻)，共轭酸碱浓度之和", unit: "mol·L⁻¹" },
+      { sym: "β", read: "缓冲容量", plain: "抵抗 pH 变化的能力（区别于缓冲比 c碱/c酸）", unit: "mol·L⁻¹·pH⁻¹" }
+    ],
+    corePoints: [
+      {
+        title: "Henderson-Hasselbalch (H-H) 方程与缓冲容量 β",
+        formula: "pH = pKa + lg(c碱 / c酸)   |   βmax = 0.5758·c总 (pH = pKa时)",
+        plain: "缓冲比 1:10 ~ 10:1 有效，故有效缓冲范围是 pKa ± 1。缓冲比等于 1 时 pH=pKa，此时 β 最大；1:10 或 10:1 时 β=0.19c总。",
+        steps: [
+          "影响 β 的因素只有两个：总浓度 c总 越大 β 越大；缓冲比越接近 1，β 越大（与缓冲对种类无关！）。",
+          "适当稀释：缓冲比不变 → pH 基本不变，但 c总 减小 → 缓冲容量 β 下降。"
+        ],
+        note: "共轭酸是抗碱成分，共轭碱是抗酸成分，千万别念反！"
+      },
+      {
+        title: "缓冲溶液配制四步模板（必考大题）",
+        formula: "① 选pKa≈目标pH  →  ② 算r=10^(pH-pKa)  →  ③ c酸=c总/(1+r)  →  ④ m=c·V·M",
+        plain: "磷酸二氢盐/磷酸一氢盐配 pH=7.40（pKa₂=7.21）：H₂PO₄⁻ 是共轭酸（KH₂PO₄），HPO₄²⁻ 是共轭碱（Na₂HPO₄）。",
+        steps: [
+          "若题目给体积 V，注意第 4 步必须乘以体积 V 再乘摩尔质量 M。",
+          "若用同浓度酸/碱溶液直接混合配制，因总体积相同，浓度比直接等于体积比 V碱/V酸。"
+        ],
+        note: "配制答卷多写一句“先分别溶解再混合定容，用 pH 计校正”更稳拿满分。"
+      }
+    ],
+    traps: [
+      "把 H-H 方程写成 lg(c酸/c碱) —— 分子是碱，分母是酸！",
+      "配制磷酸盐缓冲液时误用 pKa₁=2.16（接近7.4的是 pKa₂=7.21）。",
+      "把“总浓度”当成其中一种组分的浓度，正确是 c总 = c酸 + c碱。"
+    ],
+    medLink: [
+      "血浆四大缓冲系中 H₂CO₃/HCO₃⁻ 最重要：37℃ 生理条件下用校正值 pKa'=6.10，正常 [HCO₃⁻]/[CO₂]=20:1，pH = 6.10 + lg20 = 7.40。",
+      "肺通过呼吸排 CO₂ 调节 H₂CO₃（快，几分钟）；肾调节 HCO₃⁻ 重吸收（慢，几小时到几天）。",
+      "血液 20:1 超出 pKa±1 仍能有效缓冲，因为肺是开放体系可不断排 CO₂。"
+    ],
+    oneLiners: [
+      "酸抗碱、碱抗酸；pH = pKa + lg(c碱/c酸)；适当稀释 pH 不变但 β 下降。",
+      "配制四步：选对 → 算比 → 分总浓度 → 乘V乘M得克数。"
+    ]
+  },
+  {
+    id: "ch5", num: "第5讲", title: "胶体与大分子", badge: "1小时概念抢分", roi: "中(纯记忆)",
+    examMap: [
+      { qType: "选择/判断", point: "丁达尔效应、电泳vs电渗、溶胶与高分子溶液对比、聚沉能力", freq: "每年1-2道" },
+      { qType: "填空", point: "胶团结构式书写、临界聚沉浓度、等电点 pI", freq: "中频" }
+    ],
+    symbols: [
+      { sym: "pI", read: "等电点", plain: "蛋白质净电荷为零的 pH（不电泳、溶解度最小、最易沉淀）", unit: "无单位" },
+      { sym: "CMC", read: "临界胶束浓度", plain: "表面活性剂开始形成胶束的最低浓度", unit: "mol·L⁻¹" },
+      { sym: "S0", read: "比表面", plain: "表面积/体积 ∝ 1/r（分散越细，比表面暴增）", unit: "m⁻¹" }
+    ],
+    corePoints: [
+      {
+        title: "胶团三层结构与溶胶稳定性",
+        formula: "{ [胶核]m · n电位离子 · (n-x)反离子 }^x± · x反离子",
+        plain: "过量的是电位离子（与胶核有共同组成）。胶粒 = 胶核 + 吸附层（带电）；胶团 = 胶粒 + 扩散层（整体电中性）。",
+        steps: [
+          "溶胶热力学不稳定、动力学上相对稳定；稳定三因素（缺一不可）：① 同种电荷排斥；② 表面水合膜；③ Brown运动。",
+          "高分子溶液是均相、热力学稳定体系，对少量电解质不敏感（加大量无机盐脱水才发生盐析，硫酸铵最佳）。"
+        ],
+        note: "记住一句对比：电泳是胶粒(固)在动，电渗是液体介质在动。"
+      },
+      {
+        title: "Schulze-Hardy 聚沉规则与蛋白质等电点",
+        formula: "聚沉能力 ∝ 反离子价数⁶   |   一价:二价:三价 临界聚沉浓度 ≈ 100 : 1.8 : 0.14",
+        plain: "起聚沉作用的是与胶粒电荷相反的反离子，价数越高临界聚沉浓度越小、聚沉能力呈6次方剧增。",
+        steps: [
+          "蛋白质：pH > pI 带负电；pH < pI 带正电；pH = pI 不带净电（最易沉淀）。"
+        ],
+        note: "丁达尔效应本质是光散射，是区分溶胶与真溶液的最简单方法。"
+      }
+    ],
+    traps: [
+      "误判“溶胶是热力学稳定体系”（错！高分子溶液才是热力学稳定，溶胶是热力学不稳定）。",
+      "误判“高分子溶液对电解质敏感”（错！溶胶敏感，高分子溶液不敏感）。",
+      "把电泳和电渗的主体搞反；或把 pH > pI 说成带正电。"
+    ],
+    medLink: [
+      "脂肪乳静脉营养液为 O/W 乳状液，不能与高价阳离子（Ca²⁺, Mg²⁺, Fe³⁺）随意配伍，否则中和负电荷破乳导致肺栓塞风险。",
+      "乳状液 O/W（水包油）加水稀释不分层；W/O（油包水）加油稀释不分层。"
+    ],
+    oneLiners: [
+      "胶体粒子 1–100 nm；溶胶多相不稳定，高分子溶液均相稳定。",
+      "电位离子看谁过量；pH > pI 带负电，pH = pI 最易沉。"
+    ]
+  },
+  {
+    id: "ch6", num: "第6讲", title: "化学热力学基础", badge: "ΔG判自发", roi: "高",
+    examMap: [
+      { qType: "选择(真题英文)", point: "ΔH/ΔS/ΔG判自发与转折温度 T=ΔH/ΔS、Qp与Qv、生成焓为0", freq: "每年2-3道" },
+      { qType: "判断(真题原题)", point: "广度性质不包括功、等压过程热容等于内能变化(错)、ΔS>0即自发(错)", freq: "每年必考" }
+    ],
+    symbols: [
+      { sym: "U / H / S / G", read: "内能/焓/熵/吉布斯自由能", plain: "全是状态函数（只看头尾不看路径）", unit: "J / kJ（S用J·K⁻¹）" },
+      { sym: "Q / W", read: "热 / 功", plain: "途径函数（非广度性质！）。吸热 Q>0，环境对系统作功 W>0", unit: "J / kJ" },
+      { sym: "ΔfHm⊖ / ΔcHm⊖", read: "标准生成焓/燃烧焓", plain: "生成焓算反应焓“生减反”，燃烧焓“反减生”", unit: "kJ·mol⁻¹" }
+    ],
+    corePoints: [
+      {
+        title: "状态函数、热一与 Qp/Qv 关系",
+        formula: "ΔU = Q + W   |   Qp = ΔH   |   Qv = ΔU   |   Qp = Qv + Δn(g)RT",
+        plain: "广度性质具有加和性（m, V, U, H, S, G, n）；强度性质无加和性（T, p, ρ, 浓度, 摩尔量, 电极电势 φ）。功 W 与热 Q 不是状态函数，也不是广度性质！",
+        steps: [
+          "Δn(g) = 生成物气体化学计量数之和 - 反应物气体化学计量数之和（固体、液体坚决不计！）。",
+          "标准生成焓 ΔfHm⊖ = 0 的指定单质：C(石墨)、O₂(g)、Br₂(l)、I₂(s)、P(白磷)、S(斜方)；注意 O₃(g)、C(金刚石)、Br₂(g)、P(红磷) 都不为 0！",
+          "完全燃烧时 H 生成液态 H₂O(l)，不是气态。"
+        ],
+        note: "等压热容对应焓变 ΔH（Qp=ΔH），不是内能变化 ΔU（等容才等于 ΔU）。"
+      },
+      {
+        title: "Gibbs 自由能与自发判据（本讲灵魂）",
+        formula: "ΔG = ΔH - TΔS (<0 自发)   |   T转 = ΔH / ΔS",
+        plain: "等温等压不做非体积功时，ΔG < 0 正向自发，ΔG = 0 平衡，ΔG > 0 逆向自发。",
+        steps: [
+          "ΔH(-) ΔS(+) → 任何温度自发；ΔH(+) ΔS(-) → 任何温度不自发；ΔH(-) ΔS(-) → 低温自发；ΔH(+) ΔS(+) → 高温自发。",
+          "算转折温度 T = ΔH/ΔS 时，ΔH 必须乘 1000 换成 J，再除以 J·K⁻¹ 的 ΔS！"
+        ],
+        note: "熵判据 ΔS > 0 只能用于隔离系统（孤立系统），不能只看系统自身 ΔS(系统) > 0 就判自发！"
+      }
+    ],
+    traps: [
+      "算 T转 = ΔH/ΔS 时忘记把 ΔH 从 kJ 乘 1000 变成 J（差1000倍！）。",
+      "误以为等压过程的热量/热容等于内能变化（等压是 ΔH，等容才是 ΔU）。",
+      "认为单质的标准摩尔熵 Sm⊖ 也为 0（错！指定单质只有 ΔfHm⊖=0 与 ΔfGm⊖=0，Sm⊖ > 0）。"
+    ],
+    medLink: [
+      "生命体是开放系统，靠摄入低熵营养排出高熵废物维持自身秩序（ΔS总 ≥ 0）。",
+      "药物分子与靶点结合自由能 ΔG = ΔH(氢键/范德华) - TΔS(疏水效应)，ΔG 越负亲和力越强。"
+    ],
+    oneLiners: [
+      "ΔU = Q + W（环境作功为正）；等压 Qp = ΔH；广度性质不含功和摩尔量。",
+      "ΔG = ΔH - TΔS < 0 自发；算 T转 = ΔH/ΔS 务必把 kJ 化 J。"
+    ]
+  },
+  {
+    id: "ch7", num: "第7讲", title: "化学平衡", badge: "一个K通吃", roi: "高",
+    examMap: [
+      { qType: "选择/填空", point: "K⊖书写规则、系数变化对K的影响、高压氧舱治CO中毒、Kd与亲和力", freq: "每年2道+" },
+      { qType: "判断", point: "K只随温度变、催化剂不移动平衡、恒容加惰气不移动", freq: "每年必考" }
+    ],
+    symbols: [
+      { sym: "K⊖", read: "标准平衡常数", plain: "无量纲，纯固/纯液/稀溶液溶剂水不写进表达式", unit: "无单位" },
+      { sym: "Q", read: "反应商", plain: "任意时刻的“浓度比”，Q < K⊖ 正向进行，Q > K⊖ 逆向", unit: "无单位" },
+      { sym: "Kd", read: "解离常数", plain: "Kd = 1/Ks；药物与受体亲和力越大，结合越牢，Kd 越小", unit: "—" }
+    ],
+    corePoints: [
+      {
+        title: "K⊖ 书写与热力学连结",
+        formula: "ΔrGm⊖ = -RT lnK⊖   |   ΔrGm = RT ln(Q / K⊖)   |   ln(K₂/K₁) = (ΔrH⊖/R)(1/T₁ - 1/T₂)",
+        plain: "K⊖ 只随温度变化，与浓度、压强、催化剂通通无关。方程式系数乘 n，K 变成 Kⁿ；逆写变成 1/K；两式相加 K 变乘积。",
+        steps: [
+          "298 K 速算规律：ΔG⊖ 每差 5.7 kJ·mol⁻¹，K 就差 10 倍。",
+          "Le Chatelier 原理：增压向气体分子数减少方向移动（Σν(气)=0 时加压不动）；升温向吸热方向（ΔH>0）移动。",
+          "惰性气体：恒容充入不改变各分压 → 平衡不移动；恒压充入体积增大分压降低 → 相当于减压。"
+        ],
+        note: "催化剂同等加快正逆速率，只缩短达平衡时间，绝不改变 K⊖ 和平衡产率。"
+      }
+    ],
+    traps: [
+      "把纯固体（如 CaCO₃）或溶剂水写进 K⊖ 表达式。",
+      "把 van't Hoff 方程的温度方向弄反：放热反应（ΔH<0）升温时 K 减小！",
+      "认为只要加入惰性气体或增大总压平衡就一定会移动。"
+    ],
+    medLink: [
+      "高压氧舱治疗 CO 中毒：血液中 HbCO + O₂ ⇌ HbO₂ + CO，高分压纯氧增大 p(O₂)，把竞争结合的 CO 从血红蛋白中“挤”出来（平衡右移）。",
+      "药理学中药品与受体结合亲和力越大，解离常数 Kd 越小。"
+    ],
+    oneLiners: [
+      "纯固纯液水不写；K 只随温度变；催化剂不改 K 不移平衡。",
+      "Q < K 正向自发；高压氧舱靠高氧分压把 HbCO 平衡拉向 HbO₂。"
+    ]
+  },
+  {
+    id: "ch8", num: "第8讲", title: "化学反应速率", badge: "必考大题7分+", roi: "极高",
+    examMap: [
+      { qType: "计算大题②", point: "一级反应求 k、半衰期 t½、降解时间 + 阿伦尼乌斯求活化能 Ea", freq: "每年必考" },
+      { qType: "选择/判断", point: "由 k 单位判级数、一级 t½ 与 c0 无关、级数≠计量数", freq: "每年必考" }
+    ],
+    symbols: [
+      { sym: "k", read: "速率常数", plain: "单位直接暴露级数：零级 mol·L⁻¹·s⁻¹，一级 s⁻¹，二级 mol⁻¹·L·s⁻¹", unit: "随级数变" },
+      { sym: "t½", read: "半衰期", plain: "反应物消耗一半所需时间；n 个半衰期后剩余 (1/2)ⁿ", unit: "s / min / h / d" },
+      { sym: "Ea", read: "活化能", plain: "反应跨过的“能量门槛”，越大反应对温度越敏感", unit: "kJ·mol⁻¹" }
+    ],
+    corePoints: [
+      {
+        title: "三个级数的积分式与半衰期表",
+        formula: "零级: c₀-c=kt, t½=c₀/2k  |  一级: ln(c₀/c)=kt, t½=0.693/k  |  二级: 1/c-1/c₀=kt, t½=1/(kc₀)",
+        plain: "只要题目说“一级反应”、“放射性衰变”、“药物消除”或 k 的单位是时间⁻¹（如 s⁻¹/h⁻¹/d⁻¹），无脑套一级两公式！",
+        steps: [
+          "一级反应最大特征：t½ = 0.693/k 与起始浓度 c₀ 完全无关！",
+          "用 lg 时公式为 lg(c₀/c) = kt / 2.303，即 lg c 对 t 作图斜率为 -k/2.303。"
+        ],
+        note: "记住“n 个半衰期后剩余 (1/2)ⁿ”：例如 t½=6h，24h 为 4 个半衰期，剩余 1/16 = 6.25%。"
+      },
+      {
+        title: "阿伦尼乌斯方程（温度与催化剂）",
+        formula: "k = A·e^(-Ea/RT)   |   ln(k₂ / k₁) = (Ea / R)·(1/T₁ - 1/T₂)",
+        plain: "升温一定使所有反应速率增大（无论吸热还是放热！）。",
+        steps: [
+          "阿伦尼乌斯公式算出的 Ea 单位是 J·mol⁻¹（因为 R=8.314 J·K⁻¹·mol⁻¹），记得除以 1000 写成 kJ·mol⁻¹！",
+          "反应级数只能由实验测定，只有“基元反应”才满足质量作用定律（级数等于化学计量数）。"
+        ],
+        note: "符号自查：T₂ > T₁ 时 1/T₁ - 1/T₂ > 0，算出 k₂ > k₁ 就说明公式没写反。"
+      }
+    ],
+    traps: [
+      "阿伦尼乌斯两点式写成 (1/T₂ - 1/T₁) 导致算出负的活化能 Ea。",
+      "忘记把摄氏温度加 273.15 换成 K；或算出 Ea 忘了除以 1000 转成 kJ·mol⁻¹。",
+      "误以为“级数一定等于方程式系数”或“升温只加快吸热反应速率”。"
+    ],
+    medLink: [
+      "绝大多数药物体内消除符合一级动力学：每隔 1 个 t½ 给药一次，4–5 个 t½ 达稳态血药浓度。",
+      "药品有效期按浓度降至 90% 计（t₀.₉ = 0.105/k）；高温灭菌利用较大 Ea 提高杀灭速率。"
+    ],
+    oneLiners: [
+      "k 单位 s⁻¹ 必是一级；一级 ln(c₀/c)=kt 且 t½=0.693/k 与初浓度无关。",
+      "阿伦尼乌斯记住 1/T₁ - 1/T₂、温度用 K、Ea 换 kJ。"
+    ]
+  },
+  {
+    id: "ch9", num: "第9讲", title: "氧化还原与电化学", badge: "必考大题8-11分", roi: "极高",
+    examMap: [
+      { qType: "计算大题③", point: "标准态 E⊖→ΔG⊖→K⊖；非标态用 Nernst 求 φ、E 并判自发方向", freq: "每年必考" },
+      { qType: "选择/判断", point: "φ是强度性质(不能加减)、pH对MnO₄⁻电极电势的影响、强弱比较", freq: "每年2-3道" }
+    ],
+    symbols: [
+      { sym: "φ / φ⊖", read: "电极电势/标准电极电势", plain: "单个半电池的电压水平（相对 SHE=0 V，无加和性）", unit: "V" },
+      { sym: "E / E⊖", read: "电池电动势", plain: "E = φ正 - φ负（可加减，E > 0 正向自发）", unit: "V" },
+      { sym: "n / F", read: "转移电子数/法拉第常数", plain: "配平后的电子数（MnO₄⁻→Mn²⁺ n=5），F = 96485 C·mol⁻¹", unit: "无单位 / C·mol⁻¹" }
+    ],
+    corePoints: [
+      {
+        title: "原电池规则与热力学三大联立式",
+        formula: "E⊖ = φ⊖正 - φ⊖负  |  ΔrGm⊖ = -nFE⊖  |  lgK⊖ = nE⊖ / 0.05916 (298 K)",
+        plain: "口诀“负氧正还”：负极（阳极）发生氧化失电子，正极（阴极）发生还原得电子。书写电池符号时负极永远在左，正极在右，单竖线 | 为相界面，双竖线 || 为盐桥。",
+        steps: [
+          "判断强弱：φ⊖ 越高，氧化型氧化能力越强；φ⊖ 越低，还原型还原能力越强。",
+          "方向判断铁律：算出的实际电动势 E > 0 则按所写电池反应正向自发；若 E < 0 则逆向自发！"
+        ],
+        note: "电极电势 φ 是强度性质，没有加和性（半反应系数翻倍 φ 不翻倍！两个电极电势不能直接相加，只能相减得 E）。"
+      },
+      {
+        title: "Nernst 方程（非标准态核心）",
+        formula: "φ = φ⊖ + (0.05916 / n) · lg( [Ox]^p / [Red]^q )   |   pH = pHs + (E - Es)/0.05916",
+        plain: "氧化型（含得电子那一侧所有离子，包括 H⁺！）放分子，还原型放分母；纯固体、纯液体、溶剂水一律当 1 不代入！",
+        steps: [
+          "酸度影响典型：MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O，H⁺ 在氧化型一侧且是 8 次方！若 pH 升高（[H⁺]减小），φ 显著降低。",
+          "生成沉淀或配合物抓走氧化型离子时，氧化型浓度暴跌 → 电极电势 φ 降低。"
+        ],
+        note: "如果非标准态算出来 E 变成负数，答卷一定明确写“E < 0，电池反应逆向自发”。"
+      }
+    ],
+    traps: [
+      "把两个半反应电极电势直接相加，或半反应乘以 2 时把 φ⊖ 也乘了 2。",
+      "含 H⁺ 的半反应（如 MnO₄⁻/Mn²⁺, Cr₂O₇²⁻/Cr³⁺）写 Nernst 方程漏掉 [H⁺] 的幂次。",
+      "算 ΔG⊖ = -nFE⊖ 时忘了单位是 J（需除以 1000 得 kJ·mol⁻¹）或漏了负号。"
+    ],
+    medLink: [
+      "临床血气分析仪/pH 计探头 = 玻璃电极（指示电极）+ 饱和甘汞电极（参比电极，电势恒定）。",
+      "生物细胞膜静息电位、动作电位本质是 K⁺/Na⁺ 跨膜浓度差引起的 Nernst 平衡电位。"
+    ],
+    oneLiners: [
+      "负氧正还，负极在左；φ 不能相加，E = φ正 - φ负。",
+      "氧化型放分子，浓度要乘系数次方，纯固纯液不代入，E > 0 自发。"
+    ]
+  },
+  {
+    id: "ch10", num: "第10讲", title: "原子结构与元素性质", badge: "选择填空高产", roi: "极高(纯记忆)",
+    examMap: [
+      { qType: "选择(真题原题)", point: "合法量子数组合、德布罗意波长比较、3d⁵离子、吸收光谱跃迁", freq: "每年3-4道" },
+      { qType: "填空(真题原题)", point: "47号元素周期与族、4s先填先失电子排布、价电子排布", freq: "每年必考" }
+    ],
+    symbols: [
+      { sym: "n, l, m, ms", read: "四个量子数", plain: "主(1,2..)、角(0~n-1)、磁(-l~+l)、自旋(±1/2)", unit: "无单位" },
+      { sym: "ψ vs ψ²", read: "波函数 vs 电子云", plain: "ψ有正负相位；ψ²为概率密度恒为正；径向分布峰数 = n - l", unit: "—" },
+      { sym: "I₁ / EA / χ", read: "电离能/电子亲和势/电负性", plain: "周期律递增规律中的必背例外项", unit: "kJ·mol⁻¹ / 无" }
+    ],
+    corePoints: [
+      {
+        title: "量子数秒杀规则与波粒二象性",
+        formula: "l < n   |   |m| ≤ l   |   ms = ±1/2   |   λ = h / (mv)",
+        plain: "第 n 层共有 n² 个轨道、最多 2n² 个电子。质量 m 越大、速度 v 越快，德布罗意波长 λ 越小、波动性越弱（一粒沙子波动性远弱于质子/中子/电子）。",
+        steps: [
+          "原子吸收光谱：电子从低能态（基态）吸收特定光子跃迁到高能态（激发态）。",
+          "玻尔氢原子 En = -13.6/n² eV 只适用于氢和类氢离子；量子力学 D(r) 峰数 = n - l。"
+        ],
+        note: "量子数选择题只要一眼抓出 l≥n 或 |m|>l 就直接排除！"
+      },
+      {
+        title: "电子排布与周期律必背例外",
+        formula: "能级顺序: 1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p",
+        plain: "填充先填 4s 再填 3d，但失去电子时也先失最外层的 4s 电子！两个特例：Cr=[Ar]3d⁵4s¹（半充满）、Cu=[Ar]3d¹⁰4s¹（全充满）。",
+        steps: [
+          "Fe(Z=26)=[Ar]3d⁶4s² → 失2个4s电子得 Fe²⁺([Ar]3d⁶)，再失1个得 Fe³⁺([Ar]3d⁵)；Mn²⁺ 同为 3d⁵。",
+          "周期表定位（30秒法）：用稀有气体 2, 10, 18, 36, 54, 86 定位。真题 47 号元素：36 < 47 ≤ 54 → 第五周期；47-36=11（s区2+d区第9列）→ 第 IB 族（Ag）。",
+          "三大例外：第一电离能 N > O、P > S（np³半充满稳）；电子亲和势最大是 Cl（不是F！）；第一电离能最小金属常规答 Cs。"
+        ],
+        note: "半径比较（如等电子体 O²⁻, F⁻, Na⁺, Mg²⁺, Al³⁺）：层数同看核电荷 Z，Z 越大把电子拉得越紧、半径越小。"
+      }
+    ],
+    traps: [
+      "失电子时错误地先从 3d 扣电子（错！Fe²⁺ 不是 3d⁴4s²，必须是 3d⁶）。",
+      "第一电离能按同周期递增误选 O > N，忽略 2p³ 半充满特例。",
+      "把电子亲和势最大选成电负性最大的 F（电子亲和势最大是 Cl）。"
+    ],
+    medLink: [
+      "Fe²⁺ 运氧、Cu²⁺ 铜蓝蛋白（缺铜/Wilson病）、Se 谷胱甘肽过氧化物酶（克山病）、I 甲状腺激素。",
+      "有害元素：Cd 痛痛病、甲基汞水俣病、Pb 抑制血红素合成。"
+    ],
+    oneLiners: [
+      "l<n，|m|≤l；沙子波长最小波动最弱；吸收光谱是低能到高能。",
+      "4s 先填先失；Cr/Cu 特例；N>O、P>S、Cl 亲和最大、47号第五周期IB族。"
+    ]
+  },
+  {
+    id: "ch11", num: "第11讲", title: "配位化合物", badge: "命名与杂化送分", roi: "极高",
+    examMap: [
+      { qType: "选择(真题英文)", point: "[CoCl₂(en)₂]Cl 配位数与氧化值、[Fe(CN)₆]³⁻杂化、顺铂结构", freq: "每年3道" },
+      { qType: "填空(真题原题)", point: "命名 [CrCl(H₂O)₂]Cl₂·2H₂O", freq: "每年必考" },
+      { qType: "判断(真题原题)", point: "配合物稳定性与配位数/配体结构关系、配位数≠配体数", freq: "每年必考" }
+    ],
+    symbols: [
+      { sym: "C.N.", read: "配位数", plain: "内界中直接与中心配位的配位原子总数（不是配体个数！）", unit: "整数" },
+      { sym: "en / EDTA", read: "乙二胺 / 依地酸根", plain: "en 为双齿配体（占2个配位数）；EDTA 为六齿（占6个）", unit: "—" },
+      { sym: "μ", read: "磁矩", plain: "μ = √(n(n+2)) B.M.，n 为未成对电子数（n=1→1.73, n=5→5.92）", unit: "B.M." },
+      { sym: "Ks / Kd", read: "稳定/不稳定常数", plain: "生成配合物的平衡常数 Ks，越大越稳（不同配位数需算[M]）", unit: "无单位" }
+    ],
+    corePoints: [
+      {
+        title: "组成与四句命名口诀（真题填空必会）",
+        formula: "先阴离子后阳离子 → 先配体后中心(先无机后有机/配位原子字母序) → 个数用二三 → 氧化值罗马数字",
+        plain: "单齿配体（Cl⁻, H₂O, NH₃, CN⁻）计1个配位原子；en 计2个；EDTA 计6个。配离子为阴离子时中心用拉丁名+“酸”（如六氰合钴(Ⅲ)酸银）。",
+        steps: [
+          "真题填空原题：[CrCl(H₂O)₂]Cl₂·2H₂O → 外界2个Cl⁻叫“二氯化”，内界Cl⁻+2H₂O叫“氯·二水合”，Cr=+3，结晶水叫“二水合物”，合称：二氯化氯·二水合铬(Ⅲ) 二水合物。",
+          "真题英文选择：[CoCl₂(en)₂]Cl → Cl占2 + 2个en占4 = 配位数 6；内界+1价 = Co + 2(-1) + 0 → Co=+3（Ⅲ）。"
+        ],
+        note: "NO₂⁻ 以 N 配位叫“硝基”，以 O 配位 (ONO⁻) 叫“亚硝酸根”。"
+      },
+      {
+        title: "价键理论（内外轨判据）与顺铂/螯合物",
+        formula: "sp(直线) | sp³(正四面体) | dsp²(平面正方形) | d²sp³(内轨八面体) | sp³d²(外轨八面体)",
+        plain: "强场配体（CN⁻, NO₂⁻, CO）逼迫中心离子 (n-1)d 电子重排腾出内层轨道 → 形成内轨型，未成对电子少、磁矩小、更稳定！弱场配体（F⁻, Cl⁻, H₂O）不重排 → 外轨型。",
+        steps: [
+          "真题高频：[Fe(CN)₆]³⁻ 中 Fe³⁺ 为 3d⁵，遇强场 CN⁻ 重排成两对加 1 个单电子，腾出 2 个 3d 轨道 → d²sp³ 内轨八面体，n=1，μ=1.73 B.M.。",
+          "d¹⁰ 离子（Zn²⁺, Ag⁺）无空 d 轨道，绝不可能形成内轨型（只能 sp³ 或 sp）。",
+          "顺铂 cis-[Pt(NH₃)₂Cl₂] 抗癌靠它的 dsp² 平面正方形顺式结构，能与 DNA 相邻两个鸟嘌呤交联。"
+        ],
+        note: "螯合物形成五元环、六元环最稳定（熵增驱动的螯合效应）。"
+      }
+    ],
+    traps: [
+      "把配位数当成配体数（见到 en 就乘 2，见到 EDTA 就乘 6）。",
+      "忽略中心氧化值计算时内界自带的电荷，或忘记用罗马数字标在括号里。",
+      "直接拿不同配位数的 Ks 数值比大小（必须按 Ks 表达式列方程算游离金属离子浓度）。"
+    ],
+    medLink: [
+      "铅中毒解毒用依地酸钙钠（Ca-EDTA）而不是游离 EDTA：因为 Ks(Pb-EDTA)/Ks(Ca-EDTA)=2×10⁷，Pb²⁺ 置换出 Ca²⁺ 随尿排出，避免抽走血钙导致低钙抽搐。",
+      "生物体内金属配合物：血红蛋白(Fe²⁺)、维生素 B₁₂(Co³⁺)、叶绿素(Mg²⁺)、碳酸酐酶(Zn²⁺)。"
+    ],
+    oneLiners: [
+      "配位数看配位原子总数（en计2，EDTA计6）；命名先阴后阳、先无机后有机。",
+      "CN⁻ 强场重排内轨 d²sp³（μ小）；顺铂平面正方形；Ca-EDTA 排铅不抢钙。"
+    ]
+  },
+  {
+    id: "ch_extra", num: "补漏篇", title: "真题图片独有考点补漏", badge: "4张截图精炼", roi: "防冷门丢分",
+    examMap: [
+      { qType: "填空(真题#7)", point: "吸光度朗伯-比尔定律 A = ε·b·c 求浓度 c", freq: "真题明确列出" },
+      { qType: "选择(真题#9,#15)", point: "NaOH滴定HCl选甲基橙 vs 酚酞误差；突跃范围选指示剂", freq: "真题明确列出" },
+      { qType: "选择/判断(真题#3,#17)", point: "原子吸收光谱跃迁方向；药品亲和力与解离常数Kd关系", freq: "真题明确列出" }
+    ],
+    symbols: [
+      { sym: "A", read: "吸光度", plain: "A = ε · b · c（朗伯-比尔定律，无单位）", unit: "无单位" },
+      { sym: "ε", read: "摩尔吸光系数", plain: "吸光能力强弱常数（真题音译“阿普西龙”）", unit: "L·mol⁻¹·cm⁻¹" },
+      { sym: "b", read: "光程/液层厚度", plain: "比色皿厚度（常用 cm）", unit: "cm" },
+      { sym: "Kd", read: "解离常数", plain: "复合体解离平衡常数，亲和力越大 Kd 越小", unit: "mol·L⁻¹" }
+    ],
+    corePoints: [
+      {
+        title: "补漏 1：朗伯-比尔定律直接套公式",
+        formula: "A = ε · b · c   ⟹   c = A / (ε · b)",
+        plain: "真题填空第 7 条明确给过 A = ε × b × c 求 c。核心就是把单位看准（ε 常用 L·mol⁻¹·cm⁻¹，b 用 cm），直接做除法。",
+        steps: [
+          "例：A = 0.420，ε = 2.1×10⁴ L·mol⁻¹·cm⁻¹，b = 1.0 cm → c = 0.420 / (2.1×10⁴ × 1.0) = 2.0×10⁻⁵ mol·L⁻¹。"
+        ],
+        note: "切记 ε 与 c 的单位要配对（若题给 ε 为 mL 或 g 单位，需先统一）。"
+      },
+      {
+        title: "补漏 2：酸碱滴定突跃与指示剂误差",
+        formula: "甲基橙变色 3.1–4.4   |   甲基红 4.4–6.2   |   酚酞 8.2–10.0",
+        plain: "用 NaOH（强碱）滴定 HCl（强酸）时，若用甲基橙（变色早，在酸区就变色了），消耗的 V(NaOH) 比实际偏少，导致测出的 HCl 浓度偏小！",
+        steps: [
+          "指示剂选择唯一铁律：指示剂的变色范围必须全部（或大部分）落入滴定的 pH 突跃范围内。",
+          "强碱滴弱酸（突跃偏碱性，如 7.7–9.7）→ 选酚酞，不能选甲基橙；强酸滴弱碱（突跃偏酸性，如 4.3–6.3）→ 选甲基橙/甲基红，不能选酚酞。"
+        ],
+        note: "记忆口诀：NaOH 滴进 HCl 瓶里，甲基橙在 pH 4 就喊停（还没滴够量），所以算出来的酸浓度偏小。"
+      },
+      {
+        title: "补漏 3：吸收光谱与药物亲和力 Kd",
+        formula: "原子吸收光谱：基态（低能态） ⟶ 激发态（高能态）",
+        plain: "原子吸收能量才能产生吸收光谱，是从基态（低能级）跃迁到激发态（高能级）；发射光谱才是高能回到低能。",
+        steps: [
+          "药物与靶分子结合：亲和力越大，结合越稳定（Ks 越大），对应的解离常数 Kd (= 1/Ks) 就越小。"
+        ],
+        note: "把真题截图第 3 题和第 17 题这两句白话记住，遇到就是秒杀送分。"
+      }
+    ],
+    traps: [
+      "NaOH 滴定 HCl 误以为甲基橙变色靠后导致结果偏大（正确：从酸往碱滴，甲基橙提前停，V(NaOH)偏小→c(HCl)偏小）。",
+      "把原子吸收光谱和发射光谱的跃迁方向弄反。"
+    ],
+    medLink: [
+      "分光光度法（A=εbc）是临床生化检验测血糖、酶活、血红蛋白浓度的基础原理。",
+      "药理学量效关系与受体结合测定中，常用低 Kd 值筛选高亲和力先导化合物。"
+    ],
+    oneLiners: [
+      "c = A/(εb)；NaOH 滴 HCl 用甲基橙提前变色测得浓度偏小。",
+      "吸收光谱低→高；亲和力越大，解离常数 Kd 越小。"
+    ]
+  }
+];
+
+const QUESTIONS = [
+  // --- 真题截图原题（含4张图片全部题目）---
+  {
+    id: "EX01", chapter: "ch10", type: "mcq", tags: ["中大真题", "量子数"],
+    stem: "以下哪组量子数是合理的？（ ）",
+    options: ["A. n=3, l=3, m=0", "B. n=2, l=1, m=2", "C. n=4, l=3, m=-1", "D. n=1, l=1, m=0"],
+    answer: "C",
+    analysis: {
+      point: "四个量子数的取值限制",
+      signal: "先查 l < n，再查 |m| ≤ l",
+      steps: "n=4 时 l 可取 0,1,2,3；l=3 时 m 可取 -3~+3，故 C 合理。A、D 违反 l < n；B 违反 |m| ≤ l。",
+      trap: "考场上最容易把 l = n 误认为合法，牢记 l 最大只能取 n-1。"
+    }
+  },
+  {
+    id: "EX02", chapter: "ch10", type: "mcq", tags: ["中大真题", "波粒二象性"],
+    stem: "根据德布罗意关系式，以下哪种物质的波动性最弱？（ ）",
+    options: ["A. 质子", "B. 中子", "C. 电子", "D. 一粒沙子"],
+    answer: "D",
+    analysis: {
+      point: "德布罗意波长 λ = h / (mv)",
+      signal: "求“波动性最弱”即找波长 λ 最小（质量 m 最大）的物体",
+      steps: "宏观物体一粒沙子的质量远大于微观粒子，λ ≈ 10⁻³⁴ m，波动性完全观测不到。",
+      trap: "把电子当成波动性最弱（电子质量最小，波动性其实最强）。"
+    }
+  },
+  {
+    id: "EX03", chapter: "ch10", type: "mcq", tags: ["中大真题", "电子排布"],
+    stem: "以下哪种物质具有 3d⁵ 的价层电子排布？（ ）",
+    options: ["A. Fe²⁺", "B. Fe³⁺", "C. Mn³⁺", "D. Cr³⁺"],
+    answer: "B",
+    analysis: {
+      point: "过渡金属离子电子排布（先失 4s 再失 3d）",
+      signal: "先写出原子的 [Ar]3d^x 4s^y，再先扣掉 4s",
+      steps: "Fe(Z=26) 为 [Ar]3d⁶4s²，先失 2 个 4s 电子再失 1 个 3d 电子得 Fe³⁺ = [Ar]3d⁵。注意：原真题回忆截图将 C 误记作 Mn²⁺，事实上 Fe³⁺ 与 Mn²⁺ 同为 3d⁵，考试遇其一即可直接选。",
+      trap: "误以为失电子先失 3d 而把 Fe²⁺ 当成 3d⁴4s²。"
+    }
+  },
+  {
+    id: "EX04", chapter: "ch11", type: "mcq", tags: ["中大真题", "抗癌配合物"],
+    stem: "顺氯二氨合铂（顺铂）的抗癌效果取决于它的（ ）结构。",
+    options: ["A. 平面正方形", "B. 正四面体形", "C. 三角锥形", "D. 八面体"],
+    answer: "A",
+    analysis: {
+      point: "顺铂的杂化与空间构型",
+      signal: "看到“顺铂”直接对应 dsp² 杂化平面正方形",
+      steps: "只有顺式平面正方形结构中两个 Cl⁻ 位置相邻，才能与 DNA 同一条链上相邻的两个鸟嘌呤交联抑制复制；反式无效。",
+      trap: "把 Pt(II) 误选为四面体（Pt²⁺ 为 5d⁸，形成 dsp² 平面正方形）。"
+    }
+  },
+  {
+    id: "EX05", chapter: "ch7", type: "mcq", tags: ["中大真题", "英文原题"],
+    stem: "Which has the least impact on the chemical reaction equilibrium in solution?（ ）",
+    options: ["A. temperature", "B. concentration", "C. pressure", "D. catalyst"],
+    answer: "C",
+    analysis: {
+      point: "溶液中化学平衡的影响因素（英文真题）",
+      signal: "圈出题干关键词 least impact（影响最小）与 in solution（溶液中）",
+      steps: "溶液中反应无气体参加或体积变化极微，pressure（压强）对溶液中反应平衡几乎无影响。（注：若原题末尾问的是平衡常数 K 或平衡移动位置，catalyst 催化剂也不改变 K 与平衡位置，解题时务必看清题干是问 reaction in solution 还是 equilibrium shift）。",
+      trap: "英文题没看清 least 词尾而选成 temperature。"
+    }
+  },
+  {
+    id: "EX06", chapter: "ch6", type: "mcq", tags: ["中大真题", "英文原题", "热力学"],
+    stem: "Given ΔH = 34 kJ·mol⁻¹ and ΔS = 68 J·K⁻¹·mol⁻¹, above what temperature is this reaction spontaneous?（ ）",
+    options: ["A. 500 K", "B. 200 K", "C. 0.5 K", "D. 298 K"],
+    answer: "A",
+    analysis: {
+      point: "Gibbs 自由能转折温度 T转 = ΔH / ΔS",
+      signal: "ΔH > 0, ΔS > 0 → 高温自发，令 ΔG = 0",
+      steps: "先把 ΔH 换算为 J：34000 J·mol⁻¹ ÷ 68 J·K⁻¹·mol⁻¹ = 500 K。T > 500 K 时 ΔG < 0 自发。",
+      trap: "直接用 34 ÷ 68 算出 0.5 K（没把 kJ 乘 1000 换成 J）。"
+    }
+  },
+  {
+    id: "EX07", chapter: "ch11", type: "mcq", tags: ["中大真题", "英文原题", "配位化学"],
+    stem: "The coordination number and valence state of the cobalt atom in [CoCl₂(en)₂]Cl are（ ）",
+    options: ["A. 6, III", "B. 4, III", "C. 6, II", "D. 4, II"],
+    answer: "A",
+    analysis: {
+      point: "配位数与中心原子氧化值",
+      signal: "coordination number=配位数，valence state=氧化值；注意 en 为双齿配体",
+      steps: "配位数 = 2个Cl⁻(各1) + 2个en(各2) = 6。外界有 1 个 Cl⁻(-1)，则内界 [CoCl₂(en)₂]⁺ 带 +1 价；设 Co 为 x，x + 2(-1) + 0 = +1 → x = +3 (III)。",
+      trap: "把 en 当成单齿算成配位数 4（错选 B）。"
+    }
+  },
+  {
+    id: "EX08", chapter: "ch11", type: "fill", tags: ["中大真题", "配合物命名"],
+    stem: "按系统命名法命名配合物：[CrCl(H₂O)₂]Cl₂·2H₂O → ",
+    accept: ["二氯化氯·二水合铬(Ⅲ)二水合物", "二氯化氯二水合铬(III)二水合物", "二氯化氯·二水合铬(III) 二水合物", "二氯化氯·二水合铬(Ⅲ) 二水合物", "二氯化氯二水合铬(Ⅲ)二水合物", "二氯化氯·二水合铬(3)二水合物"],
+    answer: "二氯化氯·二水合铬(Ⅲ) 二水合物",
+    analysis: {
+      point: "含结晶水配合物的规范命名",
+      signal: "先拆外界，再排内界无机配体，最后算中心价态并加结晶水",
+      steps: "外界 2 个 Cl⁻ → “二氯化”；内界 1 个 Cl⁻ 和 2 个 H₂O → “氯·二水合”；Cr 价态：+2 + (-1) 反推 Cr 为 +3 (Ⅲ)；末尾 2 个结晶水 → “二水合物”。",
+      trap: "把内界的氯和水顺序写反，或忘了写最后的“二水合物”。"
+    }
+  },
+  {
+    id: "EX09", chapter: "ch3", type: "mcq", tags: ["中大真题", "高频陷阱", "分级沉淀"],
+    stem: "已知 Ksp(AgCl)=1.77×10⁻¹⁰，Ksp(Ag₂CrO₄)=1.12×10⁻¹²，Ksp(Ag₂S)=6.3×10⁻⁵⁰。在含 Cl⁻、CrO₄²⁻、S²⁻ 各 0.10 mol·L⁻¹ 的溶液中逐滴加入 AgNO₃，沉淀析出的先后顺序是（ ）",
+    options: ["A. Ag₂S → Ag₂CrO₄ → AgCl", "B. Ag₂S → AgCl → Ag₂CrO₄", "C. AgCl → Ag₂CrO₄ → Ag₂S", "D. 同时沉淀"],
+    answer: "B",
+    analysis: {
+      point: "不同类型难溶物的分级沉淀（真题截图原题）",
+      signal: "AgCl 是 AB 型，Ag₂CrO₄ 和 Ag₂S 是 A₂B 型，绝不能直接比 Ksp！必须算开始沉淀所需 [Ag⁺]",
+      steps: "Ag₂S：[Ag⁺]=√(6.3×10⁻⁵⁰/0.10)=7.9×10⁻²⁵；AgCl：[Ag⁺]=1.77×10⁻¹⁰/0.10=1.77×10⁻⁹；Ag₂CrO₄：[Ag⁺]=√(1.12×10⁻¹²/0.10)=3.35×10⁻⁶。所需浓度越小越先析出，故顺序为 Ag₂S → AgCl → Ag₂CrO₄。",
+      trap: "看见 Ksp(Ag₂CrO₄) < Ksp(AgCl) 就误选 A，这是本章最大陷阱！"
+    }
+  },
+  {
+    id: "EX10", chapter: "ch10", type: "fill", tags: ["中大真题", "原子结构"],
+    stem: "原子吸收光谱是电子从________态跃迁到________态（用两个字分别作答，如“基/激发”，中间用斜杠 / 隔开）。",
+    accept: ["基/激发", "基态/激发态", "低能/高能", "低能态/高能态", "基 激发"],
+    answer: "基/激发",
+    analysis: {
+      point: "原子吸收光谱的跃迁方向",
+      signal: "吸收能量 → 从低到高",
+      steps: "原子吸收特定波长的光后，核外电子从低能态（基态）跃迁至高能态（激发态）。",
+      trap: "与原子发射光谱（激发态→基态）弄混。"
+    }
+  },
+  {
+    id: "EX11", chapter: "ch10", type: "fill", tags: ["中大真题", "周期表定位"],
+    stem: "47 号元素（Ag）位于元素周期表的第________周期、第________族（格式如：五/IB）。",
+    accept: ["五/IB", "5/IB", "五/ⅠB", "5/ⅠB", "五 IB", "第5周期第IB族", "第五周期第IB族"],
+    answer: "五/IB",
+    analysis: {
+      point: "用稀有气体原子序数定位周期与族",
+      signal: "背出稀有气体序数 2, 10, 18, 36, 54, 86",
+      steps: "36(Kr) < 47 ≤ 54(Xe) → 第五周期；47 - 36 = 11，第5周期第11列（s区占2列+d区第9列）即为第 IB 族（铜副族）。",
+      trap: "错算成 VIIIB 族或忘了第 IB 族在第11列。"
+    }
+  },
+  {
+    id: "EX12", chapter: "ch_extra", type: "fill", tags: ["中大真题", "补漏专题"],
+    stem: "朗伯-比尔定律 A = ε·b·c 中，若测得溶液吸光度 A=0.420，摩尔吸光系数 ε=2.1×10⁴ L·mol⁻¹·cm⁻¹，比色皿厚度 b=1.0 cm，则溶液浓度 c = ________ mol·L⁻¹（写成 2.0e-5 格式）。",
+    accept: ["2.0e-5", "2e-5", "2.0×10^-5", "2×10^-5", "0.00002", "2.0×10⁻⁵"],
+    answer: "2.0e-5",
+    analysis: {
+      point: "朗伯-比尔定律直接计算",
+      signal: "c = A / (ε·b)",
+      steps: "c = 0.420 / (2.1×10⁴ × 1.0) = 2.0×10⁻⁵ mol·L⁻¹。",
+      trap: "计算器按科学计数法时指数负号看漏。"
+    }
+  },
+  {
+    id: "EX13", chapter: "ch_extra", type: "mcq", tags: ["中大真题", "补漏专题"],
+    stem: "用标准 NaOH 溶液滴定未知浓度的 HCl 溶液时，若改用甲基橙作指示剂，测得的 HCl 浓度与用酚酞作指示剂相比会（ ）",
+    options: ["A. 偏大", "B. 偏小", "C. 相等", "D. 无法判断"],
+    answer: "B",
+    analysis: {
+      point: "强碱滴定强酸的指示剂终点误差",
+      signal: "碱往酸里滴（pH 由小变大），看谁先变色停表",
+      steps: "甲基橙变色范围 3.1–4.4，比酚酞（8.2–10.0）提前到达终点，因此消耗的 NaOH 体积 V(NaOH) 偏小，由 c(HCl)=c(NaOH)·V(NaOH)/V(HCl) 算出的盐酸浓度偏小。",
+      trap: "只记“酚酞在碱性区、甲基橙在酸性区”而误判为偏大。"
+    }
+  },
+  {
+    id: "EX14", chapter: "ch_extra", type: "mcq", tags: ["中大真题", "补漏专题"],
+    stem: "某弱酸用 NaOH 滴定的 pH 突跃范围为 7.7–9.7，最适宜选用的指示剂是（ ）",
+    options: ["A. 甲基橙（3.1–4.4）", "B. 甲基红（4.4–6.2）", "C. 酚酞（8.2–10.0）", "D. 百里酚蓝酸式（1.2–2.8）"],
+    answer: "C",
+    analysis: {
+      point: "根据突跃范围选择酸碱指示剂",
+      signal: "变色范围必须落入突跃范围之内",
+      steps: "突跃范围 7.7–9.7 处于弱碱性区，只有酚酞（8.2–10.0）主要部分落入突跃内；甲基橙和甲基红远低于突跃下限会严重提前变色。",
+      trap: "强碱滴弱酸选了甲基橙导致巨大终点误差。"
+    }
+  },
+  {
+    id: "EX15", chapter: "ch7", type: "mcq", tags: ["中大真题", "医学接口"],
+    stem: "临床上用高压氧舱治疗一氧化碳（CO）中毒的化学原理主要是（ ）",
+    options: ["A. O₂ 直接氧化血液中的 CO 为 CO₂", "B. 增大 O₂ 分压使 HbCO + O₂ ⇌ HbO₂ + CO 平衡右移", "C. 提高血压加快血液循环", "D. 降低体温减小反应速率常数"],
+    answer: "B",
+    analysis: {
+      point: "Le Chatelier 原理与医学抢救",
+      signal: "高压氧舱提高 p(O₂)，竞争结合血红蛋白 Hb",
+      steps: "CO 与 Hb 亲和力虽是 O₂ 的 200–300 倍，但在 2–3 atm 纯氧下，p(O₂) 剧增，根据平衡移动原理使竞争平衡向生成 HbO₂ 方向移动，把 CO 挤出。",
+      trap: "误选 A 以为高压氧直接把 CO 烧成了 CO₂。"
+    }
+  },
+  {
+    id: "EX16", chapter: "ch7", type: "fill", tags: ["中大真题", "补漏专题"],
+    stem: "药品与靶分子的亲和力越大，说明其解离常数 Kd 越________（填“大”或“小”）。",
+    accept: ["小", "越低", "低"],
+    answer: "小",
+    analysis: {
+      point: "解离常数 Kd 与结合亲和力的反比关系",
+      signal: "Kd 是解离常数，不是稳定常数",
+      steps: "结合越紧密、亲和力越大，复合物越不易解离，因此解离常数 Kd 越小。",
+      trap: "把解离常数 Kd 当成稳定常数 Ks 而答“大”。"
+    }
+  },
+  {
+    id: "EX17", chapter: "ch6", type: "tf", tags: ["中大真题", "热力学"],
+    stem: "广度性质不包括功。（ ）",
+    answer: "T",
+    analysis: {
+      point: "广度性质（容量性质）的定义范围",
+      signal: "广度性质必须是系统的状态函数且有加和性",
+      steps: "正确！广度性质仅指随物质数量成正比的状态函数（如 m, V, U, H, S, G, n）。功 W 和热 Q 是过程量（途径函数），不是系统性质，更不是广度性质。",
+      trap: "觉得作功跟体积有关就误判功是广度性质。"
+    }
+  },
+  {
+    id: "EX18", chapter: "ch6", type: "tf", tags: ["中大真题", "热力学"],
+    stem: "等压过程的热容（或等压热效应）等于系统内能的变化。（ ）",
+    answer: "F",
+    analysis: {
+      point: "Qp = ΔH 与 Qv = ΔU 的区分",
+      signal: "等压看焓 H，等容才看内能 U",
+      steps: "错误！不做非体积功时，等容过程热效应 Qv = ΔU，而等压过程热效应 Qp = ΔH（因为还包含体积膨胀作功 pΔV）。",
+      trap: "把等压和等容对应的热力学函数记反。"
+    }
+  },
+  {
+    id: "EX19", chapter: "ch11", type: "tf", tags: ["中大真题", "配位化学"],
+    stem: "配合物的稳定性只与配位数有关。（ ）",
+    answer: "F",
+    analysis: {
+      point: "配合物稳定性的决定因素",
+      signal: "见到“只与……有关”直接高度警觉",
+      steps: "错误！配合物稳定性取决于中心离子的电荷与半径、配体的碱性与场强、以及是否形成螯合环（五/六元环最稳）等多重因素，并非只由配位数决定。",
+      trap: "被“配位数越多越稳定”片面结论误导。"
+    }
+  },
+  {
+    id: "EX20", chapter: "ch2", type: "fill", tags: ["中大真题", "电解质"],
+    stem: "计算 0.020 mol·kg⁻¹ KBr 与 0.030 mol·kg⁻¹ ZnSO₄ 混合溶液的离子强度 I = ________ mol·kg⁻¹。",
+    accept: ["0.14", "0.140"],
+    answer: "0.14",
+    analysis: {
+      point: "离子强度公式 I = ½ Σ b_i · z_i²",
+      signal: "每个离子单独算浓度×电荷平方，最后别忘乘 ½",
+      steps: "I = ½ × [0.020×1²(K⁺) + 0.020×1²(Br⁻) + 0.030×2²(Zn²⁺) + 0.030×2²(SO₄²⁻)] = ½ × (0.04 + 0.24) = 0.14 mol·kg⁻¹。",
+      trap: "二价离子贡献是 4 倍，且很容易漏掉前面的 ½ 或少算一种离子。"
+    }
+  },
+
+  // --- 第 12 讲 精选练习 42 题（补齐全部未重复题）---
+  {
+    id: "P01", chapter: "ch1", type: "mcq", tags: ["精编42题", "依数性"],
+    stem: "下列溶液中，凝固点最低的是（ ）",
+    options: ["A. 0.10 mol·kg⁻¹ 葡萄糖", "B. 0.10 mol·kg⁻¹ NaCl", "C. 0.10 mol·kg⁻¹ CaCl₂", "D. 0.10 mol·kg⁻¹ 尿素"],
+    answer: "C",
+    analysis: {
+      point: "依数性与粒子数（van't Hoff 系数 i）",
+      signal: "凝固点最低 = ΔTf 最大 = 有效粒子浓度 i·b 最大",
+      steps: "葡萄糖和尿素不解离 i=1；NaCl i≈2；CaCl₂ 解离为 Ca²⁺ 和 2Cl⁻，i≈3 最大，故凝固点降得最多、凝固点最低。",
+      trap: "只看 b 都是 0.10 而忘了乘电解质校正因子 i。"
+    }
+  },
+  {
+    id: "P02", chapter: "ch1", type: "mcq", tags: ["精编42题", "依数性"],
+    stem: "0.10 mol·kg⁻¹ 葡萄糖溶液与 0.05 mol·kg⁻¹ NaCl 溶液（i=2）的凝固点（ ）",
+    options: ["A. 前者低", "B. 后者低", "C. 相等", "D. 无法比较"],
+    answer: "C",
+    analysis: {
+      point: "等有效粒子浓度的依数性相等",
+      signal: "分别算 i·b",
+      steps: "葡萄糖：1×0.10 = 0.10 mol·kg⁻¹；NaCl：2×0.05 = 0.10 mol·kg⁻¹。有效粒子浓度相同，凝固点降低值相等。",
+      trap: "只比表面浓度 0.10 > 0.05 而误选 A。"
+    }
+  },
+  {
+    id: "P03", chapter: "ch1", type: "mcq", tags: ["精编42题", "依数性"],
+    stem: "下列关于依数性的说法，正确的是（ ）",
+    options: ["A. 与溶质本性有关", "B. 与溶质粒子数有关", "C. 与溶液颜色有关", "D. 只与溶剂有关"],
+    answer: "B",
+    analysis: {
+      point: "依数性定义",
+      signal: "“依数”二字就是只依赖溶质微粒数目",
+      steps: "难挥发非电解质稀溶液的依数性只与溶质微粒数目有关，与溶质本性无关。",
+      trap: "忽略难挥发与稀溶液的适用前提。"
+    }
+  },
+  {
+    id: "P04", chapter: "ch2", type: "mcq", tags: ["精编42题", "弱酸pH"],
+    stem: "0.10 mol·L⁻¹ HAc（Ka=1.8×10⁻⁵）的 pH 约为（ ）",
+    options: ["A. 1.0", "B. 2.87", "C. 4.74", "D. 7.0"],
+    answer: "B",
+    analysis: {
+      point: "一元弱酸 pH 最简计算",
+      signal: "先检 c/Ka = 0.10/1.8e-5 = 5556 ≥ 500，可用 [H⁺]=√(Ka·c)",
+      steps: "[H⁺] = √(1.8×10⁻⁵ × 0.10) = 1.34×10⁻³ mol·L⁻¹ → pH = -lg(1.34×10⁻³) = 2.87。",
+      trap: "误把 pKa = 4.74 当成 pH（选成 C）。"
+    }
+  },
+  {
+    id: "P05", chapter: "ch4", type: "mcq", tags: ["精编42题", "缓冲选对"],
+    stem: "欲配制 pH=4.74 的缓冲溶液，应选（ ）",
+    options: ["A. HAc-NaAc（pKa=4.74）", "B. NH₃-NH₄Cl（pKa=9.25）", "C. H₂CO₃-NaHCO₃（pKa=6.35）", "D. NaH₂PO₄-Na₂HPO₄（pKa=7.21）"],
+    answer: "A",
+    analysis: {
+      point: "缓冲对的选择原则",
+      signal: "目标 pH 要落在 pKa ± 1 范围内且越接近 pKa 越好",
+      steps: "目标 pH=4.74 刚好等于 HAc-NaAc 的 pKa=4.74，缓冲比 1:1 缓冲容量最大。",
+      trap: "选错共轭酸碱对的 pKa。"
+    }
+  },
+  {
+    id: "P06", chapter: "ch3", type: "mcq", tags: ["精编42题", "分级沉淀"],
+    stem: "已知 Ksp(AgCl)=1.8×10⁻¹⁰、Ksp(AgBr)=5.0×10⁻¹³、Ksp(AgI)=8.3×10⁻¹⁷。在含 Cl⁻、Br⁻、I⁻ 各 0.10 mol·L⁻¹ 的溶液中逐滴加 AgNO₃，最先沉淀的是（ ）",
+    options: ["A. AgCl", "B. AgBr", "C. AgI", "D. 同时"],
+    answer: "C",
+    analysis: {
+      point: "同类型沉淀的分级沉淀",
+      signal: "三者全是 AB 型，浓度相同时 Ksp 最小者所需 [Ag⁺] 最少",
+      steps: "AgI 所需 [Ag⁺]=8.3×10⁻¹⁷/0.10=8.3×10⁻¹⁶ mol·L⁻¹ 最小，故最先沉淀。",
+      trap: "注意本题三者同为 AB 型可直接比 Ksp；若是异型（如 Ag₂CrO₄）则不可直接比。"
+    }
+  },
+  {
+    id: "P07", chapter: "ch6", type: "mcq", tags: ["精编42题", "热力学判据"],
+    stem: "某反应 ΔH < 0、ΔS < 0，则该反应（ ）",
+    options: ["A. 任何温度自发", "B. 低温自发", "C. 高温自发", "D. 任何温度都不自发"],
+    answer: "B",
+    analysis: {
+      point: "ΔG = ΔH - TΔS 符号组合判断",
+      signal: "ΔH(-) 放热有利，ΔS(-) 熵减不利 → 要让 -TΔS 小",
+      steps: "温度 T 足够低时，放热项 ΔH 主导使得 ΔG < 0，故低温自发、高温逆向自发。",
+      trap: "记住四个组合表，考前默写一遍即可。"
+    }
+  },
+  {
+    id: "P08", chapter: "ch6", type: "mcq", tags: ["精编42题", "Qp与Qv"],
+    stem: "反应 C(s) + ½O₂(g) = CO(g) 的 Qp 与 Qv 的关系是（ ）",
+    options: ["A. Qp > Qv", "B. Qp < Qv", "C. Qp = Qv", "D. 无法确定"],
+    answer: "A",
+    analysis: {
+      point: "Qp = Qv + Δn(g)RT",
+      signal: "Δn(g) 只算气体，绝不算固体 C(s)",
+      steps: "Δn(g) = 1 - 0.5 = +0.5 > 0 → Qp = Qv + 0.5RT > Qv。",
+      trap: "把左边固体 C(s) 也算成 1 mol 气体得出 Δn = -0.5。"
+    }
+  },
+  {
+    id: "P09", chapter: "ch6", type: "mcq", tags: ["精编42题", "标准生成焓"],
+    stem: "下列物质的标准摩尔生成焓不为零的是（ ）",
+    options: ["A. C(石墨)", "B. Br₂(l)", "C. O₃(g)", "D. P(白磷)"],
+    answer: "C",
+    analysis: {
+      point: "指定稳定单质的 ΔfHm⊖ = 0",
+      signal: "氧的稳定指定单质是 O₂(g)，不是臭氧 O₃",
+      steps: "C(石墨)、Br₂(l)、P(白磷)均为指定稳定单质，生成焓为 0；O₃(g) 标准生成焓不为 0（+142.7 kJ·mol⁻¹）。",
+      trap: "溴要看液态 Br₂(l)，碳要看石墨，磷要看白磷。"
+    }
+  },
+  {
+    id: "P10", chapter: "ch6", type: "mcq", tags: ["精编42题", "熵变判断"],
+    stem: "下列过程中熵变为负的是（ ）",
+    options: ["A. 冰融化", "B. 水蒸发", "C. N₂(g)+3H₂(g)→2NH₃(g)", "D. CaCO₃(s)→CaO(s)+CO₂(g)"],
+    answer: "C",
+    analysis: {
+      point: "判断熵变 ΔS 正负的经验规律",
+      signal: "气体分子数减少 → 混乱度降低 → ΔS < 0",
+      steps: "合成氨反应气体分子数从 4 变为 2，明显减少，故 ΔS < 0。A、B、D 均是混乱度或气体分子数增加，ΔS > 0。",
+      trap: "没数清两边气体计量系数之和。"
+    }
+  },
+  {
+    id: "P11", chapter: "ch7", type: "mcq", tags: ["精编42题", "平衡移动"],
+    stem: "反应 N₂(g) + 3H₂(g) ⇌ 2NH₃(g) 达平衡后，增大总压，平衡（ ）",
+    options: ["A. 正向移动", "B. 逆向移动", "C. 不移动", "D. 无法判断"],
+    answer: "A",
+    analysis: {
+      point: "压强对气相平衡的影响",
+      signal: "加压向气体分子数减少的方向移动",
+      steps: "左边 4 mol 气体，右边 2 mol 气体，增大总压使平衡向右（正向）移动。",
+      trap: "若 Δn(g)=0 则加压平衡不移动。"
+    }
+  },
+  {
+    id: "P12", chapter: "ch7", type: "mcq", tags: ["精编42题", "平衡常数"],
+    stem: "对反应 ½N₂(g) + 3/2H₂(g) ⇌ NH₃(g)，若方程式系数都乘以 2，则平衡常数变为原来的（ ）",
+    options: ["A. 1/2", "B. 2 倍", "C. 平方", "D. 不变"],
+    answer: "C",
+    analysis: {
+      point: "K⊖ 数值与化学方程式写法的绑定",
+      signal: "系数乘以 n，平衡常数变成原来的 n 次方",
+      steps: "系数乘以 2，各分压/浓度指数都乘 2，故 K⊖ 变为原来的平方 K²。",
+      trap: "直接跟 ΔH 混淆而选成 2 倍（ΔH 才乘 2，K 是平方）。"
+    }
+  },
+  {
+    id: "P13", chapter: "ch8", type: "mcq", tags: ["精编42题", "反应级数"],
+    stem: "某反应的速率常数 k = 2.5×10⁻³ s⁻¹，则该反应是（ ）",
+    options: ["A. 零级", "B. 一级", "C. 二级", "D. 三级"],
+    answer: "B",
+    analysis: {
+      point: "由 k 的单位直接秒杀反应级数",
+      signal: "只看时间⁻¹（s⁻¹, min⁻¹, h⁻¹, d⁻¹）",
+      steps: "n 级反应 k 的单位为 (mol·L⁻¹)^(1-n)·s⁻¹；当 n=1 时浓度项消去，单位为 s⁻¹。",
+      trap: "把零级（mol·L⁻¹·s⁻¹）和二级（mol⁻¹·L·s⁻¹）记反。"
+    }
+  },
+  {
+    id: "P14", chapter: "ch8", type: "mcq", tags: ["精编42题", "半衰期"],
+    stem: "一级反应的半衰期（ ）",
+    options: ["A. 与起始浓度成正比", "B. 与起始浓度成反比", "C. 与起始浓度无关", "D. 与温度无关"],
+    answer: "C",
+    analysis: {
+      point: "一级反应半衰期特征",
+      signal: "t½ = 0.693 / k",
+      steps: "一级反应半衰期只与速率常数 k（进而与温度）有关，与起始浓度 c₀ 完全无关。",
+      trap: "选成 D“与温度无关”（错！温度升高 k 变大，t½ 会缩短）。"
+    }
+  },
+  {
+    id: "P15", chapter: "ch8", type: "mcq", tags: ["精编42题", "催化剂"],
+    stem: "关于催化剂，下列说法错误的是（ ）",
+    options: ["A. 降低活化能", "B. 同等加快正逆反应", "C. 改变平衡常数", "D. 不改变反应热"],
+    answer: "C",
+    analysis: {
+      point: "催化剂的作用边界",
+      signal: "催化剂只管“快慢”（动力学），不管“终点”（热力学与平衡）",
+      steps: "催化剂通过改变反应途径降低活化能，同等加快正逆反应速率，但不改变 ΔH、ΔG、平衡常数 K 和平衡转化率。",
+      trap: "误以为加快了正反应就会提高平衡产率。"
+    }
+  },
+  {
+    id: "P16", chapter: "ch9", type: "mcq", tags: ["精编42题", "电极电势"],
+    stem: "关于电极电势 φ，下列说法正确的是（ ）",
+    options: ["A. φ 具有加和性", "B. φ 是强度性质", "C. φ 的绝对值可直接测定", "D. φ 与浓度无关"],
+    answer: "B",
+    analysis: {
+      point: "电极电势 φ 的物理属性",
+      signal: "φ 是强度性质，相对 SHE 测出",
+      steps: "φ 是强度性质，无加和性（不能把两个 φ 直接相加，也与半反应系数无关）；单个电极绝对值测不出，都是相对标准氢电极(SHE=0 V)测得的；受浓度影响(Nernst方程)。",
+      trap: "把电动势 E（可相减/串联相加）的性质套到单个 φ 上。"
+    }
+  },
+  {
+    id: "P17", chapter: "ch9", type: "mcq", tags: ["精编42题", "Nernst方程"],
+    stem: "电极反应 MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O，若 pH 升高，则 φ 将（ ）",
+    options: ["A. 升高", "B. 降低", "C. 不变", "D. 先升后降"],
+    answer: "B",
+    analysis: {
+      point: "酸度对含氧酸根电极电势的影响",
+      signal: "H⁺ 在氧化型一边，pH 升高意味着 [H⁺] 降低",
+      steps: "根据 Nernst 方程 φ = φ⊖ + (0.05916/5)·lg([MnO₄⁻][H⁺]⁸ / [Mn²⁺])，pH 升高使 [H⁺] 下降，分子大幅减小，故 φ 降低（氧化性减弱）。",
+      trap: "忘了 pH 升高是 [H⁺] 减小，或者没把 H⁺ 放进氧化型。"
+    }
+  },
+  {
+    id: "P18", chapter: "ch9", type: "mcq", tags: ["精编42题", "电化学"],
+    stem: "298 K 时某电池 E⊖ = 1.10 V，n = 2，则 lgK⊖ 约为（ ）",
+    options: ["A. 18.6", "B. 37.2", "C. 0.56", "D. 74.4"],
+    answer: "B",
+    analysis: {
+      point: "298 K 时标准电动势与平衡常数关系",
+      signal: "lgK⊖ = n · E⊖ / 0.05916",
+      steps: "lgK⊖ = 2 × 1.10 / 0.05916 = 37.19 ≈ 37.2。",
+      trap: "忘乘转移电子数 n=2（误选 A）。"
+    }
+  },
+  {
+    id: "P20", chapter: "ch10", type: "mcq", tags: ["精编42题", "电子排布"],
+    stem: "下列基态原子（离子）的电子排布式正确的是（ ）",
+    options: ["A. Cr：[Ar]3d⁴4s²", "B. Cu：[Ar]3d⁹4s²", "C. Fe³⁺：[Ar]3d⁵", "D. Fe²⁺：[Ar]3d⁴4s²"],
+    answer: "C",
+    analysis: {
+      point: "半满/全满特例与 4s 先填先失",
+      signal: "Cr(3d⁵4s¹)、Cu(3d¹⁰4s¹)、Fe失电子先扣4s",
+      steps: "Cr 应为 [Ar]3d⁵4s¹，Cu 应为 [Ar]3d¹⁰4s¹，Fe²⁺ 应为 [Ar]3d⁶，只有 C 正确。",
+      trap: "背不熟 Cr 和 Cu 两个经典例外。"
+    }
+  },
+  {
+    id: "P21", chapter: "ch10", type: "mcq", tags: ["精编42题", "第一电离能"],
+    stem: "下列各组元素第一电离能大小关系正确的是（ ）",
+    options: ["A. N > O", "B. O > N", "C. S > P", "D. F > Ne"],
+    answer: "A",
+    analysis: {
+      point: "第一电离能的半充满反常",
+      signal: "第 VA 族 > 第 VIA 族（N>O, P>S）",
+      steps: "N 的价电子为 2p³ 半充满稳定结构，失电子更难，故第一电离能 N > O（同理 P > S）；同周期稀有气体 Ne 第一电离能高于 F。",
+      trap: "机械套用同周期从左到右增大而错选 B。"
+    }
+  },
+  {
+    id: "P22", chapter: "ch11", type: "mcq", tags: ["精编42题", "中大真题", "杂化磁矩"],
+    stem: "[Fe(CN)₆]³⁻ 的杂化类型与磁矩（μ）分别约为（ ）",
+    options: ["A. sp³d², 5.9 B.M.", "B. d²sp³, 1.7 B.M.", "C. dsp², 2.8 B.M.", "D. sp³, 3.9 B.M."],
+    answer: "B",
+    analysis: {
+      point: "价键理论判断内外轨与磁矩",
+      signal: "Fe³⁺=3d⁵ + CN⁻强场配体 → 重排成内轨",
+      steps: "Fe³⁺ 有 5 个 3d 电子，遇强场 CN⁻ 重排挤成 2 对 + 1 个单电子，腾出 2 个空 3d 轨道与 4s、4p 杂化成 d²sp³ 内轨八面体；未成对电子 n=1，μ=√(1×3)=1.73 B.M.。",
+      trap: "把 CN⁻ 当成弱场算成外轨 sp³d²（n=5, μ=5.9）。"
+    }
+  },
+  {
+    id: "P31", chapter: "ch11", type: "fill", tags: ["精编42题", "配合物命名"],
+    stem: "命名配合物：Ag₃[Co(CN)₆] → ",
+    accept: ["六氰合钴(Ⅲ)酸银", "六氰合钴(III)酸银", "六氰合钴(3)酸银", "六氰合钴（Ⅲ）酸银"],
+    answer: "六氰合钴(Ⅲ)酸银",
+    analysis: {
+      point: "配阴离子型配合物命名",
+      signal: "先阴离子后阳离子，阴离子为配合物时中心用“某酸”",
+      steps: "内界 [Co(CN)₆]³⁻ 为配阴离子，6 个 CN⁻ 叫“六氰”；Co 价态：-3 = Co + 6(-1) → +3 (Ⅲ)；合称“六氰合钴(Ⅲ)酸银”。",
+      trap: "把阳离子银写在前面或者漏掉“酸”字。"
+    }
+  },
+  {
+    id: "P33", chapter: "ch2", type: "fill", tags: ["精编42题", "弱碱pH"],
+    stem: "0.10 mol·L⁻¹ NH₃ 溶液（Kb=1.8×10⁻⁵）的 pH = ________（保留两位小数）。",
+    accept: ["11.13", "11.12", "11.1"],
+    answer: "11.13",
+    analysis: {
+      point: "一元弱碱 pH 计算",
+      signal: "算出来的先是 [OH⁻] 和 pOH，必须用 14 减一次！",
+      steps: "[OH⁻] = √(1.8×10⁻⁵ × 0.10) = 1.34×10⁻³ mol·L⁻¹ → pOH = 2.87 → pH = 14 - 2.87 = 11.13。",
+      trap: "把 pOH = 2.87 直接填成了 pH！"
+    }
+  },
+  {
+    id: "P34", chapter: "ch10", type: "fill", tags: ["精编42题", "电子排布"],
+    stem: "某元素基态原子最后一个电子填在 3p 轨道且该亚层为半充满，则该元素的元素符号是________，其价电子排布为________（格式如：P/3s23p3）。",
+    accept: ["P/3s23p3", "P/3s²3p³", "磷/3s23p3", "磷/3s²3p³", "P 3s23p3"],
+    answer: "P/3s²3p³",
+    analysis: {
+      point: "由轨道填充反推元素与价电子",
+      signal: "3p 半充满 = 3p³",
+      steps: "排布为 1s²2s²2p⁶3s²3p³，原子序数 15，为磷（P），价电子排布 3s²3p³。",
+      trap: "价电子漏写 3s² 只写了 3p³。"
+    }
+  },
+  {
+    id: "P35", chapter: "ch8", type: "fill", tags: ["精编42题", "一级反应"],
+    stem: "某药物按一级反应消除，t½ = 6.0 h，给药 24 h 后体内剩余分数为________%（保留两位小数）。",
+    accept: ["6.25", "6.25%", "6.3"],
+    answer: "6.25",
+    analysis: {
+      point: "半衰期整数倍速算",
+      signal: "经过几个半衰期就直接算 (1/2)ⁿ",
+      steps: "24 h ÷ 6.0 h = 4 个半衰期 → 剩余分数 = (1/2)⁴ = 1/16 = 0.0625 = 6.25%。",
+      trap: "算成剩余 1/4 = 25%。"
+    }
+  },
+  {
+    id: "P36", chapter: "ch9", type: "fill", tags: ["精编42题", "电化学"],
+    stem: "298 K 时电池反应 Zn + Cu²⁺ → Zn²⁺ + Cu（标准态，φ⊖(Zn²⁺/Zn)=-0.762 V，φ⊖(Cu²⁺/Cu)=+0.342 V）的 E⊖ = ________ V，ΔrG⊖ = ________ kJ·mol⁻¹（格式如：1.104/-213.0）。",
+    accept: ["1.104/-213.0", "1.104/-213.1", "1.10/-213.0", "1.104/-213", "1.104 -213.1", "1.104 -213.0"],
+    answer: "1.104/-213.0",
+    analysis: {
+      point: "标准电动势与标准吉布斯自由能变",
+      signal: "E⊖ = φ⊖正 - φ⊖负；ΔrG⊖ = -nFE⊖",
+      steps: "E⊖ = 0.342 - (-0.762) = 1.104 V；n=2，ΔrG⊖ = -2 × 96485 × 1.104 / 1000 = -213.0 kJ·mol⁻¹。",
+      trap: "忘记除以 1000 换成 kJ，或忘了最前面的负号。"
+    }
+  },
+  {
+    id: "P37", chapter: "ch1", type: "fill", tags: ["精编42题", "依数性计算"],
+    stem: "将 5.0 g 某非电解质溶于 100 g 水中，测得凝固点为 -0.51 ℃（Kf=1.86 K·kg·mol⁻¹），则该物质的相对分子质量约为________（取整数）。",
+    accept: ["182", "180", "183"],
+    answer: "182",
+    analysis: {
+      point: "凝固点降低测分子量",
+      signal: "M = Kf · m_B / (ΔTf · m_A)，m_A 必须用 kg",
+      steps: "ΔTf = 0.51 K，m_A = 0.100 kg → M = 1.86 × 5.0 / (0.51 × 0.100) = 182.4 ≈ 182。",
+      trap: "100 g 水直接当 100 代入导致结果差 1000 倍。"
+    }
+  },
+  {
+    id: "P39", chapter: "ch6", type: "fill", tags: ["精编42题", "热力学计算"],
+    stem: "已知 CaCO₃(s) → CaO(s) + CO₂(g)：ΔrHm⊖ = +178.3 kJ·mol⁻¹，ΔrSm⊖ = +160.5 J·K⁻¹·mol⁻¹。则该分解反应的转折温度约为________ K（保留整数）。",
+    accept: ["1111", "1110", "1119", "1100"],
+    answer: "1111",
+    analysis: {
+      point: "由 ΔH 和 ΔS 求转折温度",
+      signal: "T转 = ΔH / ΔS，先统一单位到 J",
+      steps: "T = 178300 / 160.5 = 1110.9 ≈ 1111 K（T > 1111 K 时自发）。",
+      trap: "没把 178.3 kJ 乘 1000。"
+    }
+  },
+  {
+    id: "P42", chapter: "ch11", type: "fill", tags: ["精编42题", "配位平衡计算"],
+    stem: "将 1.0 mL 2.0 mol·L⁻¹ 氨水与 1.0 mL 0.040 mol·L⁻¹ AgNO₃ 混合（Ks([Ag(NH₃)₂]⁺) = 1.1×10⁷），平衡后溶液中游离 [Ag⁺] ≈ ________ mol·L⁻¹（写成 2.0e-9 格式）。",
+    accept: ["2.0e-9", "1.97e-9", "2e-9", "2.0×10^-9", "2.0×10⁻⁹"],
+    answer: "2.0e-9",
+    analysis: {
+      point: "混合稀释后的配位离解平衡计算",
+      signal: "混合总体积 2.0 mL 先折半；Ks 式中 [NH₃] 要平方！",
+      steps: "混合后 c(NH₃)=1.0，c(Ag⁺)总=0.020；生成配合物消耗 NH₃ 0.040，剩 c(NH₃)≈0.96；[Ag⁺] = 0.020 / (1.1×10⁷ × 0.96²) = 1.97×10⁻⁹ ≈ 2.0×10⁻⁹ mol·L⁻¹。",
+      trap: "忘了总体积翻倍稀释，或者 Ks 分母里 [NH₃] 忘了平方。"
+    }
+  },
+
+  // --- 第 13 讲 24 个判断题坑（完整覆盖，整合第 12 讲 6 道判断）---
+  {
+    id: "TF01", chapter: "ch6", type: "tf", tags: ["24判断坑", "精编42题"],
+    stem: "只要 ΔS(系统) > 0，反应就一定自发。（ ）",
+    answer: "F",
+    analysis: { point: "熵判据适用范围", signal: "缺了“隔离系统”", steps: "错！熵增判据只适用于隔离（孤立）系统（ΔS系统+ΔS环境 > 0）；等温等压应看 ΔG < 0。", trap: "真题高频第一坑。" }
+  },
+  {
+    id: "TF02", chapter: "ch6", type: "tf", tags: ["24判断坑"],
+    stem: "ΔH < 0 的放热反应在任何温度下都一定自发。（ ）",
+    answer: "F",
+    analysis: { point: "Gibbs 自由能判据", signal: "还有熵变 -TΔS", steps: "错！若 ΔS < 0，高温下 -TΔS > 0 可能使 ΔG > 0 而不自发。", trap: "只看焓不看熵。" }
+  },
+  {
+    id: "TF03", chapter: "ch7", type: "tf", tags: ["24判断坑", "精编42题"],
+    stem: "催化剂能改变反应的平衡常数，从而提高平衡产率。（ ）",
+    answer: "F",
+    analysis: { point: "催化剂对平衡无影响", signal: "催化剂只改速率不改 K", steps: "错！催化剂同等降低正逆活化能，不移动化学平衡，不改变 K 和产率。", trap: "把到达平衡更快误认为产率更高。" }
+  },
+  {
+    id: "TF04", chapter: "ch8", type: "tf", tags: ["24判断坑"],
+    stem: "使用催化剂能降低反应活化能，同时也改变反应的焓变 ΔH。（ ）",
+    answer: "F",
+    analysis: { point: "反应热只取决于始态终态", signal: "ΔH 是状态函数", steps: "错！催化剂只降低活化能 Ea，反应始态终态不变，ΔH 不变。", trap: "混淆活化能 Ea 与反应热 ΔH。" }
+  },
+  {
+    id: "TF05", chapter: "ch9", type: "tf", tags: ["24判断坑", "精编42题"],
+    stem: "电极电势 φ 是强度性质，没有加和性，不能直接相加减。（ ）",
+    answer: "T",
+    analysis: { point: "电极电势的强度性质", signal: "单个 φ 不能相加，只能 φ正 - φ负 得 E", steps: "对！只有电池电动势 E 才能在串联或组合时相减/相加，半反应电极电势 φ 本身无加和性。", trap: "题干问“不能相加减”是正确的，别看反。" }
+  },
+  {
+    id: "TF06", chapter: "ch9", type: "tf", tags: ["24判断坑"],
+    stem: "25 ℃ 时，标准氢电极（SHE）的电极电势 φ⊖ 人为规定为 0.000 V。（ ）",
+    answer: "T",
+    analysis: { point: "标准氢电极基准", signal: "一切电极电势测定的相对基准", steps: "对！其他所有电极的 φ⊖ 都是相对于标准氢电极测出的。", trap: "极性千万别记成 1 V。" }
+  },
+  {
+    id: "TF07", chapter: "ch7", type: "tf", tags: ["24判断坑"],
+    stem: "升高温度一定会使可逆反应的平衡向正反应方向移动。（ ）",
+    answer: "F",
+    analysis: { point: "温度对平衡移动的影响", signal: "见到“一定正向”必警惕", steps: "错！升高温度使平衡向吸热方向（ΔH > 0）移动；若是放热反应则逆向移动。", trap: "没区分吸热与放热。" }
+  },
+  {
+    id: "TF08", chapter: "ch7", type: "tf", tags: ["24判断坑"],
+    stem: "增大总压一定会使有气体参加的化学平衡发生移动。（ ）",
+    answer: "F",
+    analysis: { point: "总压与 Δn(g)", signal: "看两边气体分子数是否相等", steps: "错！当反应前后气体分子数相等（Σν(气)=0，如 H₂+I₂⇌2HI）时，加压平衡不移动。", trap: "看到有气体就以为加压必移。" }
+  },
+  {
+    id: "TF09", chapter: "ch7", type: "tf", tags: ["24判断坑"],
+    stem: "向恒温平衡体系中加入惰性气体，化学平衡一定会发生移动。（ ）",
+    answer: "F",
+    analysis: { point: "惰性气体分恒容与恒压", signal: "恒容不动，恒压相当于减压", steps: "错！在恒容条件下加入惰性气体，各反应物和产物分压均不变，平衡不移动。", trap: "不区分恒容还是恒压。" }
+  },
+  {
+    id: "TF10", chapter: "ch7", type: "tf", tags: ["24判断坑"],
+    stem: "对于一个给定的化学反应，其标准平衡常数 K⊖ 只与温度有关，与浓度和催化剂无关。（ ）",
+    answer: "T",
+    analysis: { point: "平衡常数 K⊖ 的单因素依赖", signal: "K 只随 T 变", steps: "对！这是热力学核心结论，浓度、压强、催化剂都不改变 K⊖。", trap: "虽然带有“只与”字眼，但这一条是真的！" }
+  },
+  {
+    id: "TF11", chapter: "ch8", type: "tf", tags: ["24判断坑"],
+    stem: "化学反应速率方程中各物质浓度的指数（反应级数）一定等于化学方程式中的计量系数。（ ）",
+    answer: "F",
+    analysis: { point: "反应级数与计量数", signal: "只有基元反应才相等", steps: "错！只有一步完成的基元反应才适用质量作用定律；绝大多数总包反应的级数只能由实验测定。", trap: "把基元反应规则推广到所有反应。" }
+  },
+  {
+    id: "TF12", chapter: "ch8", type: "tf", tags: ["24判断坑", "精编42题"],
+    stem: "一级反应的半衰期与起始浓度无关，因此可作为判断反应是否为一级的标志之一。（ ）",
+    answer: "T",
+    analysis: { point: "一级反应半衰期判定", signal: "t½ = 0.693/k 不含 c₀", steps: "对！零级正比于 c₀，二级反比于 c₀，只有一级 t½ 恒为 0.693/k。", trap: "记住各级的半衰期与 c₀ 关系表。" }
+  },
+  {
+    id: "TF13", chapter: "ch8", type: "tf", tags: ["24判断坑"],
+    stem: "零级反应的半衰期与反应物起始浓度无关。（ ）",
+    answer: "F",
+    analysis: { point: "零级反应半衰期", signal: "t½ = c₀ / (2k)", steps: "错！零级反应的半衰期与起始浓度 c₀ 成正比。", trap: "与一级反应记混。" }
+  },
+  {
+    id: "TF14", chapter: "ch8", type: "tf", tags: ["24判断坑"],
+    stem: "质量作用定律适用于一切化学反应。（ ）",
+    answer: "F",
+    analysis: { point: "质量作用定律适用条件", signal: "只适用于基元反应", steps: "错！质量作用定律只适用于基元反应，多步复合反应不能直接按总方程式系数写速率方程。", trap: "忽视“基元反应”前提。" }
+  },
+  {
+    id: "TF15", chapter: "ch10", type: "tf", tags: ["24判断坑", "精编42题"],
+    stem: "第四周期过渡元素原子在失去电子变为阳离子时，总是先失去最外层的 4s 电子，再失去 3d 电子。（ ）",
+    answer: "T",
+    analysis: { point: "“先填先失”规律", signal: "虽然填充时 4s 在 3d 前，失电子也是 4s 先失", steps: "对！因为最外层 4s 离核平均距离更远、更易被剥离，如 Fe²⁺ 为 [Ar]3d⁶。", trap: "错按能级填充顺序倒推成先失 3d。" }
+  },
+  {
+    id: "TF16", chapter: "ch10", type: "tf", tags: ["24判断坑"],
+    stem: "铬（Cr, Z=24）的基态原子外围电子排布式为 3d⁴4s²。（ ）",
+    answer: "F",
+    analysis: { point: "Cr 半充满例外", signal: "Cr 和 Cu 是两个必背特例", steps: "错！3d⁵ 半充满更稳定，因此 Cr 基态外围电子排布为 3d⁵4s¹。", trap: "机械按 4s 填满再填 3d。" }
+  },
+  {
+    id: "TF17", chapter: "ch10", type: "tf", tags: ["24判断坑"],
+    stem: "铜（Cu, Z=29）的基态原子外围电子排布式为 3d⁹4s²。（ ）",
+    answer: "F",
+    analysis: { point: "Cu 全充满例外", signal: "3d¹⁰ 全充满更稳定", steps: "错！Cu 的基态外围电子排布是 3d¹⁰4s¹。", trap: "和 Cr 一起捆绑记忆。" }
+  },
+  {
+    id: "TF18", chapter: "ch10", type: "tf", tags: ["24判断坑"],
+    stem: "元素周期表中电子亲和势（绝对值）最大的是氟（F）。（ ）",
+    answer: "F",
+    analysis: { point: "电子亲和势反常", signal: "F 半径太小电子间排斥大", steps: "错！电负性最大的是 F，但电子亲和势最大的是氯（Cl）。", trap: "把电负性和电子亲和势混为一谈。" }
+  },
+  {
+    id: "TF19", chapter: "ch10", type: "tf", tags: ["24判断坑"],
+    stem: "第二周期中，氧（O）的第一电离能大于氮（N）。（ ）",
+    answer: "F",
+    analysis: { point: "第一电离能半充满例外", signal: "N 的 2p³ 半充满更稳", steps: "错！N 的第一电离能大于 O，同理 P 大于 S。", trap: "真题高频概念坑。" }
+  },
+  {
+    id: "TF20", chapter: "ch11", type: "tf", tags: ["24判断坑", "精编42题"],
+    stem: "配合物中中心原子的配位数一定等于配体的个数。（ ）",
+    answer: "F",
+    analysis: { point: "配位数 ≠ 配体数", signal: "多齿配体一个顶多个", steps: "错！只有全为单齿配体时才相等；遇到双齿配体 en（占2）或六齿 EDTA（占6）时，配位数大于配体数。", trap: "忘记多齿配体。" }
+  },
+  {
+    id: "TF21", chapter: "ch11", type: "tf", tags: ["24判断坑"],
+    stem: "d¹⁰ 电子构型的金属离子（如 Zn²⁺、Ag⁺）可以形成内轨型配合物。（ ）",
+    answer: "F",
+    analysis: { point: "内轨型需要空 (n-1)d 轨道", signal: "d¹⁰ 已经全满了，一个空位都没有", steps: "错！d¹⁰ 离子 (n-1)d 轨道全部填满且无法再重排腾出空轨道，只能利用外层 s、p 形成外轨型（如 sp³ 或 sp）。", trap: "忘了内轨必须有空的 (n-1)d 轨道。" }
+  },
+  {
+    id: "TF22", chapter: "ch11", type: "tf", tags: ["24判断坑"],
+    stem: "强场配体（如 CN⁻）倾向于迫使中心离子 d 电子重排，形成低自旋的内轨型配合物，磁性通常更小。（ ）",
+    answer: "T",
+    analysis: { point: "强场配体的效应", signal: "强场 → 重排 → 内轨 → 单电子少 → μ 小", steps: "对！电子被迫成对后未成对电子数 n 减少，磁矩 μ=√(n(n+2)) 变小，配合物更稳定。", trap: "别把高自旋和内轨配对错。" }
+  },
+  {
+    id: "TF23", chapter: "ch1", type: "tf", tags: ["24判断坑"],
+    stem: "稀薄溶液的依数性与溶质粒子的本性有关。（ ）",
+    answer: "F",
+    analysis: { point: "依数性本质", signal: "只与数目有关，与本性无关", steps: "错！依数性仅由溶质微粒数决定，与溶质本性无关。", trap: "送分判断题，别看漏“本性”二字。" }
+  },
+  {
+    id: "TF24", chapter: "ch4", type: "tf", tags: ["24判断坑"],
+    stem: "将缓冲溶液适当稀释后，其 pH 基本不变，但缓冲容量 β 会下降。（ ）",
+    answer: "T",
+    analysis: { point: "缓冲溶液的稀释特性", signal: "比值不变 pH 不变，总浓度降 β 降", steps: "对！稀释时共轭碱与共轭酸浓度同比例减小，缓冲比不变故 pH 基本不变；但总浓度 c总 下降导致 β 减小。", trap: "误以为稀释后 pH 变大或 β 不变。" }
+  },
+  {
+    id: "TF25", chapter: "ch1", type: "tf", tags: ["高频陷阱"],
+    stem: "溶液的质量分数、摩尔分数、质量摩尔浓度和物质的量浓度都不随温度的变化而改变。（ ）",
+    answer: "F",
+    analysis: { point: "温度对组成标度的影响（真题#1）", signal: "带“体积”的标度全受温度影响", steps: "错！物质的量浓度 c = n/V 和质量浓度 ρ = m/V 的分母是溶液体积，体积随温度热胀冷缩，故 c 随温度变化；只有 b、ω、x 不变。", trap: "真题截图 2 第 1 条明确考过。" }
+  },
+  {
+    id: "TF26", chapter: "ch3", type: "tf", tags: ["高频陷阱"],
+    stem: "难溶电解质的溶度积 Ksp 越小，说明它在水中的溶解度 S 就一定越小。（ ）",
+    answer: "F",
+    analysis: { point: "Ksp 与 S 的类型限制", signal: "不同型（AB vs AB₂）不能直比 Ksp", steps: "错！只有化学式同类型的难溶物才能用 Ksp 大小直接比较溶解度，异型必须换算成 S。", trap: "真题高频判断。" }
+  },
+  {
+    id: "TF27", chapter: "ch2", type: "tf", tags: ["高频陷阱"],
+    stem: "对一元弱酸溶液进行稀释，解离度 α 会增大，溶液中的 [H⁺] 也随之增大。（ ）",
+    answer: "F",
+    analysis: { point: "稀释定律的双向效应", signal: "α 升但总体积升得更多", steps: "错！稀释时 α=√(Ka/c) 增大，但 [H⁺]=√(Ka·c) 反而减小，pH 升高。", trap: "只看到 α 增大就以为酸性变强。" }
+  }
+];
+
+const CALC_WORKSHOP = [
+  {
+    id: "calc_buffer",
+    title: "三大计算 ①：缓冲溶液配制与用量",
+    chapter: "ch4",
+    examWeight: "7-8分（每年必考大题）",
+    coreFormula: "pH = pKa + lg(c碱 / c酸)   |   c总 = c酸 + c碱   |   m = c · V · M",
+    variants: [
+      {
+        id: "buf_v1",
+        tag: "真题原题",
+        title: "磷酸盐缓冲液固体配制（pH 7.40）",
+        prompt: "欲配制 pH = 7.40、总浓度 c总 = 0.0010 mol·L⁻¹ 的磷酸盐缓冲溶液 1.0 L（用固体 KH₂PO₄ 与 Na₂HPO₄ 配制）。已知磷酸的 pKa₁ = 2.16，pKa₂ = 7.21，pKa₃ = 12.32；M(KH₂PO₄) = 136.1 g·mol⁻¹，M(Na₂HPO₄) = 142.0 g·mol⁻¹。请按步求算所需固体质量。",
+        steps: [
+          {
+            label: "第1步：选缓冲对对应的 pKa 值",
+            hint: "选择最接近目标 pH = 7.40 的那一级 pKa（H₂PO₄⁻/HPO₄²⁻）",
+            unit: "无单位",
+            expected: 7.21, tolAbs: 0.01,
+            scoringPoint: "写出选 pKa₂ = 7.21（因 7.40 在 7.21±1 范围内且最接近），说明共轭酸为 KH₂PO₄、共轭碱为 Na₂HPO₄。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 2.16) < 0.1 || Math.abs(v - 12.32) < 0.1, msg: "pKa 选错了！pKa₁=2.16、pKa₃=12.32 离目标 pH=7.40 太远，应选 pKa₂=7.21。" }
+            ]
+          },
+          {
+            label: "第2步：计算缓冲比 c碱 / c酸 = 10^(pH - pKa)",
+            hint: "c(HPO₄²⁻) / c(H₂PO₄⁻) = 10^(7.40 - 7.21)",
+            unit: "比值",
+            expected: 1.549, tolRel: 0.03,
+            scoringPoint: "正确列出 H-H 方程 7.40 = 7.21 + lg(c碱/c酸)，解出比值 ≈ 1.55。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 0.646) < 0.03, msg: "比值写反了！pH(7.40) > pKa(7.21) 说明碱多酸少，c碱/c酸 必须大于 1。" },
+              { check: (v) => Math.abs(v - 0.19) < 0.02, msg: "0.19 是 lg(c碱/c酸) 的值，别忘了再求 10^0.19！" }
+            ]
+          },
+          {
+            label: "第3步：计算共轭酸浓度 c(KH₂PO₄)",
+            hint: "c酸 + c碱 = 0.0010 mol·L⁻¹ → c酸 = 0.0010 / (1 + 1.55)",
+            unit: "mol·L⁻¹",
+            expected: 0.0003923, tolRel: 0.04,
+            scoringPoint: "利用总浓度守恒分配出 c酸 ≈ 3.92×10⁻⁴ mol·L⁻¹（可写 3.92e-4）。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 0.000608) < 0.00003, msg: "你算出的是共轭碱 Na₂HPO₄ 的浓度！再检查一下酸碱对应关系。" }
+            ]
+          },
+          {
+            label: "第4步：换算所需 KH₂PO₄ 固体质量",
+            hint: "m(KH₂PO₄) = c酸 × 1.0 L × 136.1 g·mol⁻¹",
+            unit: "g",
+            expected: 0.0534, tolRel: 0.04,
+            scoringPoint: "m(KH₂PO₄) ≈ 0.053 g（带单位 g）。",
+            commonErrors: []
+          },
+          {
+            label: "第5步：换算所需 Na₂HPO₄ 固体质量",
+            hint: "c碱 = 0.0010 - c酸，再乘 1.0 L × 142.0 g·mol⁻¹",
+            unit: "g",
+            expected: 0.0863, tolRel: 0.04,
+            scoringPoint: "m(Na₂HPO₄) ≈ 0.086 g（答“分别溶解混合定容并用pH计校正”拿满分）。",
+            commonErrors: []
+          }
+        ]
+      },
+      {
+        id: "buf_v2",
+        tag: "换数强化",
+        title: "偏酸侧磷酸盐缓冲液（pH 7.00, 0.50 L）",
+        prompt: "欲配制 pH = 7.00、总浓度 c总 = 0.050 mol·L⁻¹ 的磷酸盐缓冲液 0.50 L（用固体 KH₂PO₄ 与 Na₂HPO₄ 配制，pKa₂ = 7.21，M(KH₂PO₄)=136.1，M(Na₂HPO₄)=142.0）。重点训练：体积不是 1 L 且 pH < pKa 时的计算。",
+        steps: [
+          {
+            label: "第1步：计算缓冲比 c碱 / c酸 = 10^(7.00 - 7.21)",
+            hint: "10^(-0.21)，注意此时 pH < pKa，比值应小于 1",
+            unit: "比值",
+            expected: 0.6166, tolRel: 0.03,
+            scoringPoint: "正确求得 c(HPO₄²⁻)/c(H₂PO₄⁻) = 10^(-0.21) ≈ 0.617。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 1.622) < 0.05, msg: "符号算反了！pH(7.00) < pKa(7.21) 时，酸多碱少，c碱/c酸 必须小于 1。" }
+            ]
+          },
+          {
+            label: "第2步：计算共轭酸浓度 c(KH₂PO₄)",
+            hint: "c酸 = 0.050 / (1 + 0.6166)",
+            unit: "mol·L⁻¹",
+            expected: 0.03093, tolRel: 0.04,
+            scoringPoint: "c酸 ≈ 0.0309 mol·L⁻¹，c碱 ≈ 0.0191 mol·L⁻¹。",
+            commonErrors: []
+          },
+          {
+            label: "第3步：计算 0.50 L 所需 KH₂PO₄ 质量",
+            hint: "m = c酸 × 0.50 L × 136.1（千万别忘了乘 0.50 L！）",
+            unit: "g",
+            expected: 2.105, tolRel: 0.04,
+            scoringPoint: "m(KH₂PO₄) ≈ 2.10 g（已乘以体积 0.50 L）。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 4.21) < 0.15, msg: "你忘了乘以配制体积 0.50 L！题干要配的是 0.50 L 不是 1.0 L。" }
+            ]
+          },
+          {
+            label: "第4步：计算 0.50 L 所需 Na₂HPO₄ 质量",
+            hint: "m = (0.050 - c酸) × 0.50 L × 142.0",
+            unit: "g",
+            expected: 1.354, tolRel: 0.04,
+            scoringPoint: "m(Na₂HPO₄) ≈ 1.35 g。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 2.71) < 0.1, msg: "同样忘了乘体积 0.50 L！" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "buf_v3",
+        tag: "溶液配法",
+        title: "等浓度溶液混合配制（HAc-NaAc）",
+        prompt: "用 0.10 mol·L⁻¹ HAc 溶液与 0.10 mol·L⁻¹ NaAc 溶液配制 pH = 4.50 的缓冲溶液 1000 mL。已知 HAc 的 pKa = 4.756，求两种溶液各需多少毫升。",
+        steps: [
+          {
+            label: "第1步：计算体积比 V(NaAc) / V(HAc)",
+            hint: "因两溶液起始浓度相同且混在同一容器中，c碱/c酸 = V(NaAc)/V(HAc) = 10^(4.50 - 4.756)",
+            unit: "比值",
+            expected: 0.5546, tolRel: 0.03,
+            scoringPoint: "写出同浓度混配时 c碱/c酸 = V碱/V酸 = 10^(-0.256) ≈ 0.555。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 1.803) < 0.05, msg: "比值写反了！pH(4.50) < pKa(4.756)，需酸多碱少。" }
+            ]
+          },
+          {
+            label: "第2步：计算所需 NaAc 溶液体积",
+            hint: "V(NaAc) + V(HAc) = 1000 mL → V(NaAc) = 1000 × 0.5546 / (1 + 0.5546)",
+            unit: "mL",
+            expected: 356.8, tolRel: 0.03,
+            scoringPoint: "V(NaAc) ≈ 357 mL。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 643.2) < 15, msg: "643 mL 是 HAc 的体积！NaAc 是共轭碱，用量应更少。" }
+            ]
+          },
+          {
+            label: "第3步：计算所需 HAc 溶液体积",
+            hint: "1000 - V(NaAc)",
+            unit: "mL",
+            expected: 643.2, tolRel: 0.03,
+            scoringPoint: "V(HAc) ≈ 643 mL。",
+            commonErrors: []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "calc_kinetics",
+    title: "三大计算 ②：一级反应半衰期与阿伦尼乌斯",
+    chapter: "ch8",
+    examWeight: "7-8分（每年必考大题）",
+    coreFormula: "ln(c₀/c) = k·t   |   t½ = 0.693 / k   |   ln(k₂/k₁) = (Ea/R)(1/T₁ - 1/T₂)",
+    variants: [
+      {
+        id: "kin_v1",
+        tag: "真题原型",
+        title: "药物一级降解与活化能（完整两问）",
+        prompt: "（1）某药物溶液按一级反应降解，初始浓度 5.0 mg·L⁻¹，放置 14 h 后测得 4.66 mg·L⁻¹，求速率常数 k（h⁻¹）、半衰期 t½（h）及降至初值 10% 所需时间（h）；（2）另有某反应在 10 ℃ 时 k₁ = 1.08×10⁻⁴ s⁻¹，60 ℃ 时 k₂ = 5.48×10⁻² s⁻¹，求活化能 Ea（kJ·mol⁻¹）与 30 ℃ 时的 k（s⁻¹）。",
+        steps: [
+          {
+            label: "第1步：求一级反应速率常数 k",
+            hint: "k = (1 / 14) · ln(5.0 / 4.66)",
+            unit: "h⁻¹",
+            expected: 0.00503, tolRel: 0.04,
+            scoringPoint: "写明一级反应公式 ln(c₀/c)=kt，求出 k ≈ 5.0×10⁻³ h⁻¹（可填 0.00503 或 5.03e-3）。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 0.00218) < 0.0002, msg: "你错用了常用对数 lg 却没乘 2.303！用 ln 或 lg×2.303。" }
+            ]
+          },
+          {
+            label: "第2步：求半衰期 t½",
+            hint: "t½ = 0.693 / k",
+            unit: "h",
+            expected: 137.8, tolRel: 0.04,
+            scoringPoint: "t½ ≈ 138 h（或 1.4×10² h）。",
+            commonErrors: []
+          },
+          {
+            label: "第3步：求浓度降至初值 10% 所需时间",
+            hint: "降至 10% 即 c₀/c = 10，t = ln(10) / k = 2.303 / k",
+            unit: "h",
+            expected: 457.8, tolRel: 0.04,
+            scoringPoint: "t ≈ 458 h（或 4.6×10² h）。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 21.0) < 2.0, msg: "降至 10% 不是“降解了 10%”！c₀/c = 100/10 = 10。" }
+            ]
+          },
+          {
+            label: "第4步：求阿伦尼乌斯活化能 Ea（注意单位 kJ·mol⁻¹）",
+            hint: "T₁=283.15 K, T₂=333.15 K; ln(5.48e-2/1.08e-4) = (Ea/8.314)(1/283.15 - 1/333.15)，算出 J 后除以 1000",
+            unit: "kJ·mol⁻¹",
+            expected: 97.7, tolRel: 0.03,
+            scoringPoint: "温度先换 K，公式正确，Ea ≈ 97.7 kJ·mol⁻¹。",
+            commonErrors: [
+              { check: (v) => v > 90000 && v < 105000, msg: "你算出的是 J·mol⁻¹！题目要求 kJ·mol⁻¹，记得除以 1000。" },
+              { check: (v) => v < 0, msg: "1/T₁ - 1/T₂ 写反了！Ea 永远是正数。" }
+            ]
+          },
+          {
+            label: "第5步：求 30 ℃（303.15 K）时的速率常数 k",
+            hint: "ln(k / 1.08e-4) = (Ea_J / 8.314)(1/283.15 - 1/303.15)",
+            unit: "s⁻¹",
+            expected: 0.00167, tolRel: 0.05,
+            scoringPoint: "k(30 ℃) ≈ 1.67×10⁻³ s⁻¹（介于 10℃ 与 60℃ 的 k 之间）。",
+            commonErrors: []
+          }
+        ]
+      },
+      {
+        id: "kin_v2",
+        tag: "换数变体",
+        title: "给定半衰期与“每升10℃翻倍”求 Ea",
+        prompt: "（1）某药物按一级反应消除，测得半衰期 t½ = 6.0 h，求速率常数 k（h⁻¹）及 24 h 后体内剩余百分比（%）；（2）某反应温度从 25 ℃ 升至 35 ℃ 时，速率常数恰好增大为原来的 2.0 倍，求活化能 Ea（kJ·mol⁻¹）。",
+        steps: [
+          {
+            label: "第1步：求速率常数 k",
+            hint: "k = 0.693 / t½",
+            unit: "h⁻¹",
+            expected: 0.1155, tolRel: 0.03,
+            scoringPoint: "k = 0.693 / 6.0 = 0.1155 ≈ 0.116 h⁻¹。",
+            commonErrors: []
+          },
+          {
+            label: "第2步：求 24 h 后剩余百分比",
+            hint: "24 h 为 4 个半衰期，剩余 = (1/2)⁴ × 100%",
+            unit: "%",
+            expected: 6.25, tolRel: 0.03,
+            scoringPoint: "24 h 后剩余 6.25%。",
+            commonErrors: []
+          },
+          {
+            label: "第3步：求活化能 Ea（298.15 K → 308.15 K，k₂/k₁ = 2）",
+            hint: "ln(2) = (Ea / 8.314)(1/298.15 - 1/308.15)，再除以 1000 得 kJ·mol⁻¹",
+            unit: "kJ·mol⁻¹",
+            expected: 52.95, tolRel: 0.03,
+            scoringPoint: "Ea ≈ 52.9 kJ·mol⁻¹（这也是室温附近速率翻倍对应的典型活化能 ≈53 kJ）。",
+            commonErrors: [
+              { check: (v) => v > 50000 && v < 56000, msg: "忘记除以 1000 换算成 kJ·mol⁻¹！" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "kin_v3",
+        tag: "核素+正向求k",
+        title: "核素 ¹³¹I 衰变与已知 Ea 推高温 k₂",
+        prompt: "（1）甲亢治疗核素 ¹³¹I 按一级规律衰变，t½ = 8.02 d，求衰变常数 k（d⁻¹）及活度降至初始值 25% 所需天数（d）；（2）已知某反应 Ea = 83.14 kJ·mol⁻¹，300 K 时 k₁ = 1.00×10⁻³ s⁻¹，求 310 K 时的 k₂（s⁻¹）。",
+        steps: [
+          {
+            label: "第1步：求衰变常数 k",
+            hint: "k = 0.693 / 8.02",
+            unit: "d⁻¹",
+            expected: 0.0864, tolRel: 0.03,
+            scoringPoint: "k ≈ 0.0864 d⁻¹。",
+            commonErrors: []
+          },
+          {
+            label: "第2步：求活度降至 25% 所需天数",
+            hint: "25% = 1/4 = (1/2)²，需要 2 个半衰期（或算 ln(4)/k）",
+            unit: "d",
+            expected: 16.04, tolRel: 0.03,
+            scoringPoint: "t = 2 × 8.02 = 16.04 d。",
+            commonErrors: []
+          },
+          {
+            label: "第3步：求 310 K 时的速率常数 k₂",
+            hint: "ln(k₂ / 1.00e-3) = (83140 / 8.314)(1/300 - 1/310) = 10000 × (10 / 93000) ≈ 1.0753",
+            unit: "s⁻¹",
+            expected: 0.00293, tolRel: 0.04,
+            scoringPoint: "注意把 Ea 乘 1000 化为 83140 J·mol⁻¹，算得 k₂ ≈ 2.93×10⁻³ s⁻¹。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 0.001001) < 0.00001, msg: "Ea 忘了乘 1000 变成 J·mol⁻¹（83140），结果指数几乎没动！" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "calc_electrochem",
+    title: "三大计算 ③：原电池与 Nernst 方程",
+    chapter: "ch9",
+    examWeight: "8-11分（每年必考大题）",
+    coreFormula: "E = φ正 - φ负   |   ΔG = -nFE   |   lgK⊖ = nE⊖/0.05916   |   φ = φ⊖ + (0.05916/n)lg([Ox]/[Red])",
+    variants: [
+      {
+        id: "ele_v1",
+        tag: "真题原题",
+        title: "铜锌原电池标准与非标准态全过程",
+        prompt: "298 K，电池 (-) Zn | Zn²⁺(1.0) || Cu²⁺(1.0) | Cu (+)，已知 φ⊖(Zn²⁺/Zn) = -0.762 V，φ⊖(Cu²⁺/Cu) = +0.342 V。（1）求标准电动势 E⊖、ΔrGm⊖（kJ·mol⁻¹）与 lgK⊖；（2）当 [Zn²⁺] = 0.10 mol·L⁻¹、[Cu²⁺] = 1.0×10⁻³ mol·L⁻¹ 时，求 φ(负)、φ(正) 与电池电动势 E。",
+        steps: [
+          {
+            label: "第1步：求标准电动势 E⊖",
+            hint: "E⊖ = φ⊖(正) - φ⊖(负) = 0.342 - (-0.762)",
+            unit: "V",
+            expected: 1.104, tolAbs: 0.005,
+            scoringPoint: "先写电池反应 Zn + Cu²⁺ → Zn²⁺ + Cu (n=2)，E⊖ = 1.104 V。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - (-0.420)) < 0.02, msg: "符号算错了！减一个负数等于加：0.342 - (-0.762) = 1.104 V。" }
+            ]
+          },
+          {
+            label: "第2步：求标准吉布斯自由能变 ΔrGm⊖",
+            hint: "ΔrGm⊖ = -nFE⊖ = -2 × 96485 × 1.104 / 1000",
+            unit: "kJ·mol⁻¹",
+            expected: -213.0, tolRel: 0.03,
+            scoringPoint: "ΔrGm⊖ ≈ -213.0 kJ·mol⁻¹（注意负号与 kJ 单位）。",
+            commonErrors: [
+              { check: (v) => v > 200 && v < 225, msg: "漏掉了最前面的负号！E > 0 时 ΔG 必须为负。" },
+              { check: (v) => v < -200000, msg: "算出的是 J·mol⁻¹，题目要求 kJ·mol⁻¹，除以 1000。" }
+            ]
+          },
+          {
+            label: "第3步：求平衡常数对数 lgK⊖",
+            hint: "lgK⊖ = n·E⊖ / 0.05916 = 2 × 1.104 / 0.05916",
+            unit: "无单位",
+            expected: 37.32, tolRel: 0.03,
+            scoringPoint: "lgK⊖ ≈ 37.3（即 K⊖ ≈ 2.1×10³⁷）。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 18.66) < 0.5, msg: "漏乘转移电子数 n=2！" }
+            ]
+          },
+          {
+            label: "第4步：求非标负极电势 φ(Zn²⁺/Zn)",
+            hint: "φ = -0.762 + (0.05916 / 2)·lg(0.10)",
+            unit: "V",
+            expected: -0.7916, tolAbs: 0.004,
+            scoringPoint: "φ(Zn²⁺/Zn) = -0.7916 V。",
+            commonErrors: []
+          },
+          {
+            label: "第5步：求非标正极电势 φ(Cu²⁺/Cu)",
+            hint: "φ = 0.342 + (0.05916 / 2)·lg(1.0×10⁻³)",
+            unit: "V",
+            expected: 0.2533, tolAbs: 0.004,
+            scoringPoint: "φ(Cu²⁺/Cu) = 0.2533 V。",
+            commonErrors: []
+          },
+          {
+            label: "第6步：求非标电动势 E 并判方向",
+            hint: "E = φ(正) - φ(负)",
+            unit: "V",
+            expected: 1.045, tolAbs: 0.006,
+            scoringPoint: "E = 1.045 V > 0，故反应仍正向自发（Zn 溶解、Cu 析出）。",
+            commonErrors: []
+          }
+        ]
+      },
+      {
+        id: "ele_v2",
+        tag: "方向逆转训练",
+        title: "Fe³⁺/Fe²⁺ 与 I₂/I⁻（浓度改变致方向翻转）",
+        prompt: "298 K，电池 (-) Pt | I⁻(c₁), I₂(s) || Fe³⁺(c₂), Fe²⁺(c₃) | Pt (+)，已知 φ⊖(Fe³⁺/Fe²⁺) = +0.771 V，φ⊖(I₂/I⁻) = +0.536 V（总反应 2Fe³⁺ + 2I⁻ ⇌ 2Fe²⁺ + I₂，n=2）。（1）求标态 E⊖ 与 lgK⊖；（2）若 [Fe³⁺]=1.0×10⁻⁴、[Fe²⁺]=1.0、[I⁻]=1.0×10⁻³ mol·L⁻¹，求 φ(正)、φ(负) 与 E（注意符号！）。",
+        steps: [
+          {
+            label: "第1步：求标准电动势 E⊖",
+            hint: "E⊖ = 0.771 - 0.536",
+            unit: "V",
+            expected: 0.235, tolAbs: 0.003,
+            scoringPoint: "E⊖ = 0.235 V > 0（标态下 Fe³⁺ 可氧化 I⁻）。",
+            commonErrors: []
+          },
+          {
+            label: "第2步：求 lgK⊖",
+            hint: "lgK⊖ = 2 × 0.235 / 0.05916",
+            unit: "无单位",
+            expected: 7.94, tolRel: 0.03,
+            scoringPoint: "lgK⊖ ≈ 7.94（n=2）。",
+            commonErrors: []
+          },
+          {
+            label: "第3步：求非标正极 φ(Fe³⁺/Fe²⁺)",
+            hint: "该半反应只转移 1 个电子，φ = 0.771 + 0.05916·lg(1.0e-4 / 1.0)",
+            unit: "V",
+            expected: 0.5344, tolAbs: 0.004,
+            scoringPoint: "φ(Fe³⁺/Fe²⁺) = 0.5344 V。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 0.6527) < 0.01, msg: "单个 Fe³⁺+e⁻→Fe²⁺ 的 Nernst 方程 n=1（若用 2Fe³⁺+2e⁻→2Fe²⁺，浓度也要平方，算出来一样是 0.5344 V！）。" }
+            ]
+          },
+          {
+            label: "第4步：求非标负极 φ(I₂/I⁻)",
+            hint: "I₂(s)+2e⁻⇌2I⁻，纯固体不代入，[I⁻] 是平方！φ = 0.536 + (0.05916/2)·lg(1 / (1.0e-3)²)",
+            unit: "V",
+            expected: 0.7135, tolAbs: 0.004,
+            scoringPoint: "φ(I₂/I⁻) = 0.536 + 0.02958 × 6 = 0.7135 V。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 0.6247) < 0.01, msg: "忘了分母 [I⁻] 要平方！" }
+            ]
+          },
+          {
+            label: "第5步：求此时电动势 E（判断方向是否翻转）",
+            hint: "依然用 所写正极 - 所写负极 = φ(Fe) - φ(I)",
+            unit: "V",
+            expected: -0.179, tolAbs: 0.006,
+            scoringPoint: "E = -0.179 V < 0！因为 E 变负，原电池方向逆转：此时 I₂ 反而能氧化 Fe²⁺（逆向自发）。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 0.179) < 0.01, msg: "保留负号！正减负算出 -0.179 V 才能直接证明反应逆向自发。" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ele_v3",
+        tag: "含H+酸度进阶",
+        title: "酸性高锰酸钾与氯气电对（pH 影响）",
+        prompt: "298 K，电池 (-) Pt | Cl⁻(c₁), Cl₂(p⊖) || MnO₄⁻(c₂), Mn²⁺(c₃), H⁺ | Pt (+)，已知 φ⊖(MnO₄⁻/Mn²⁺)=+1.51 V，φ⊖(Cl₂/Cl⁻)=+1.36 V。（1）配平总反应（n=10），求标态 E⊖ 与 ΔrGm⊖（kJ·mol⁻¹）；（2）若 pH = 2.00（即 [H⁺]=0.010），[MnO₄⁻]=[Mn²⁺]=0.10，[Cl⁻]=1.0，p(Cl₂)=p⊖，求 φ(MnO₄⁻/Mn²⁺) 与电动势 E。",
+        steps: [
+          {
+            label: "第1步：求标准电动势 E⊖",
+            hint: "E⊖ = 1.51 - 1.36",
+            unit: "V",
+            expected: 0.150, tolAbs: 0.003,
+            scoringPoint: "E⊖ = 0.150 V > 0（标态下酸性高锰酸钾可氧化 Cl⁻ 出氯气）。",
+            commonErrors: []
+          },
+          {
+            label: "第2步：求标准自由能变 ΔrGm⊖（注意配平后 n = 10！）",
+            hint: "2MnO₄⁻ + 10Cl⁻ + 16H⁺ → 2Mn²⁺ + 5Cl₂ + 8H₂O，ΔrGm⊖ = -10 × 96485 × 0.150 / 1000",
+            unit: "kJ·mol⁻¹",
+            expected: -144.7, tolRel: 0.03,
+            scoringPoint: "n=10，ΔrGm⊖ = -144.7 kJ·mol⁻¹。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - (-72.4)) < 2 || Math.abs(v - (-28.9)) < 2, msg: "转移电子数 n 错了！Mn 降 5 价、Cl₂ 升 2 价，最小公倍数 n = 10。" }
+            ]
+          },
+          {
+            label: "第3步：求 pH = 2.00 时的 φ(MnO₄⁻/Mn²⁺)",
+            hint: "φ = 1.51 + (0.05916 / 5)·lg( [MnO₄⁻][H⁺]⁸ / [Mn²⁺] ) = 1.51 + (0.05916/5)·lg(10⁻¹⁶)",
+            unit: "V",
+            expected: 1.321, tolAbs: 0.005,
+            scoringPoint: "H⁺ 在分子上且为 8 次方！φ = 1.51 - 0.1893 = 1.321 V。",
+            commonErrors: [
+              { check: (v) => Math.abs(v - 1.486) < 0.01, msg: "忘了把 [H⁺] 取 8 次方！" }
+            ]
+          },
+          {
+            label: "第4步：求此时电池电动势 E（负极仍为 1.360 V）",
+            hint: "E = 1.321 - 1.360",
+            unit: "V",
+            expected: -0.039, tolAbs: 0.006,
+            scoringPoint: "E = -0.039 V < 0！说明降低酸度（pH 升至 2）后，MnO₄⁻ 氧化性下降，不能再氧化 Cl⁻。",
+            commonErrors: []
+          }
+        ]
+      }
+    ]
+  }
+];
+
+const FLASHCARDS_FORMULAS = [
+  { id: "F01", ch: "ch1", name: "拉乌尔定律（蒸气压下降）", front: "只含难挥发非电解质稀溶液的蒸气压下降公式？", back: "Δp = p° · x_B", note: "p°为纯溶剂饱和蒸气压，x_B为溶质摩尔分数" },
+  { id: "F02", ch: "ch1", name: "沸点升高", front: "稀溶液沸点升高公式及水的 Kb？", back: "ΔTb = i · Kb · b_B，Kb(水) = 0.512 K·kg·mol⁻¹", note: "注意 b_B 是质量摩尔浓度（溶剂 kg）" },
+  { id: "F03", ch: "ch1", name: "凝固点降低", front: "稀溶液凝固点降低公式及水的 Kf？", back: "ΔTf = i · Kf · b_B，Kf(水) = 1.86 K·kg·mol⁻¹", note: "测小分子相对分子质量最常用" },
+  { id: "F04", ch: "ch1", name: "渗透压 (van't Hoff)", front: "电解质/非电解质稀溶液渗透压公式及配套 R？", back: "Π = i · c · R · T，R = 8.314 kPa·L·K⁻¹·mol⁻¹", note: "c 用 mol·L⁻¹ 时 Π 得出 kPa；大分子测 M 用此式" },
+  { id: "F05", ch: "ch1", name: "凝固点测相对分子质量", front: "用凝固点降低 ΔTf 反推溶质相对分子质量 M 的公式？", back: "M = i · Kf · m_B / (ΔTf · m_A)", note: "m_A 必须换算成 kg！" },
+  { id: "F06", ch: "ch0", name: "质量分数换算物质的量浓度", front: "已知密度 ρ(g·mL⁻¹)、质量分数 ω、M，怎么求 c(mol·L⁻¹)？", back: "c = 1000 · ρ · ω / M", note: "1 L = 1000 mL，故乘 1000" },
+  { id: "F07", ch: "ch2", name: "共轭酸碱对常数关系", front: "298 K 时共轭酸 Ka 与共轭碱 Kb 的关系？", back: "Ka · Kb = Kw = 1.0×10⁻¹⁴（即 pKa + pKb = 14）", note: "酸越强，其共轭碱越弱" },
+  { id: "F08", ch: "ch2", name: "pH 与 pOH 定义", front: "pH、pOH 及 25℃ 下两者之和？", back: "pH = -lg[H⁺]，pOH = -lg[OH⁻]，pH + pOH = 14 (仅25℃)", note: "100℃ 时 Kw 增大，中性 pH < 7" },
+  { id: "F09", ch: "ch2", name: "一元弱酸最简式", front: "c/Ka ≥ 500 且 Ka·c ≥ 20Kw 时一元弱酸的 [H⁺]？", back: "[H⁺] = √(Ka · c)，即 pH = ½(pKa - lg c)", note: "弱碱直接把 H⁺ 换 OH⁻、Ka 换 Kb" },
+  { id: "F10", ch: "ch2", name: "稀释定律", front: "弱电解质解离度 α 与浓度 c 的稀释定律？", back: "α = √(Ka / c)", note: "越稀 α 越大，但 [H⁺] 反而减小" },
+  { id: "F11", ch: "ch2", name: "多元弱酸第二步产物浓度", front: "二元弱酸（如 H₂CO₃）中 [A²⁻] 近似等于什么？", back: "[A²⁻] ≈ Ka₂", note: "与起始配制浓度无关！" },
+  { id: "F12", ch: "ch2", name: "两性物质 pH", front: "NaHCO₃、NaH₂PO₄ 等两性物质的近似 pH 公式？", back: "pH = ½(pKa + pKa')", note: "与溶液浓度无关！" },
+  { id: "F13", ch: "ch2", name: "离子强度", front: "强电解质溶液离子强度 I 的计算公式？", back: "I = ½ Σ b_i · z_i²", note: "二价离子贡献是电荷平方=4倍，别漏 ½" },
+  { id: "F14", ch: "ch3", name: "溶度积与溶解度换算", front: "AB 型、AB₂(A₂B) 型、AB₃ 型难溶物的 Ksp 与 S 关系？", back: "AB: Ksp=S²；AB₂: Ksp=4S³；AB₃: Ksp=27S⁴", note: "通用：Ksp = m^m · n^n · S^(m+n)" },
+  { id: "F15", ch: "ch3", name: "溶度积判据与沉淀完全", front: "用离子积 IP 判断沉淀生成及“沉淀完全”的标准？", back: "IP > Ksp 生成沉淀；残余离子 < 1.0×10⁻⁵ mol·L⁻¹ 视为沉淀完全", note: "混合后浓度先折算再算 IP" },
+  { id: "F16", ch: "ch4", name: "Henderson-Hasselbalch 方程", front: "缓冲溶液核心 pH 计算公式（H-H 方程）？", back: "pH = pKa + lg(c碱 / c酸)", note: "分子永远是共轭碱，分母是共轭酸" },
+  { id: "F17", ch: "ch4", name: "缓冲容量与有效范围", front: "有效缓冲范围、最大缓冲容量 βmax 及影响因素？", back: "范围 pKa±1；βmax = 0.5758·c总 (pH=pKa)；1:10 时 β=0.19·c总", note: "只与 c总 和缓冲比有关，稀释 pH 不变但 β 下降" },
+  { id: "F18", ch: "ch4", name: "血液缓冲计算", front: "37℃ 正常血液碳酸氢盐缓冲系的 pH 算式？", back: "pH = 6.10 + lg([HCO₃⁻]/[CO₂]) = 6.10 + lg20 = 7.40", note: "正常值 7.35–7.45；肺排 CO₂ 快，肾调 HCO₃⁻ 慢" },
+  { id: "F19", ch: "ch5", name: "胶团三层结构", front: "过量 AgNO₃ 制备 AgI 正溶胶的胶团结构式写法？", back: "{[AgI]m · nAg⁺ · (n-x)NO₃⁻}^x⁺ · xNO₃⁻", note: "电位离子 = 过量离子；花括号内为胶粒(带电)，整体为胶团(电中性)" },
+  { id: "F20", ch: "ch5", name: "Schulze-Hardy 聚沉规则", front: "一价、二价、三价反离子对溶胶的聚沉能力与临界聚沉浓度比例？", back: "聚沉能力 ∝ 离子价数⁶；临界浓度 一价:二价:三价 ≈ 100 : 1.8 : 0.14", note: "价数越高聚沉能力剧增，所需最小浓度越小" },
+  { id: "F21", ch: "ch5", name: "蛋白质等电点 pI", front: "pH > pI、pH < pI、pH = pI 时蛋白质的带电与溶解度特征？", back: "pH>pI 带负电；pH<pI 带正电；pH=pI 净电为0、不电泳、溶解度最小", note: "用于等电点沉淀法纯化蛋白质" },
+  { id: "F22", ch: "ch6", name: "热力学第一定律", front: "本课程热力学第一定律符号约定及体积功公式？", back: "ΔU = Q + W（环境对系统作功为正）；W体积 = -p外·ΔV", note: "气体膨胀 ΔV>0 时 W < 0" },
+  { id: "F23", ch: "ch6", name: "Qp 与 Qv 换算", front: "化学反应等压热效应 Qp 与等容热效应 Qv 的关系？", back: "Qp = Qv + Δn(g) · R · T", note: "Δn(g) 只计算气体分子数变化！" },
+  { id: "F24", ch: "ch6", name: "生成焓与燃烧焓求 ΔrHm⊖", front: "用标准生成焓 ΔfHm⊖ 和标准燃烧焓 ΔcHm⊖ 计算 ΔrHm⊖ 的口诀与公式？", back: "生成焓“生减反”：ΣνΔfHm⊖(生)-ΣνΔfHm⊖(反)；燃烧焓“反减生”", note: "H 完全燃烧产物为液态 H₂O(l)" },
+  { id: "F25", ch: "ch6", name: "Gibbs 自由能与转折温度", front: "Gibbs 自由能判据及 ΔH 与 ΔS 同号时的转折温度？", back: "ΔG = ΔH - TΔS (<0 自发)；T转 = ΔH / ΔS", note: "算 T转 时务必把 ΔH 从 kJ 乘 1000 化为 J" },
+  { id: "F26", ch: "ch7", name: "标准平衡常数与 ΔG⊖", front: "标准摩尔吉布斯自由能变 ΔrGm⊖ 与标准平衡常数 K⊖ 的关系？", back: "ΔrGm⊖ = -R · T · lnK⊖", note: "298 K 时 ΔG⊖ 每差 5.7 kJ·mol⁻¹，K 差 10 倍" },
+  { id: "F27", ch: "ch7", name: "非标准态反应方向判据", front: "如何用反应商 Q 和 K⊖ 判断化学反应进行方向？", back: "ΔrGm = ΔrGm⊖ + RT lnQ = RT ln(Q/K⊖)；Q < K⊖ 正向自发", note: "Q = K⊖ 达平衡，Q > K⊖ 逆向自发" },
+  { id: "F28", ch: "ch7", name: "van't Hoff 方程", front: "已知某温度 K₁ 及反应焓 ΔrHm⊖ 求另一温度 K₂ 的公式？", back: "ln(K₂ / K₁) = (ΔrHm⊖ / R) · (1/T₁ - 1/T₂)", note: "放热反应 ΔH < 0 时升温 K 减小" },
+  { id: "F29", ch: "ch8", name: "零级反应积分式与半衰期", front: "零级反应的积分速率方程与半衰期公式？", back: "c₀ - c = k·t，t½ = c₀ / (2k)，k 单位 mol·L⁻¹·s⁻¹", note: "c 对 t 呈直线" },
+  { id: "F30", ch: "ch8", name: "一级反应积分式与半衰期", front: "一级反应的积分速率方程、半衰期及 n 个半衰期后剩余分数？", back: "ln(c₀/c) = k·t，t½ = 0.693 / k，剩余分数 = (1/2)ⁿ", note: "k 单位 s⁻¹/h⁻¹，t½ 与初浓度无关！" },
+  { id: "F31", ch: "ch8", name: "二级反应积分式与半衰期", front: "二级反应的积分速率方程与半衰期公式？", back: "1/c - 1/c₀ = k·t，t½ = 1 / (k·c₀)，k 单位 mol⁻¹·L·s⁻¹", note: "1/c 对 t 呈直线，t½ 与 c₀ 成反比" },
+  { id: "F32", ch: "ch8", name: "阿伦尼乌斯方程（两点式）", front: "求反应活化能 Ea 最常用的阿伦尼乌斯两点式？", back: "ln(k₂ / k₁) = (Ea / R) · (1/T₁ - 1/T₂)", note: "T 用开尔文 K；算得 Ea 为 J·mol⁻¹，记得除以 1000 得 kJ" },
+  { id: "F33", ch: "ch9", name: "原电池电动势与热力学", front: "原电池电动势 E、吉布斯自由能变 ΔrGm 与 298K 时 lgK⊖ 公式？", back: "E = φ正 - φ负；ΔG = -nFE；lgK⊖ = nE⊖ / 0.05916", note: "F = 96485 C·mol⁻¹，E > 0 正向自发" },
+  { id: "F34", ch: "ch9", name: "Nernst 方程（电极与电池）", front: "298 K 时半反应 Ox + ne⁻ ⇌ Red 的 Nernst 方程？", back: "φ = φ⊖ + (0.05916 / n) · lg([Ox]^p / [Red]^q)", note: "纯固/纯液/水不代入，含 H⁺ 必须代入对应次方！" },
+  { id: "F35", ch: "ch9", name: "电位法测 pH", front: "玻璃电极+参比电极（血气仪/pH计）测未知溶液 pH 公式？", back: "pH = pHs + (E - Es) / 0.05916", note: "先用标准缓冲液 pHs 校准" },
+  { id: "F36", ch: "ch10", name: "玻尔氢原子能级与光子能量", front: "氢原子第 n 能级能量公式及跃迁发射光子波长公式？", back: "En = -13.6 / n² (eV)；λ(nm) = 1240 / ΔE(eV)", note: "记住 hc = 1240 eV·nm 可省去 10 的幂运算" },
+  { id: "F37", ch: "ch10", name: "德布罗意关系与不确定原理", front: "德布罗意波长 λ 与海森堡不确定关系式？", back: "λ = h / (mv)；Δx · Δpx ≥ h / (4π)", note: "质量越大波长越短、波动性越弱（一粒沙子最弱）" },
+  { id: "F38", ch: "ch10", name: "量子数规则与每层容量", front: "四个量子数的合法范围及第 n 层轨道数、最多电子数？", back: "l < n，|m| ≤ l，ms = ±1/2；轨道数 n²，最多电子 2n²", note: "径向分布函数 D(r) 峰数 = n - l" },
+  { id: "F39", ch: "ch10", name: "电子排布能级顺序与例外", front: "3d/4s 填充与失电子顺序及两个反常元素？", back: "先填 4s 再填 3d，失电子先失 4s；Cr: 3d⁵4s¹，Cu: 3d¹⁰4s¹", note: "Fe³⁺ = [Ar]3d⁵，Fe²⁺ = [Ar]3d⁶" },
+  { id: "F40", ch: "ch10", name: "周期律三大必背例外", front: "第一电离能与电子亲和势的必背反常结论？", back: "第一电离能 N > O、P > S（半充满）；电子亲和势最大是 Cl（非F）", note: "电负性最大的是 F；同层离子半径 Z 越大越小" },
+  { id: "F41", ch: "ch11", name: "磁矩与未成对电子数", front: "判断配合物未成对电子数 n 的磁矩公式及 n=1,4,5 值？", back: "μ = √(n(n+2)) B.M.；n=1→1.73, n=4→4.90, n=5→5.92", note: "强场配体促重排使 n 变小、磁矩减小" },
+  { id: "F42", ch: "ch11", name: "五种杂化与几何构型", front: "配位化合物五种常见杂化方式对应的空间构型？", back: "sp(直线), sp³(正四面体), dsp²(平面正方形), d²sp³(内轨八面体), sp³d²(外轨八面体)", note: "顺铂为 dsp² 平面正方形；[Fe(CN)₆]³⁻ 为 d²sp³" },
+  { id: "F43", ch: "ch11", name: "配位平衡稳定常数", front: "配位生成稳定常数 Ks 与解离（不稳定）常数 Kd 关系？", back: "Ks = [MLn] / ([M][L]ⁿ)，Kd = 1 / Ks", note: "不同配体数不能直接比 Ks，须算游离 [M]" },
+  { id: "F44", ch: "ch11", name: "铅中毒 EDTA 解毒原理", front: "为什么临床驱铅用依地酸钙钠（Ca-EDTA）而不是游离 EDTA？", back: "Ks(Pb-EDTA)/Ks(Ca-EDTA) = 2×10⁷，Pb²⁺ 置换 Ca²⁺ 排出且不抢走血钙", note: "防止低钙抽搐" },
+  { id: "F45", ch: "ch_extra", name: "朗伯-比尔定律", front: "吸光度 A 与摩尔吸光系数 ε、光程 b、浓度 c 的关系？", back: "A = ε · b · c   ⟹   c = A / (ε · b)", note: "真题填空第 7 条直接考点" },
+  { id: "F46", ch: "ch_extra", name: "滴定指示剂终点误差", front: "NaOH 滴定 HCl 用甲基橙比用酚酞测得的浓度偏大还是偏小？", back: "偏小（甲基橙 pH 3.1–4.4 提前变色，消耗 V(NaOH) 偏少）", note: "指示剂变色范围应落入 pH 突跃内" },
+  { id: "F47", ch: "ch_extra", name: "药品亲和力与 Kd", front: "药品与靶分子亲和力越大，解离常数 Kd 越大还是越小？", back: "越小（结合越牢越不易解离）", note: "真题截图 3 第 17 条考点" }
+];
+
+const ENGLISH_TERMS = [
+  { en: "coordination number", zh: "配位数", tip: "多齿配体 en 计 2，EDTA 计 6" },
+  { en: "valence state / oxidation state", zh: "氧化值 / 价态", tip: "常在选项中写成罗马数字 III / II" },
+  { en: "ligand", zh: "配体", tip: "提供孤对电子的分子或离子" },
+  { en: "complex / coordination compound", zh: "配合物", tip: "内界用方括号表示" },
+  { en: "hybridization", zh: "杂化", tip: "d²sp³(内轨八面体), dsp²(平面正方形)" },
+  { en: "square planar", zh: "平面正方形", tip: "顺铂 cisplatin 的构型 (dsp²)" },
+  { en: "octahedral", zh: "八面体", tip: "配位数 6，d²sp³ 或 sp³d²" },
+  { en: "tetrahedral", zh: "正四面体", tip: "配位数 4，sp³" },
+  { en: "spontaneous", zh: "自发", tip: "等温等压看 ΔG < 0；常问 above what T" },
+  { en: "reversible", zh: "可逆", tip: "可逆过程功最大" },
+  { en: "equilibrium constant", zh: "平衡常数 (K)", tip: "只随温度改变" },
+  { en: "rate constant", zh: "速率常数 (k)", tip: "单位 s⁻¹ 代表一级反应" },
+  { en: "half-life", zh: "半衰期 (t½)", tip: "一级 t½ = 0.693/k 与初浓度无关" },
+  { en: "activation energy", zh: "活化能 (Ea)", tip: "阿伦尼乌斯方程求解对象" },
+  { en: "colligative property", zh: "依数性", tip: "只与溶质粒子数有关" },
+  { en: "osmotic pressure", zh: "渗透压 (Π)", tip: "Π = icRT" },
+  { en: "freezing point depression", zh: "凝固点降低 (ΔTf)", tip: "ΔTf = i·Kf·b" },
+  { en: "buffer solution", zh: "缓冲溶液", tip: "pH = pKa + lg(c碱/c酸)" },
+  { en: "solubility product", zh: "溶度积 (Ksp)", tip: "固体不写入表达式" },
+  { en: "precipitate", zh: "沉淀", tip: "IP > Ksp 时生成" },
+  { en: "electrolysis", zh: "电解", tip: "对比 galvanic cell 原电池" },
+  { en: "electrode potential", zh: "电极电势 (φ)", tip: "强度性质，不可相加" },
+  { en: "quantum number", zh: "量子数", tip: "n, l, m, ms，满足 l<n 与 |m|≤l" },
+  { en: "orbital", zh: "轨道", tip: "第 n 层有 n² 个轨道" },
+  { en: "de Broglie wavelength", zh: "德布罗意波长", tip: "λ = h/(mv)" },
+  { en: "uncertainty principle", zh: "不确定原理", tip: "Δx·Δp ≥ h/(4π)" },
+  { en: "ionization energy", zh: "电离能", tip: "例外：N > O, P > S" },
+  { en: "electronegativity", zh: "电负性", tip: "F 最大" },
+  { en: "enantiomer / cis / trans", zh: "对映体 / 顺式 / 反式", tip: "cisplatin 为顺铂" },
+  { en: "chelate", zh: "螯合物", tip: "五/六元环最稳" },
+  { en: "which has the least impact", zh: "影响最小的是", tip: "看清 least 反向词，溶液平衡压影响最小" },
+  { en: "which of the following is correct", zh: "下列正确的是", tip: "排除法先排绝对化选项" }
+];
+
+const CONSTANTS_AND_SYMBOLS = {
+  greek: [
+    ["α", "阿尔法 alpha", "解离度；也作常数"],
+    ["β", "贝塔 beta", "缓冲容量；累积稳定常数"],
+    ["γ", "伽马 gamma", "活度系数"],
+    ["Δ", "德尔塔 delta", "变化量 ΔT, ΔH, ΔG"],
+    ["ε", "艾普西龙 epsilon", "摩尔吸光系数 A=εbc"],
+    ["θ / ⊖", "西塔 theta", "标准态符号（100 kPa, 1 M）"],
+    ["λ", "兰姆达 lambda", "波长 nm / m"],
+    ["μ", "缪 mu", "微(10⁻⁶)；磁矩 B.M."],
+    ["ν", "纽 nu", "化学计量数；频率 Hz"],
+    ["Π", "派（大写 pi）", "渗透压（不是 3.14！）"],
+    ["φ", "斐 phi", "电极电势 V；体积分数"],
+    ["ω", "欧米伽 omega", "质量分数（无单位）"]
+  ],
+  constants: [
+    ["Kw (25 ℃)", "1.0×10⁻¹⁴", "Ka·Kb = Kw"],
+    ["R", "8.314 J·K⁻¹·mol⁻¹", "= 8.314 kPa·L·K⁻¹·mol⁻¹"],
+    ["F", "96485 C·mol⁻¹", "电化学 ΔG = -nFE"],
+    ["0.05916", "2.303RT/F (298 K)", "lgK⊖ = nE⊖ / 0.05916"],
+    ["Kf(水) / Kb(水)", "1.86 / 0.512", "单位 K·kg·mol⁻¹"],
+    ["hc", "1240 eV·nm", "λ(nm) = 1240 / ΔE(eV)"],
+    ["N_A / a₀", "6.022×10²³ / 52.9 pm", "阿伏伽德罗 / 玻尔半径"],
+    ["0 ℃", "273.15 K", "一律用 T = t + 273.15"],
+    ["1 atm / 1 mmHg", "101.3 kPa / 0.133 kPa", "760 mmHg = 1 atm"],
+    ["血浆等渗范围", "280–320 mmol·L⁻¹", "生理盐水308；5%糖278"],
+    ["血液缓冲", "pKa'=6.10, 比 20:1", "正常 pH 7.35–7.45"],
+    ["数量级红线", "pH∈[0,14], E∈(0,3)V", "ΔTf零点几K，ΔG几十到几百kJ"]
+  ],
+  cramTimeline: [
+    ["T-180 min", "通读公式总表与常数表，动手在纸上默写三张核心表"],
+    ["T-140 min", "闪电刷完 24 个判断坑，标错的直接记星号"],
+    ["T-110 min", "扫一遍 32 个英文高频词（重点看 least, coordination, valence）"],
+    ["T-90 min", "看「错题复盘」里的错题关键点，不重读整章讲义"],
+    ["T-70 min", "进「三大计算」不看提示重算缓冲、一级、电化学各一遍"],
+    ["T-40 min", "分配好考场时间：选择40m / 填空15m / 判断8m / 计算45m / 检查12m"],
+    ["T-15 min", "只看三条保命原则与 12 句考场结论，不再学新内容"],
+    ["进场坐下", "先在草稿纸第一行默写 R, F, 0.05916, Kf=1.86, 273.15"]
+  ],
+  twelveRules: [
+    "1. 依数性看粒子数，不解离 i=1，NaCl i=2，CaCl₂ i=3；b 不随温度变。",
+    "2. ΔTf = i·Kf·b，Kf(水)=1.86；Π = i·c·R·T；小分子用凝固点、大分子用渗透压。",
+    "3. 弱酸 [H⁺]=√(Ka·c)；多元酸只算第一步且 [A²⁻]≈Ka₂；两性物质 pH=½(pKa+pKa')。",
+    "4. 大于 Ksp 就沉淀；异型难溶物（如 AgCl vs Ag₂CrO₄）必须算所需沉淀剂浓度。",
+    "5. 缓冲 pH = pKa + lg(c碱/c酸)；适当稀释 pH 不变但 β 降；血液 pKa'=6.10 比例 20:1。",
+    "6. ΔU=Q+W（环境作功为正）；Qp=ΔH=Qv+Δn(g)RT；广度性质不含功和摩尔量。",
+    "7. ΔG = ΔH - TΔS，ΔG < 0 自发；T转 = ΔH/ΔS（ΔH 先乘 1000 化 J）。",
+    "8. 纯固纯液水不写进 K⊖；K⊖ 只随 T 变；催化剂不移平衡；高压氧舱右移抢回 Hb。",
+    "9. 一级反应：ln(c₀/c)=kt、t½=0.693/k（与 c₀ 无关），k 单位 s⁻¹。",
+    "10. ln(k₂/k₁) = (Ea/R)(1/T₁ - 1/T₂)，温度用 K，Ea 除以 1000 化 kJ·mol⁻¹。",
+    "11. E = φ正 - φ负（φ不能相加），ΔG = -nFE，lgK⊖ = nE⊖/0.05916；E > 0 正向自发。",
+    "12. l<n, |m|≤l；4s 先填先失；Cr/Cu 例外；N>O、Cl 亲和最大；配位数≠配体数；CN⁻内轨μ小。"
+  ]
+};
+
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "medchem_14d_studio_v1";
+  const ERROR_TYPES = ["公式记错", "单位/换算错", "符号/方向错", "完全没思路"];
+
+  let memFallback = null;
+  function loadState() {
+    const def = {
+      tab: "plan",
+      completedDays: [],
+      selectedChapter: "ch0",
+      noteSearch: "",
+      quizFilters: { chapter: "all", tag: "all", type: "all", status: "all" },
+      quizIndex: 0,
+      quizMode: "practice", // practice | mock
+      mockSession: null, // { ids, answers, submitted, startedAt }
+      answers: {}, // qid -> { userAns, correct, timestamp }
+      errorTags: {}, // qid -> string[]
+      calcSelectedId: "calc_buffer",
+      calcVariantIdx: { calc_buffer: 0, calc_kinetics: 0, calc_electrochem: 0 },
+      calcInputs: {}, // variantId -> { stepIdx: rawValue }
+      calcResults: {}, // variantId -> { stepIdx: { ok, msg } }
+      calcMastered: [], // variantIds
+      flashSubTab: "formula",
+      flashChapter: "all",
+      flashOnlyUnmastered: false,
+      flashIdx: 0,
+      flashFlipped: false,
+      flashMastered: [],
+      enMode: "list", // list | quiz
+      enQuiz: null,
+      reviewFilter: "all"
+    };
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return def;
+      const parsed = JSON.parse(raw);
+      return Object.assign({}, def, parsed);
+    } catch (e) {
+      return memFallback ? Object.assign({}, def, memFallback) : def;
+    }
+  }
+
+  let state = loadState();
+  function saveState() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      memFallback = JSON.parse(JSON.stringify(state));
+    }
+    updateHeaderSummary();
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function normalizeText(s) {
+    return String(s || "")
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, "")
+      .replace(/Ⅲ/g, "iii")
+      .replace(/Ⅱ/g, "ii")
+      .replace(/Ⅰ/g, "i")
+      .replace(/（/g, "(")
+      .replace(/）/g, ")")
+      .replace(/·/g, "")
+      .replace(/×10\^?/g, "e")
+      .replace(/⁻/g, "-")
+      .replace(/⁵/g, "5")
+      .replace(/⁹/g, "9")
+      .replace(/²/g, "2")
+      .replace(/³/g, "3");
+  }
+
+  function parseNumericInput(raw) {
+    if (raw == null) return NaN;
+    let s = String(raw).trim()
+      .replace(/,/g, "")
+      .replace(/\s+/g, "")
+      .replace(/×10\^?/gi, "e")
+      .replace(/\*10\^?/gi, "e")
+      .replace(/⁻/g, "-")
+      .replace(/⁰/g, "0").replace(/¹/g, "1").replace(/²/g, "2").replace(/³/g, "3").replace(/⁴/g, "4")
+      .replace(/⁵/g, "5").replace(/⁶/g, "6").replace(/⁷/g, "7").replace(/⁸/g, "8").replace(/⁹/g, "9");
+    if (!s) return NaN;
+    return Number(s);
+  }
+
+  function getPredictedScore() {
+    const mcqs = QUESTIONS.filter(q => q.type === "mcq");
+    const fills = QUESTIONS.filter(q => q.type === "fill");
+    const tfs = QUESTIONS.filter(q => q.type === "tf");
+
+    const rate = (arr, base) => {
+      const done = arr.filter(q => state.answers[q.id]);
+      if (!done.length) return base;
+      const ok = done.filter(q => state.answers[q.id].correct).length;
+      const cov = Math.min(1, done.length / Math.max(8, arr.length * 0.6));
+      const acc = ok / done.length;
+      return base + (1 - base) * cov * acc;
+    };
+
+    const mcqScore = Math.round(45 * rate(mcqs, 0.35));
+    const fillScore = Math.round(20 * rate(fills, 0.25));
+    const tfScore = Math.round(10 * rate(tfs, 0.45));
+    const totalVariants = CALC_WORKSHOP.reduce((s, c) => s + c.variants.length, 0);
+    const calcRate = state.calcMastered.length / totalVariants;
+    const dayBonus = Math.min(1, state.completedDays.length / 14);
+    const calcScore = Math.round(25 * (0.20 + 0.65 * calcRate + 0.15 * dayBonus));
+    const total = Math.min(100, mcqScore + fillScore + tfScore + calcScore);
+    return { total, mcqScore, fillScore, tfScore, calcScore };
+  }
+
+  function updateHeaderSummary() {
+    const el = document.getElementById("header-summary");
+    if (!el) return;
+    const masteredQ = Object.values(state.answers).filter(a => a.correct).length;
+    const pred = getPredictedScore();
+    el.textContent = `已完成 ${state.completedDays.length}/14 天 · 题库掌握 ${masteredQ}/${QUESTIONS.length} · 预估分 ${pred.total}/100`;
+  }
+
+  // --- 30分钟专注计时器 ---
+  let timerSeconds = 1800;
+  let timerRunning = false;
+  let timerHandle = null;
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function syncTimerUI() {
+    const disp = document.getElementById("timer-display");
+    const btn = document.getElementById("timer-toggle");
+    if (disp) disp.textContent = formatTime(timerSeconds);
+    if (btn) btn.textContent = timerRunning ? "暂停" : "开始";
+  }
+
+  function initTimer() {
+    const preset = document.getElementById("timer-preset");
+    const toggle = document.getElementById("timer-toggle");
+    const reset = document.getElementById("timer-reset");
+    if (preset) {
+      preset.addEventListener("change", () => {
+        timerRunning = false;
+        clearInterval(timerHandle);
+        timerSeconds = Number(preset.value) || 1800;
+        syncTimerUI();
+      });
+    }
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        if (timerRunning) {
+          timerRunning = false;
+          clearInterval(timerHandle);
+        } else {
+          timerRunning = true;
+          timerHandle = setInterval(() => {
+            if (timerSeconds > 0) {
+              timerSeconds -= 1;
+              syncTimerUI();
+            } else {
+              timerRunning = false;
+              clearInterval(timerHandle);
+              syncTimerUI();
+            }
+          }, 1000);
+        }
+        syncTimerUI();
+      });
+    }
+    if (reset) {
+      reset.addEventListener("click", () => {
+        timerRunning = false;
+        clearInterval(timerHandle);
+        timerSeconds = Number(preset ? preset.value : 1800) || 1800;
+        syncTimerUI();
+      });
+    }
+    syncTimerUI();
+  }
+
+  // --- 常数与符号浮层 ---
+  function renderCheatsheet() {
+    const body = document.getElementById("cheatsheet-body");
+    if (!body) return;
+    body.innerHTML = `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="surface-sub p-3">
+          <h3 class="font-bold text-sm mb-2">12 个必背常数（草稿纸第一行）</h3>
+          <div class="overflow-x-auto">
+            <table class="text-xs">
+              <thead><tr><th>常数</th><th>数值</th><th>用途</th></tr></thead>
+              <tbody>
+                ${CONSTANTS_AND_SYMBOLS.constants.map(r => `<tr><td class="font-semibold">${esc(r[0])}</td><td class="font-mono">${esc(r[1])}</td><td class="text-[var(--muted-foreground)]">${esc(r[2])}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="surface-sub p-3">
+          <h3 class="font-bold text-sm mb-2">12 个高频希腊字母与符号</h3>
+          <div class="overflow-x-auto">
+            <table class="text-xs">
+              <thead><tr><th>符号</th><th>念法</th><th>化学含义</th></tr></thead>
+              <tbody>
+                ${CONSTANTS_AND_SYMBOLS.greek.map(r => `<tr><td class="font-mono font-bold text-sm">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="text-[var(--muted-foreground)]">${esc(r[2])}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="p-3 rounded-lg pill-warning text-xs space-y-1">
+        <div class="font-bold">考场三条保命数量级自查线</div>
+        <div>1. pH 应在 0–14；2. 水溶液凝固点降低通常零点几 K；3. 电池电动势 E 通常 0.1–2.5 V；4. ΔG 在几十到几百 kJ·mol⁻¹。一旦算出 pH=25 或 E=200 V，必是单位没统一！</div>
+      </div>
+    `;
+  }
+
+  function initCheatsheet() {
+    const modal = document.getElementById("cheatsheet-modal");
+    const openBtn = document.getElementById("btn-open-cheatsheet");
+    const closeBtn = document.getElementById("btn-close-cheatsheet");
+    if (openBtn && modal) {
+      openBtn.addEventListener("click", () => {
+        renderCheatsheet();
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      });
+    }
+    if (closeBtn && modal) {
+      closeBtn.addEventListener("click", () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+    }
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      });
+    }
+  }
+
+  // --- 页面导航 ---
+  function switchTab(tabId) {
+    state.tab = tabId;
+    saveState();
+    document.querySelectorAll("#main-tabs .tab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tab === tabId);
+    });
+    renderView();
+  }
+
+  // --- 1. 14天计划仪表盘 ---
+  function renderPlan() {
+    const pred = getPredictedScore();
+    const radius = 44;
+    const circ = 2 * Math.PI * radius;
+    const dashOffset = circ * (1 - pred.total / 100);
+    const nextDay = STUDY_PLAN.find(d => !state.completedDays.includes(d.day)) || STUDY_PLAN[STUDY_PLAN.length - 1];
+    const wrongCount = Object.values(state.answers).filter(a => !a.correct).length;
+
+    return `
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- 70+ 分值预测仪表 -->
+        <div class="surface-card p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold">70+ 目标达成预测</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">按题库实测正确率与三大计算通关率实时测算</p>
+            </div>
+            <span class="px-2 py-0.5 rounded text-xs font-medium ${pred.total >= 70 ? "pill-success" : "pill-warning"}">
+              ${pred.total >= 70 ? "已达安全线" : "冲刺 70+ 中"}
+            </span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 110 110" class="w-28 h-28 -rotate-90">
+                <circle cx="55" cy="55" r="${radius}" fill="none" stroke="var(--border)" stroke-width="10" />
+                <circle cx="55" cy="55" r="${radius}" fill="none" stroke="${pred.total >= 70 ? "var(--success)" : "var(--primary)"}" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-2xl font-bold tabular-nums">${pred.total}</span>
+                <span class="text-xs text-[var(--muted-foreground)]">目标 70+</span>
+              </div>
+            </div>
+            <div class="flex-1 space-y-2 text-xs">
+              <div>
+                <div class="flex justify-between mb-0.5"><span>单选 (30道)</span><span class="font-mono">${pred.mcqScore}/45</span></div>
+                <div class="h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="h-full bg-[var(--chart-1)]" style="width:${(pred.mcqScore/45*100).toFixed(0)}%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-0.5"><span>填空 (20空)</span><span class="font-mono">${pred.fillScore}/20</span></div>
+                <div class="h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="h-full bg-[var(--chart-2)]" style="width:${(pred.fillScore/20*100).toFixed(0)}%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-0.5"><span>判断 (10道)</span><span class="font-mono">${pred.tfScore}/10</span></div>
+                <div class="h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="h-full bg-[var(--chart-3)]" style="width:${(pred.tfScore/10*100).toFixed(0)}%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-0.5"><span>三大计算 (25分)</span><span class="font-mono">${pred.calcScore}/25</span></div>
+                <div class="h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="h-full bg-[var(--chart-4)]" style="width:${(pred.calcScore/25*100).toFixed(0)}%"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--border)] text-center text-xs">
+            <div class="surface-sub p-2"><div class="font-bold text-sm tabular-nums">${state.completedDays.length}/14</div><div class="text-[var(--muted-foreground)]">已打卡天数</div></div>
+            <div class="surface-sub p-2"><div class="font-bold text-sm tabular-nums">${state.calcMastered.length}/9</div><div class="text-[var(--muted-foreground)]">计算变体通关</div></div>
+            <div class="surface-sub p-2"><div class="font-bold text-sm tabular-nums">${wrongCount}</div><div class="text-[var(--muted-foreground)]">待清错题</div></div>
+          </div>
+        </div>
+
+        <!-- 今日 30 分钟推荐任务 -->
+        <div class="surface-card p-4 lg:col-span-2 flex flex-col justify-between gap-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded text-xs font-semibold pill-primary">当前推进：Day ${nextDay.day}</span>
+                <span class="px-2 py-0.5 rounded text-xs font-medium pill-muted">${esc(nextDay.roi)}</span>
+              </div>
+              <h2 class="text-lg font-bold">${esc(nextDay.title)}</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">${esc(nextDay.focus)} · 建议点击顶部 30m 计时器开始专注</p>
+            </div>
+            <button type="button" data-action="toggle-day" data-day="${nextDay.day}" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${state.completedDays.includes(nextDay.day) ? "pill-success" : "btn-primary"}">
+              ${state.completedDays.includes(nextDay.day) ? "今日已完成" : "完成 Day " + nextDay.day + " 打卡"}
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            ${nextDay.tasks.map((t, i) => `
+              <div class="surface-sub p-3 space-y-1">
+                <div class="font-bold text-[var(--primary)]">阶段 ${i+1}</div>
+                <p class="text-[var(--foreground)]">${esc(t)}</p>
+              </div>
+            `).join("")}
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)]">
+            <button type="button" data-action="jump-chapter" data-ch="${esc(nextDay.chapters[0])}" class="px-3 py-1.5 rounded-lg btn-primary text-xs font-medium">直达今日考点精讲</button>
+            <button type="button" data-action="jump-quiz-day" data-day="${nextDay.day}" class="px-3 py-1.5 rounded-lg btn-secondary text-xs font-medium">直刷今日配套真题</button>
+            <button type="button" data-action="jump-tab" data-tab="calc" class="px-3 py-1.5 rounded-lg btn-secondary text-xs font-medium">进入三大计算工坊</button>
+            <button type="button" data-action="jump-flash-day" data-mode="${esc(nextDay.flashFilter)}" class="px-3 py-1.5 rounded-lg btn-secondary text-xs font-medium">刷今日闪卡</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14天完整路线图 -->
+      <section class="surface-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">半月（14 天 × 每日 30 分钟）总路线图</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">零基础不翻教材，前 7 天吃透溶液四大讲 + 胶体补漏，后 7 天拿下热力学/平衡/动力学/电化学/结构配位</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${STUDY_PLAN.map(d => {
+            const done = state.completedDays.includes(d.day);
+            return `
+              <div class="surface-sub p-3.5 flex flex-col justify-between gap-2.5 ${done ? "opacity-80" : ""}">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                      <span class="px-2 py-0.5 rounded text-xs font-bold ${done ? "pill-success" : "pill-primary"}">Day ${d.day}</span>
+                      <span class="px-2 py-0.5 rounded text-xs pill-muted">${esc(d.roi)}</span>
+                    </div>
+                    <h3 class="font-bold text-sm">${esc(d.title)}</h3>
+                    <p class="text-xs text-[var(--muted-foreground)]">${esc(d.focus)}</p>
+                  </div>
+                  <button type="button" data-action="toggle-day" data-day="${d.day}" class="px-2.5 py-1 rounded text-xs font-medium shrink-0 ${done ? "pill-success" : "btn-secondary"}">
+                    ${done ? "已完成" : "打卡"}
+                  </button>
+                </div>
+                <ul class="space-y-1 text-xs text-[var(--foreground)] list-disc pl-4">
+                  ${d.tasks.map(t => `<li>${esc(t)}</li>`).join("")}
+                </ul>
+                <div class="flex flex-wrap gap-2 pt-1 text-xs">
+                  <button type="button" data-action="jump-chapter" data-ch="${esc(d.chapters[0])}" class="text-[var(--link)] hover:underline cursor-pointer bg-transparent border-0 p-0 text-xs">看考点 →</button>
+                  <button type="button" data-action="jump-quiz-day" data-day="${d.day}" class="text-[var(--link)] hover:underline cursor-pointer bg-transparent border-0 p-0 text-xs">刷配套题 →</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  // --- 2. 考点精讲 ---
+  function renderNotes() {
+    const query = state.noteSearch.trim().toLowerCase();
+    const filteredChapters = query
+      ? CHAPTERS.filter(ch => JSON.stringify(ch).toLowerCase().includes(query))
+      : CHAPTERS;
+    const active = filteredChapters.find(c => c.id === state.selectedChapter) || filteredChapters[0] || CHAPTERS[0];
+    const chQCount = QUESTIONS.filter(q => q.chapter === active.id).length;
+
+    return `
+      <section class="surface-card p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex-1 min-w-[200px]">
+            <input id="note-search-input" type="search" value="${esc(state.noteSearch)}" placeholder="搜关键词（如：缓冲、Nernst、量子数、顺铂、朗伯-比尔）" class="w-full px-3 py-1.5 text-xs sm:text-sm" />
+          </div>
+          <button type="button" data-action="jump-quiz-ch" data-ch="${esc(active.id)}" class="px-3 py-1.5 rounded-lg btn-primary text-xs font-medium shrink-0">
+            刷本讲真题 (${chQCount}道)
+          </button>
+        </div>
+
+        <!-- 章节条 -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          ${filteredChapters.map(ch => `
+            <button type="button" data-action="select-ch" data-ch="${esc(ch.id)}"
+              class="px-2.5 py-1.5 rounded-lg text-xs whitespace-nowrap shrink-0 cursor-pointer ${ch.id === active.id ? "btn-primary font-semibold" : "btn-secondary"}">
+              ${esc(ch.num)} ${esc(ch.title)}
+            </button>
+          `).join("")}
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <div class="surface-card p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded text-xs font-bold pill-primary">${esc(active.num)}</span>
+                <span class="px-2 py-0.5 rounded text-xs font-medium pill-warning">${esc(active.badge)}</span>
+                <span class="px-2 py-0.5 rounded text-xs pill-muted">投入产出比：${esc(active.roi)}</span>
+              </div>
+              <h2 class="text-lg font-bold">${esc(active.title)}</h2>
+            </div>
+          </div>
+
+          <!-- 1. 这一讲考什么 -->
+          <div class="space-y-2">
+            <h3 class="text-sm font-bold flex items-center gap-1.5">1. 真题怎么考</h3>
+            <div class="overflow-x-auto surface-sub">
+              <table class="text-xs">
+                <thead><tr><th>题型</th><th>高频考点</th><th>考频</th></tr></thead>
+                <tbody>
+                  ${active.examMap.map(m => `<tr><td class="font-semibold whitespace-nowrap">${esc(m.qType)}</td><td>${esc(m.point)}</td><td class="whitespace-nowrap text-[var(--primary)] font-medium">${esc(m.freq)}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2. 符号先认脸 -->
+          <div class="space-y-2">
+            <h3 class="text-sm font-bold">2. 符号先认脸（不认字母就看不懂公式）</h3>
+            <div class="overflow-x-auto surface-sub">
+              <table class="text-xs">
+                <thead><tr><th>符号</th><th>念法</th><th>大白话含义</th><th>常见单位</th></tr></thead>
+                <tbody>
+                  ${active.symbols.map(s => `<tr><td class="font-mono font-bold whitespace-nowrap">${esc(s.sym)}</td><td class="whitespace-nowrap">${esc(s.read)}</td><td>${esc(s.plain)}</td><td class="text-[var(--muted-foreground)] whitespace-nowrap">${esc(s.unit)}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3. 核心公式与白话 -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold">3. 核心公式与大白话精讲</h3>
+            <div class="space-y-3">
+              ${active.corePoints.map(cp => `
+                <div class="surface-sub p-3.5 space-y-2">
+                  <div class="font-bold text-sm">${esc(cp.title)}</div>
+                  <div class="chem-formula text-xs sm:text-sm overflow-x-auto">${esc(cp.formula)}</div>
+                  <p class="text-xs sm:text-sm"><span class="font-semibold text-[var(--primary)]">大白话：</span>${esc(cp.plain)}</p>
+                  <ul class="space-y-1 text-xs list-disc pl-4 text-[var(--foreground)]">
+                    ${cp.steps.map(st => `<li>${esc(st)}</li>`).join("")}
+                  </ul>
+                  <div class="p-2 rounded pill-primary text-xs"><span class="font-semibold">提分关键：</span>${esc(cp.note)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- 4. 易错点与医学接口 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl pill-error space-y-2">
+              <h3 class="text-sm font-bold">4. 考场易错坑（避坑清单）</h3>
+              <ul class="space-y-1.5 text-xs list-disc pl-4">
+                ${active.traps.map(t => `<li>${esc(t)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-xl surface-sub space-y-2">
+              <h3 class="text-sm font-bold text-[var(--primary)]">5. 医学临床接口（10% 了解/选择题）</h3>
+              <ul class="space-y-1.5 text-xs list-disc pl-4">
+                ${active.medLink.map(m => `<li>${esc(m)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+
+          <!-- 5. 一句话结论卡 -->
+          <div class="p-3.5 rounded-xl pill-success space-y-1.5">
+            <h3 class="text-sm font-bold">6. 本讲一句话结论卡（考前直接背）</h3>
+            ${active.oneLiners.map((o, idx) => `<div class="text-xs sm:text-sm font-medium">${idx+1}. ${esc(o)}</div>`).join("")}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  // --- 3. 真题刷题与30分钟迷你模考 ---
+  function getFilteredQuestions() {
+    const f = state.quizFilters;
+    return QUESTIONS.filter(q => {
+      if (f.chapter !== "all" && q.chapter !== f.chapter) return false;
+      if (f.tag !== "all" && !(q.tags || []).includes(f.tag)) return false;
+      if (f.type !== "all" && q.type !== f.type) return false;
+      if (f.status === "unanswered" && state.answers[q.id]) return false;
+      if (f.status === "wrong" && (!state.answers[q.id] || state.answers[q.id].correct)) return false;
+      return true;
+    });
+  }
+
+  function startMockSession() {
+    const mcqs = QUESTIONS.filter(q => q.type === "mcq").sort(() => Math.random() - 0.5).slice(0, 8);
+    const tfs = QUESTIONS.filter(q => q.type === "tf").sort(() => Math.random() - 0.5).slice(0, 4);
+    const fills = QUESTIONS.filter(q => q.type === "fill").sort(() => Math.random() - 0.5).slice(0, 3);
+    const ids = [...mcqs, ...tfs, ...fills].map(q => q.id);
+    state.quizMode = "mock";
+    state.mockSession = { ids, answers: {}, submitted: false, startedAt: Date.now() };
+    state.quizIndex = 0;
+    saveState();
+    renderView();
+  }
+
+  function renderQuiz() {
+    const isMock = state.quizMode === "mock" && state.mockSession;
+    const pool = isMock
+      ? state.mockSession.ids.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean)
+      : getFilteredQuestions();
+
+    const safeIdx = Math.max(0, Math.min(state.quizIndex, Math.max(0, pool.length - 1)));
+    const q = pool[safeIdx];
+
+    const chapterOptions = CHAPTERS.map(c => `<option value="${esc(c.id)}" ${state.quizFilters.chapter === c.id ? "selected" : ""}>${esc(c.num)} ${esc(c.title)}</option>`).join("");
+    const tagList = ["中大真题", "英文原题", "24判断坑", "精编42题", "补漏专题", "高频陷阱"];
+
+    let mockSummaryHtml = "";
+    if (isMock && state.mockSession.submitted) {
+      let okCount = 0;
+      pool.forEach(item => {
+        const ua = state.mockSession.answers[item.id];
+        if (ua && checkQuestionCorrect(item, ua)) okCount++;
+      });
+      const pct = Math.round(okCount / pool.length * 100);
+      mockSummaryHtml = `
+        <div class="p-4 rounded-xl ${pct >= 70 ? "pill-success" : "pill-warning"} flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-base">30分钟迷你模考交卷成绩：${okCount} / ${pool.length}（正确率 ${pct}%）</div>
+            <div class="text-xs">错题已自动归入「错题复盘」，下方可直接逐题核对解析。</div>
+          </div>
+          <button type="button" data-action="start-mock" class="px-3 py-1.5 rounded-lg btn-primary text-xs font-semibold">再抽一套模考</button>
+        </div>
+      `;
+    }
+
+    let questionBodyHtml = "";
+    if (!q) {
+      questionBodyHtml = `
+        <div class="surface-card p-8 text-center space-y-3">
+          <div class="font-bold text-base">当前筛选条件下没有题目</div>
+          <p class="text-xs text-[var(--muted-foreground)]">可以点击下方按钮重置筛选条件查看全部 ${QUESTIONS.length} 道题</p>
+          <button type="button" data-action="reset-quiz-filter" class="px-3 py-1.5 rounded-lg btn-primary text-xs">重置筛选条件</button>
+        </div>
+      `;
+    } else {
+      const rec = isMock ? (state.mockSession.submitted ? { userAns: state.mockSession.answers[q.id], correct: checkQuestionCorrect(q, state.mockSession.answers[q.id]) } : null) : state.answers[q.id];
+      const currentMockAns = isMock ? state.mockSession.answers[q.id] : null;
+      const chObj = CHAPTERS.find(c => c.id === q.chapter);
+      const qErrTags = state.errorTags[q.id] || [];
+
+      let interactionHtml = "";
+      if (q.type === "mcq") {
+        interactionHtml = `
+          <div class="space-y-2">
+            ${q.options.map((opt, idx) => {
+              const letter = ["A", "B", "C", "D"][idx];
+              let cls = "surface-sub hover:border-[var(--primary)]";
+              if (rec) {
+                if (letter === q.answer) cls = "pill-success font-semibold";
+                else if (letter === rec.userAns && !rec.correct) cls = "pill-error";
+              } else if (isMock && currentMockAns === letter) {
+                cls = "pill-primary font-semibold";
+              }
+              return `
+                <button type="button" data-action="answer-choice" data-qid="${esc(q.id)}" data-val="${letter}"
+                  class="w-full text-left p-3 rounded-lg border text-xs sm:text-sm cursor-pointer transition ${cls}">
+                  ${esc(opt)}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (q.type === "tf") {
+        interactionHtml = `
+          <div class="grid grid-cols-2 gap-3">
+            ${[["T", "正确 (√)"], ["F", "错误 (×)"]].map(([val, label]) => {
+              let cls = "surface-sub hover:border-[var(--primary)]";
+              if (rec) {
+                if (val === q.answer) cls = "pill-success font-semibold";
+                else if (val === rec.userAns && !rec.correct) cls = "pill-error";
+              } else if (isMock && currentMockAns === val) {
+                cls = "pill-primary font-semibold";
+              }
+              return `
+                <button type="button" data-action="answer-choice" data-qid="${esc(q.id)}" data-val="${val}"
+                  class="p-3 rounded-lg border text-sm font-medium cursor-pointer text-center ${cls}">
+                  ${label}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        const prefill = isMock ? (currentMockAns || "") : (rec ? rec.userAns : "");
+        interactionHtml = `
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="fill-answer-input" type="text" value="${esc(prefill)}" placeholder="输入答案后回车或点击提交（如 11.13 / 2.0e-5 / 五/IB）"
+              class="flex-1 min-w-[220px] px-3 py-2 text-xs sm:text-sm" />
+            <button type="button" data-action="submit-fill" data-qid="${esc(q.id)}" class="px-4 py-2 rounded-lg btn-primary text-xs sm:text-sm font-medium">
+              ${isMock ? "保存本题" : "提交判分"}
+            </button>
+            ${!isMock && !rec ? `<button type="button" data-action="reveal-fill" data-qid="${esc(q.id)}" class="px-3 py-2 rounded-lg btn-secondary text-xs">直接看答案</button>` : ""}
+          </div>
+        `;
+      }
+
+      const analysisHtml = rec ? `
+        <div class="mt-4 pt-4 border-t border-[var(--border)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="px-2.5 py-1 rounded text-xs font-bold ${rec.correct ? "pill-success" : "pill-error"}">
+              ${rec.correct ? "回答正确" : "回答有误 · 正确答案：" + esc(q.answer === "T" ? "正确 (√)" : q.answer === "F" ? "错误 (×)" : q.answer)}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="text-[var(--muted-foreground)]">错因标记：</span>
+              ${ERROR_TYPES.map(et => `
+                <button type="button" data-action="toggle-errtag" data-qid="${esc(q.id)}" data-tag="${esc(et)}"
+                  class="px-2 py-0.5 rounded cursor-pointer ${qErrTags.includes(et) ? "pill-error font-semibold" : "pill-muted"}">${esc(et)}</button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="surface-sub p-3.5 space-y-1.5 text-xs sm:text-sm">
+            <div><span class="font-bold text-[var(--primary)]">考点定位：</span>${esc(q.analysis.point)}</div>
+            <div><span class="font-bold text-[var(--primary)]">破题信号：</span>${esc(q.analysis.signal)}</div>
+            <div><span class="font-bold text-[var(--primary)]">解题步骤：</span>${esc(q.analysis.steps)}</div>
+            <div class="text-[var(--warning)]"><span class="font-bold">易错提醒：</span>${esc(q.analysis.trap)}</div>
+          </div>
+        </div>
+      ` : "";
+
+      questionBodyHtml = `
+        <div class="surface-card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold pill-primary">${esc(q.id)}</span>
+              <span class="px-2 py-0.5 rounded text-xs pill-muted">${esc(chObj ? chObj.num + " " + chObj.title : q.chapter)}</span>
+              <span class="px-2 py-0.5 rounded text-xs pill-muted">${q.type === "mcq" ? "单选" : q.type === "tf" ? "判断" : "填空"}</span>
+              ${(q.tags || []).map(t => `<span class="px-2 py-0.5 rounded text-xs pill-warning">[${esc(t)}]</span>`).join("")}
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono">第 ${safeIdx + 1} / ${pool.length} 题</span>
+          </div>
+
+          <div class="text-sm sm:text-base font-medium leading-relaxed">${esc(q.stem)}</div>
+
+          ${interactionHtml}
+          ${analysisHtml}
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
+            <div class="flex items-center gap-2">
+              <button type="button" data-action="quiz-prev" class="px-3 py-1.5 rounded-lg btn-secondary text-xs font-medium" ${safeIdx === 0 ? "disabled" : ""}>上一题</button>
+              <button type="button" data-action="quiz-next" class="px-3 py-1.5 rounded-lg btn-primary text-xs font-medium" ${safeIdx >= pool.length - 1 ? "disabled" : ""}>下一题</button>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">快捷键：1–4 选 A–D · T/F 判断 · 左右方向键切题</span>
+          </div>
+        </div>
+
+        <!-- 题号导航格 -->
+        <div class="surface-card p-3 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold">题号快速跳转（绿=对，红=错，蓝=当前）</span>
+            ${isMock && !state.mockSession.submitted ? `<button type="button" data-action="submit-mock" class="px-3 py-1 rounded btn-primary text-xs font-semibold">交卷判分 (${Object.keys(state.mockSession.answers).length}/${pool.length})</button>` : ""}
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${pool.map((item, idx) => {
+              let cls = "pill-muted";
+              if (idx === safeIdx) cls = "btn-primary font-bold";
+              else if (isMock) {
+                if (state.mockSession.submitted) {
+                  const ok = checkQuestionCorrect(item, state.mockSession.answers[item.id]);
+                  cls = ok ? "pill-success" : "pill-error";
+                } else if (state.mockSession.answers[item.id]) {
+                  cls = "pill-primary";
+                }
+              } else if (state.answers[item.id]) {
+                cls = state.answers[item.id].correct ? "pill-success" : "pill-error";
+              }
+              return `<button type="button" data-action="quiz-goto" data-idx="${idx}" class="w-8 h-7 rounded text-xs font-mono cursor-pointer ${cls}">${idx + 1}</button>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <section class="surface-card p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button type="button" data-action="set-quiz-mode" data-mode="practice" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${!isMock ? "btn-primary" : "btn-secondary"}">分类精刷 (${QUESTIONS.length}题全库)</button>
+            <button type="button" data-action="start-mock" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${isMock ? "btn-primary" : "btn-secondary"}">30分钟迷你模考 (随机15题)</button>
+          </div>
+          ${!isMock ? `<button type="button" data-action="reset-quiz-filter" class="px-2.5 py-1 rounded btn-secondary text-xs">显示全部</button>` : ""}
+        </div>
+
+        ${!isMock ? `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <select id="filter-chapter" class="px-2 py-1.5">${`<option value="all">全部章节</option>` + chapterOptions}</select>
+            <select id="filter-tag" class="px-2 py-1.5">
+              <option value="all">全部来源标签</option>
+              ${tagList.map(t => `<option value="${esc(t)}" ${state.quizFilters.tag === t ? "selected" : ""}>[${esc(t)}]</option>`).join("")}
+            </select>
+            <select id="filter-type" class="px-2 py-1.5">
+              <option value="all">全部题型</option>
+              <option value="mcq" ${state.quizFilters.type === "mcq" ? "selected" : ""}>单选题</option>
+              <option value="tf" ${state.quizFilters.type === "tf" ? "selected" : ""}>判断题</option>
+              <option value="fill" ${state.quizFilters.type === "fill" ? "selected" : ""}>填空/短计算</option>
+            </select>
+            <select id="filter-status" class="px-2 py-1.5">
+              <option value="all">全部状态</option>
+              <option value="unanswered" ${state.quizFilters.status === "unanswered" ? "selected" : ""}>仅未做</option>
+              <option value="wrong" ${state.quizFilters.status === "wrong" ? "selected" : ""}>仅错题</option>
+            </select>
+          </div>
+        ` : ""}
+      </section>
+
+      ${mockSummaryHtml}
+      ${questionBodyHtml}
+    `;
+  }
+
+  function checkQuestionCorrect(q, userAns) {
+    if (!userAns) return false;
+    if (q.type === "mcq" || q.type === "tf") return userAns === q.answer;
+    const normUser = normalizeText(userAns);
+    const list = q.accept || [q.answer];
+    if (list.some(a => normalizeText(a) === normUser)) return true;
+    const numUser = parseNumericInput(userAns);
+    const numAns = parseNumericInput(q.answer);
+    if (!isNaN(numUser) && !isNaN(numAns) && numAns !== 0) {
+      return Math.abs(numUser - numAns) / Math.abs(numAns) <= 0.03;
+    }
+    return false;
+  }
+
+  // --- 4. 三大计算分步工坊 ---
+  function renderCalc() {
+    const activeCalc = CALC_WORKSHOP.find(c => c.id === state.calcSelectedId) || CALC_WORKSHOP[0];
+    const vIdx = state.calcVariantIdx[activeCalc.id] || 0;
+    const variant = activeCalc.variants[vIdx] || activeCalc.variants[0];
+    const inputs = state.calcInputs[variant.id] || {};
+    const results = state.calcResults[variant.id] || {};
+    const isMastered = state.calcMastered.includes(variant.id);
+
+    return `
+      <section class="surface-card p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">三大必考计算分步工坊（占全卷 25 分，步骤对就拿一半分）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">支持科学计数法如 3.92e-4 或 5.03e-3；答错会自动诊断“忘换单位 / 忘除1000 / 符号写反”</p>
+          </div>
+          <span class="px-2.5 py-1 rounded text-xs font-semibold pill-primary">已通关 ${state.calcMastered.length} / 9 套变体</span>
+        </div>
+
+        <!-- 三大模块切换 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          ${CALC_WORKSHOP.map(c => {
+            const doneCount = c.variants.filter(v => state.calcMastered.includes(v.id)).length;
+            return `
+              <button type="button" data-action="select-calc" data-id="${esc(c.id)}"
+                class="p-2.5 rounded-lg text-left border cursor-pointer ${c.id === activeCalc.id ? "btn-primary" : "btn-secondary"}">
+                <div class="text-xs font-bold">${esc(c.title)}</div>
+                <div class="text-xs opacity-90 mt-0.5">${esc(c.examWeight)} · 已过 ${doneCount}/3</div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </section>
+
+      <section class="surface-card p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${activeCalc.variants.map((v, idx) => {
+              const ok = state.calcMastered.includes(v.id);
+              return `
+                <button type="button" data-action="select-variant" data-idx="${idx}"
+                  class="px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${idx === vIdx ? "btn-primary" : ok ? "pill-success" : "btn-secondary"}">
+                  [${esc(v.tag)}] ${esc(v.title)} ${ok ? "· 已通关" : ""}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="chem-formula text-xs sm:text-sm overflow-x-auto">核心桥梁公式：${esc(activeCalc.coreFormula)}</div>
+
+        <div class="surface-sub p-3.5 text-sm leading-relaxed">
+          <span class="font-bold text-[var(--primary)]">题目条件：</span>${esc(variant.prompt)}
+        </div>
+
+        <div class="space-y-3">
+          ${variant.steps.map((st, sIdx) => {
+            const val = inputs[sIdx] != null ? inputs[sIdx] : "";
+            const res = results[sIdx];
+            return `
+              <div class="surface-sub p-3.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-bold text-xs sm:text-sm">${esc(st.label)}</div>
+                  <span class="text-xs text-[var(--muted-foreground)]">目标单位：${esc(st.unit)}</span>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)]">提示公式：${esc(st.hint)}</div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input type="text" data-calc-step="${sIdx}" value="${esc(val)}" placeholder="输入计算数值（如 ${st.expected}）"
+                    class="calc-step-input flex-1 min-w-[180px] px-3 py-1.5 text-xs sm:text-sm font-mono" />
+                  <button type="button" data-action="check-calc-step" data-step="${sIdx}" class="px-3 py-1.5 rounded-lg btn-secondary text-xs font-medium">检验本步</button>
+                  <button type="button" data-action="fill-calc-step" data-step="${sIdx}" class="px-2.5 py-1.5 rounded-lg btn-secondary text-xs">看参考值</button>
+                </div>
+                ${res ? `
+                  <div class="p-2 rounded text-xs ${res.ok ? "pill-success" : "pill-error"}">
+                    ${esc(res.msg)}
+                  </div>
+                ` : ""}
+                ${res && res.ok ? `
+                  <div class="text-xs text-[var(--muted-foreground)]">
+                    <span class="font-semibold text-[var(--primary)]">阅卷给分点：</span>${esc(st.scoringPoint)}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+          <div class="flex items-center gap-2">
+            <button type="button" data-action="check-calc-all" class="px-4 py-2 rounded-lg btn-primary text-xs sm:text-sm font-semibold">一键检验全部步骤</button>
+            <button type="button" data-action="reset-calc-variant" class="px-3 py-2 rounded-lg btn-secondary text-xs">清空重算</button>
+          </div>
+          ${isMastered ? `<span class="px-3 py-1 rounded text-xs font-bold pill-success">本变体全部步骤通关！</span>` : ""}
+        </div>
+      </section>
+    `;
+  }
+
+  function evaluateCalcStep(stepObj, rawVal) {
+    const v = parseNumericInput(rawVal);
+    if (isNaN(v)) return { ok: false, msg: "请输入有效数字（支持科学计数法如 3.92e-4）。" };
+    let ok = false;
+    if (stepObj.tolAbs != null) {
+      ok = Math.abs(v - stepObj.expected) <= stepObj.tolAbs;
+    } else {
+      const tol = stepObj.tolRel || 0.04;
+      ok = Math.abs(v - stepObj.expected) <= Math.abs(stepObj.expected) * tol;
+    }
+    if (ok) {
+      return { ok: true, msg: `正确！参考值 ${stepObj.expected} ${stepObj.unit === "无单位" || stepObj.unit === "比值" ? "" : stepObj.unit}（误差在考试允许范围内）。` };
+    }
+    for (const err of (stepObj.commonErrors || [])) {
+      if (err.check(v)) {
+        return { ok: false, msg: "常见错误诊断：" + err.msg };
+      }
+    }
+    return { ok: false, msg: `偏差较大（你填了 ${v}，标准参考值约 ${stepObj.expected}），请检查单位或公式方向。` };
+  }
+
+  // --- 5. 闪卡速记 ---
+  function renderFlash() {
+    const sub = state.flashSubTab;
+
+    let bodyHtml = "";
+    if (sub === "formula") {
+      let cards = FLASHCARDS_FORMULAS.filter(c => state.flashChapter === "all" || c.ch === state.flashChapter);
+      if (state.flashOnlyUnmastered) cards = cards.filter(c => !state.flashMastered.includes(c.id));
+      const idx = Math.max(0, Math.min(state.flashIdx, Math.max(0, cards.length - 1)));
+      const card = cards[idx];
+      const chOpts = CHAPTERS.filter(c => FLASHCARDS_FORMULAS.some(f => f.ch === c.id))
+        .map(c => `<option value="${esc(c.id)}" ${state.flashChapter === c.id ? "selected" : ""}>${esc(c.num)} ${esc(c.title)}</option>`).join("");
+
+      bodyHtml = `
+        <div class="surface-card p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="flash-ch-select" class="px-2.5 py-1.5"><option value="all">全部章节 (47条公式)</option>${chOpts}</select>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input id="flash-unmastered-chk" type="checkbox" ${state.flashOnlyUnmastered ? "checked" : ""} />
+              <span>仅看未记住</span>
+            </label>
+          </div>
+          <span class="font-semibold text-[var(--primary)]">已掌握 ${state.flashMastered.length} / ${FLASHCARDS_FORMULAS.length}</span>
+        </div>
+
+        ${!card ? `
+          <div class="surface-card p-8 text-center space-y-2">
+            <div class="font-bold text-base">当前筛选的公式已全部记住！</div>
+            <button type="button" data-action="reset-flash-filter" class="px-3 py-1.5 rounded-lg btn-primary text-xs">显示全部公式卡</button>
+          </div>
+        ` : `
+          <div class="surface-card p-5 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span class="px-2 py-0.5 rounded pill-primary font-semibold">${esc(card.name)}</span>
+              <span class="font-mono">${idx + 1} / ${cards.length}</span>
+            </div>
+            <div data-action="flip-flash" class="surface-sub p-6 sm:p-8 min-h-[170px] flex flex-col items-center justify-center text-center cursor-pointer space-y-3">
+              ${!state.flashFlipped ? `
+                <div class="text-xs text-[var(--muted-foreground)]">先自己在脑中默写，再点击卡片翻面核对</div>
+                <div class="text-base sm:text-lg font-bold">${esc(card.front)}</div>
+              ` : `
+                <div class="text-xs text-[var(--success)] font-semibold">核心公式与结论</div>
+                <div class="chem-formula text-sm sm:text-base font-bold">${esc(card.back)}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${esc(card.note)}</div>
+              `}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button type="button" data-action="flash-prev" class="px-3 py-1.5 rounded-lg btn-secondary text-xs">上一张</button>
+                <button type="button" data-action="flip-flash" class="px-3 py-1.5 rounded-lg btn-secondary text-xs font-medium">${state.flashFlipped ? "翻回正面" : "查看答案"}</button>
+                <button type="button" data-action="flash-next" class="px-3 py-1.5 rounded-lg btn-secondary text-xs">下一张</button>
+              </div>
+              <button type="button" data-action="toggle-flash-master" data-fid="${esc(card.id)}"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-semibold ${state.flashMastered.includes(card.id) ? "pill-success" : "btn-primary"}">
+                ${state.flashMastered.includes(card.id) ? "已记住 (点击取消)" : "标为已记住 → 下一张"}
+              </button>
+            </div>
+          </div>
+        `}
+      `;
+    } else if (sub === "english") {
+      if (state.enMode === "quiz" && state.enQuiz) {
+        const eq = state.enQuiz;
+        const item = eq.items[eq.idx];
+        bodyHtml = `
+          <div class="surface-card p-5 space-y-4">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-[var(--primary)]">英文高频词 3 分钟快测 (${eq.idx + 1}/${eq.items.length}) · 得分 ${eq.score}</span>
+              <button type="button" data-action="set-en-mode" data-mode="list" class="px-2.5 py-1 rounded btn-secondary text-xs">返回词表</button>
+            </div>
+            ${!item ? `
+              <div class="p-6 text-center space-y-3">
+                <div class="text-lg font-bold">快测完成！总分 ${eq.score} / ${eq.items.length}</div>
+                <button type="button" data-action="start-en-quiz" class="px-4 py-2 rounded-lg btn-primary text-xs font-semibold">再测一组 10 题</button>
+              </div>
+            ` : `
+              <div class="surface-sub p-5 text-center space-y-1">
+                <div class="text-xs text-[var(--muted-foreground)]">选择正确的中文医学/化学含义</div>
+                <div class="text-xl font-bold font-mono">${esc(item.q.en)}</div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${item.choices.map(ch => {
+                  let cls = "surface-sub";
+                  if (eq.picked) {
+                    if (ch === item.q.zh) cls = "pill-success font-bold";
+                    else if (ch === eq.picked) cls = "pill-error";
+                  }
+                  return `<button type="button" data-action="pick-en" data-val="${esc(ch)}" class="p-3 rounded-lg border text-sm text-left cursor-pointer ${cls}">${esc(ch)}</button>`;
+                }).join("")}
+              </div>
+              ${eq.picked ? `
+                <div class="flex items-center justify-between pt-2">
+                  <span class="text-xs text-[var(--muted-foreground)]">考点提示：${esc(item.q.tip)}</span>
+                  <button type="button" data-action="next-en-quiz" class="px-3 py-1.5 rounded-lg btn-primary text-xs font-medium">下一词</button>
+                </div>
+              ` : ""}
+            `}
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="surface-card p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-sm">真题 5 道英文选择题高频词表（共 ${ENGLISH_TERMS.length} 词）</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">应对三招：① 找主语名词；② 数字配罗马数字常考配位数+价态；③ 圈出 least/most</p>
+              </div>
+              <button type="button" data-action="start-en-quiz" class="px-3.5 py-1.5 rounded-lg btn-primary text-xs font-semibold">开启英译中 10 题快测</button>
+            </div>
+            <div class="overflow-x-auto surface-sub">
+              <table class="text-xs">
+                <thead><tr><th>英文词组</th><th>中文含义</th><th>考场秒杀提示</th></tr></thead>
+                <tbody>
+                  ${ENGLISH_TERMS.map(t => `<tr><td class="font-mono font-semibold">${esc(t.en)}</td><td class="font-bold text-[var(--primary)]">${esc(t.zh)}</td><td class="text-[var(--muted-foreground)]">${esc(t.tip)}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+    } else {
+      bodyHtml = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="surface-card p-4 space-y-3">
+            <h3 class="font-bold text-sm">考前 3 小时黄金流程表</h3>
+            <div class="overflow-x-auto surface-sub">
+              <table class="text-xs">
+                <thead><tr><th>倒计时</th><th>动作</th></tr></thead>
+                <tbody>
+                  ${CONSTANTS_AND_SYMBOLS.cramTimeline.map(r => `<tr><td class="font-mono font-bold whitespace-nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+            <div class="p-3 rounded-lg pill-warning text-xs space-y-1">
+              <div class="font-bold">120 分钟考场时间分配（稳拿 70+）</div>
+              <div>选择30题(40m) → 填空20空(15m) → 判断10题(8m) → 计算3大题(45m) → 单位/符号/数量级检查(12m)。绝不空题，计算题先把公式写在答题卡上！</div>
+            </div>
+          </div>
+          <div class="surface-card p-4 space-y-2.5">
+            <h3 class="font-bold text-sm">考前最后一页：12 句保命结论</h3>
+            <div class="space-y-1.5">
+              ${CONSTANTS_AND_SYMBOLS.twelveRules.map(r => `<div class="surface-sub p-2.5 text-xs sm:text-sm">${esc(r)}</div>`).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <section class="surface-card p-3 flex flex-wrap items-center gap-2">
+        <button type="button" data-action="set-flash-sub" data-sub="formula" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${sub === "formula" ? "btn-primary" : "btn-secondary"}">全书公式主动回忆 (47)</button>
+        <button type="button" data-action="set-flash-sub" data-sub="english" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${sub === "english" ? "btn-primary" : "btn-secondary"}">英文题高频词库 (32)</button>
+        <button type="button" data-action="set-flash-sub" data-sub="cram" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${sub === "cram" ? "btn-primary" : "btn-secondary"}">考前3小时与12句保命卡</button>
+      </section>
+      ${bodyHtml}
+    `;
+  }
+
+  // --- 6. 错题复盘与数据同步 ---
+  function renderReview() {
+    const wrongOrTagged = QUESTIONS.filter(q => {
+      const a = state.answers[q.id];
+      const hasTags = (state.errorTags[q.id] || []).length > 0;
+      return (a && !a.correct) || hasTags;
+    });
+    const filtered = state.reviewFilter === "all"
+      ? wrongOrTagged
+      : wrongOrTagged.filter(q => (state.errorTags[q.id] || []).includes(state.reviewFilter));
+
+    const tagCounts = {};
+    ERROR_TYPES.forEach(et => { tagCounts[et] = 0; });
+    wrongOrTagged.forEach(q => {
+      (state.errorTags[q.id] || []).forEach(et => { if (tagCounts[et] != null) tagCounts[et]++; });
+    });
+    const maxCount = Math.max(1, ...Object.values(tagCounts));
+
+    return `
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="surface-card p-4 space-y-3">
+          <h2 class="text-base font-bold">四类错因诊断分布</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">刷题时给错题打标，能一眼看出你是卡在记公式、换算单位还是符号方向</p>
+          <div class="space-y-2.5 text-xs">
+            ${ERROR_TYPES.map((et, idx) => `
+              <div class="space-y-1">
+                <div class="flex justify-between">
+                  <button type="button" data-action="set-review-filter" data-val="${esc(et)}" class="text-left font-medium hover:underline cursor-pointer bg-transparent border-0 p-0 text-xs ${state.reviewFilter === et ? "text-[var(--primary)] font-bold" : ""}">${esc(et)}</button>
+                  <span class="font-mono">${tagCounts[et]} 题</span>
+                </div>
+                <div class="h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+                  <div class="h-full" style="background-color: var(--chart-${idx+1}); width: ${(tagCounts[et]/maxCount*100).toFixed(0)}%"></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="pt-2 flex flex-wrap gap-2">
+            <button type="button" data-action="set-review-filter" data-val="all" class="px-2.5 py-1 rounded btn-secondary text-xs">查看全部 (${wrongOrTagged.length})</button>
+            <button type="button" data-action="repractice-wrong" class="px-2.5 py-1 rounded btn-primary text-xs font-medium" ${wrongOrTagged.length === 0 ? "disabled" : ""}>一键重刷所有错题</button>
+          </div>
+        </div>
+
+        <div class="surface-card p-4 lg:col-span-2 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold">错题本与进度同步备份</h2>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <button type="button" data-action="export-json" class="px-2.5 py-1 rounded btn-secondary text-xs">导出进度 JSON</button>
+              <label class="px-2.5 py-1 rounded btn-secondary text-xs cursor-pointer">
+                导入 JSON
+                <input id="import-json-input" type="file" accept=".json" class="hidden" />
+              </label>
+              <button type="button" data-action="reset-all-progress" class="px-2.5 py-1 rounded pill-error text-xs cursor-pointer">重置进度</button>
+            </div>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="surface-sub p-6 text-center text-xs sm:text-sm text-[var(--muted-foreground)]">
+              当前暂无错题记录。去「真题刷题」开始做题，答错或主动标记的题目都会自动收纳在这里。
+            </div>
+          ` : `
+            <div class="space-y-2.5">
+              ${filtered.map(q => {
+                const a = state.answers[q.id];
+                const tags = state.errorTags[q.id] || [];
+                return `
+                  <div class="surface-sub p-3 space-y-1.5 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-mono font-bold pill-primary px-1.5 py-0.5 rounded">${esc(q.id)}</span>
+                        ${tags.map(t => `<span class="pill-error px-1.5 py-0.5 rounded">${esc(t)}</span>`).join("")}
+                        ${a ? `<span class="text-[var(--muted-foreground)]">你的答案：${esc(a.userAns)} · 正解：${esc(q.answer)}</span>` : ""}
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <button type="button" data-action="goto-question" data-qid="${esc(q.id)}" class="px-2 py-0.5 rounded btn-primary text-xs">去重做</button>
+                        <button type="button" data-action="clear-wrong" data-qid="${esc(q.id)}" class="px-2 py-0.5 rounded btn-secondary text-xs">移出错题本</button>
+                      </div>
+                    </div>
+                    <div class="font-medium text-xs sm:text-sm">${esc(q.stem)}</div>
+                    <div class="text-[var(--muted-foreground)]">关键解析：${esc(q.analysis.steps)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderView() {
+    const container = document.getElementById("main-view");
+    if (!container) return;
+    if (state.tab === "plan") container.innerHTML = renderPlan();
+    else if (state.tab === "notes") container.innerHTML = renderNotes();
+    else if (state.tab === "quiz") container.innerHTML = renderQuiz();
+    else if (state.tab === "calc") container.innerHTML = renderCalc();
+    else if (state.tab === "flash") container.innerHTML = renderFlash();
+    else if (state.tab === "review") container.innerHTML = renderReview();
+    bindDynamicEvents();
+  }
+
+  function bindDynamicEvents() {
+    const noteSearch = document.getElementById("note-search-input");
+    if (noteSearch) {
+      noteSearch.addEventListener("input", (e) => {
+        state.noteSearch = e.target.value;
+        saveState();
+        renderView();
+        const el = document.getElementById("note-search-input");
+        if (el) {
+          el.focus();
+          el.setSelectionRange(el.value.length, el.value.length);
+        }
+      });
+    }
+
+    const fCh = document.getElementById("filter-chapter");
+    const fTag = document.getElementById("filter-tag");
+    const fType = document.getElementById("filter-type");
+    const fStatus = document.getElementById("filter-status");
+    [[fCh, "chapter"], [fTag, "tag"], [fType, "type"], [fStatus, "status"]].forEach(([el, key]) => {
+      if (el) {
+        el.addEventListener("change", () => {
+          state.quizFilters[key] = el.value;
+          state.quizIndex = 0;
+          saveState();
+          renderView();
+        });
+      }
+    });
+
+    const fillInput = document.getElementById("fill-answer-input");
+    if (fillInput) {
+      fillInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const btn = document.querySelector('[data-action="submit-fill"]');
+          if (btn) btn.click();
+        }
+      });
+    }
+
+    document.querySelectorAll(".calc-step-input").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const activeCalc = CALC_WORKSHOP.find(c => c.id === state.calcSelectedId) || CALC_WORKSHOP[0];
+        const variant = activeCalc.variants[state.calcVariantIdx[activeCalc.id] || 0];
+        if (!state.calcInputs[variant.id]) state.calcInputs[variant.id] = {};
+        state.calcInputs[variant.id][Number(inp.dataset.calcStep)] = inp.value;
+        saveState();
+      });
+    });
+
+    const flashSel = document.getElementById("flash-ch-select");
+    if (flashSel) {
+      flashSel.addEventListener("change", () => {
+        state.flashChapter = flashSel.value;
+        state.flashIdx = 0;
+        state.flashFlipped = false;
+        saveState();
+        renderView();
+      });
+    }
+    const flashChk = document.getElementById("flash-unmastered-chk");
+    if (flashChk) {
+      flashChk.addEventListener("change", () => {
+        state.flashOnlyUnmastered = flashChk.checked;
+        state.flashIdx = 0;
+        state.flashFlipped = false;
+        saveState();
+        renderView();
+      });
+    }
+
+    const importInput = document.getElementById("import-json-input");
+    if (importInput) {
+      importInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            state = Object.assign({}, state, parsed);
+            saveState();
+            renderView();
+            alert("学习进度导入成功！");
+          } catch (err) {
+            alert("JSON 文件格式无效，请检查后重试。");
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+  }
+
+  function handleAction(btn) {
+    const act = btn.dataset.action;
+    if (!act) return;
+
+    if (act === "toggle-day") {
+      const d = Number(btn.dataset.day);
+      if (state.completedDays.includes(d)) state.completedDays = state.completedDays.filter(x => x !== d);
+      else state.completedDays.push(d);
+      saveState();
+      renderView();
+    } else if (act === "jump-chapter") {
+      state.selectedChapter = btn.dataset.ch;
+      switchTab("notes");
+    } else if (act === "jump-tab") {
+      switchTab(btn.dataset.tab);
+    } else if (act === "jump-quiz-day") {
+      const dObj = STUDY_PLAN.find(d => d.day === Number(btn.dataset.day));
+      state.quizMode = "practice";
+      state.quizFilters = { chapter: "all", tag: "all", type: "all", status: "all" };
+      if (dObj && dObj.quizFilter) {
+        if (dObj.quizFilter.chapter) state.quizFilters.chapter = dObj.quizFilter.chapter;
+        if (dObj.quizFilter.wrongOnly) state.quizFilters.status = "wrong";
+        if (dObj.quizFilter.onlyExam) state.quizFilters.tag = "24判断坑";
+      }
+      state.quizIndex = 0;
+      switchTab("quiz");
+    } else if (act === "jump-flash-day") {
+      state.flashSubTab = btn.dataset.mode || "formula";
+      switchTab("flash");
+    } else if (act === "select-ch") {
+      state.selectedChapter = btn.dataset.ch;
+      saveState();
+      renderView();
+    } else if (act === "jump-quiz-ch") {
+      state.quizMode = "practice";
+      state.quizFilters = { chapter: btn.dataset.ch, tag: "all", type: "all", status: "all" };
+      state.quizIndex = 0;
+      switchTab("quiz");
+    } else if (act === "set-quiz-mode") {
+      state.quizMode = btn.dataset.mode;
+      state.quizIndex = 0;
+      saveState();
+      renderView();
+    } else if (act === "start-mock") {
+      startMockSession();
+    } else if (act === "reset-quiz-filter") {
+      state.quizFilters = { chapter: "all", tag: "all", type: "all", status: "all" };
+      state.quizIndex = 0;
+      saveState();
+      renderView();
+    } else if (act === "answer-choice") {
+      const qid = btn.dataset.qid;
+      const val = btn.dataset.val;
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (!q) return;
+      if (state.quizMode === "mock" && state.mockSession) {
+        if (state.mockSession.submitted) return;
+        state.mockSession.answers[qid] = val;
+        saveState();
+        renderView();
+      } else {
+        const correct = checkQuestionCorrect(q, val);
+        state.answers[qid] = { userAns: val, correct, timestamp: Date.now() };
+        saveState();
+        renderView();
+      }
+    } else if (act === "submit-fill" || act === "reveal-fill") {
+      const qid = btn.dataset.qid;
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (!q) return;
+      const inp = document.getElementById("fill-answer-input");
+      const val = act === "reveal-fill" ? "" : (inp ? inp.value : "");
+      if (state.quizMode === "mock" && state.mockSession) {
+        if (!state.mockSession.submitted) {
+          state.mockSession.answers[qid] = val;
+          saveState();
+          renderView();
+        }
+      } else {
+        const correct = act === "reveal-fill" ? false : checkQuestionCorrect(q, val);
+        state.answers[qid] = { userAns: val || "(直接查看答案)", correct, timestamp: Date.now() };
+        saveState();
+        renderView();
+      }
+    } else if (act === "submit-mock") {
+      if (!state.mockSession) return;
+      state.mockSession.submitted = true;
+      state.mockSession.ids.forEach(id => {
+        const q = QUESTIONS.find(x => x.id === id);
+        if (!q) return;
+        const ua = state.mockSession.answers[id] || "";
+        const ok = checkQuestionCorrect(q, ua);
+        state.answers[id] = { userAns: ua || "(未作答)", correct: ok, timestamp: Date.now() };
+      });
+      saveState();
+      renderView();
+    } else if (act === "toggle-errtag") {
+      const qid = btn.dataset.qid;
+      const tag = btn.dataset.tag;
+      const cur = state.errorTags[qid] || [];
+      if (cur.includes(tag)) state.errorTags[qid] = cur.filter(t => t !== tag);
+      else state.errorTags[qid] = [...cur, tag];
+      saveState();
+      renderView();
+    } else if (act === "quiz-prev") {
+      state.quizIndex = Math.max(0, state.quizIndex - 1);
+      saveState();
+      renderView();
+    } else if (act === "quiz-next") {
+      const pool = (state.quizMode === "mock" && state.mockSession)
+        ? state.mockSession.ids
+        : getFilteredQuestions();
+      state.quizIndex = Math.min(Math.max(0, pool.length - 1), state.quizIndex + 1);
+      saveState();
+      renderView();
+    } else if (act === "quiz-goto") {
+      state.quizIndex = Number(btn.dataset.idx) || 0;
+      saveState();
+      renderView();
+    } else if (act === "select-calc") {
+      state.calcSelectedId = btn.dataset.id;
+      saveState();
+      renderView();
+    } else if (act === "select-variant") {
+      state.calcVariantIdx[state.calcSelectedId] = Number(btn.dataset.idx) || 0;
+      saveState();
+      renderView();
+    } else if (act === "check-calc-step" || act === "fill-calc-step" || act === "check-calc-all" || act === "reset-calc-variant") {
+      const activeCalc = CALC_WORKSHOP.find(c => c.id === state.calcSelectedId) || CALC_WORKSHOP[0];
+      const variant = activeCalc.variants[state.calcVariantIdx[activeCalc.id] || 0];
+      if (!state.calcInputs[variant.id]) state.calcInputs[variant.id] = {};
+      if (!state.calcResults[variant.id]) state.calcResults[variant.id] = {};
+
+      if (act === "reset-calc-variant") {
+        state.calcInputs[variant.id] = {};
+        state.calcResults[variant.id] = {};
+        state.calcMastered = state.calcMastered.filter(id => id !== variant.id);
+      } else if (act === "fill-calc-step") {
+        const sIdx = Number(btn.dataset.step);
+        const stepObj = variant.steps[sIdx];
+        state.calcInputs[variant.id][sIdx] = String(stepObj.expected);
+        state.calcResults[variant.id][sIdx] = evaluateCalcStep(stepObj, stepObj.expected);
+      } else if (act === "check-calc-step") {
+        const sIdx = Number(btn.dataset.step);
+        const stepObj = variant.steps[sIdx];
+        state.calcResults[variant.id][sIdx] = evaluateCalcStep(stepObj, state.calcInputs[variant.id][sIdx]);
+      } else if (act === "check-calc-all") {
+        variant.steps.forEach((stepObj, sIdx) => {
+          state.calcResults[variant.id][sIdx] = evaluateCalcStep(stepObj, state.calcInputs[variant.id][sIdx]);
+        });
+      }
+      const allOk = variant.steps.every((_, sIdx) => state.calcResults[variant.id][sIdx] && state.calcResults[variant.id][sIdx].ok);
+      if (allOk && !state.calcMastered.includes(variant.id)) {
+        state.calcMastered.push(variant.id);
+      }
+      saveState();
+      renderView();
+    } else if (act === "set-flash-sub") {
+      state.flashSubTab = btn.dataset.sub;
+      saveState();
+      renderView();
+    } else if (act === "flip-flash") {
+      state.flashFlipped = !state.flashFlipped;
+      saveState();
+      renderView();
+    } else if (act === "flash-prev") {
+      state.flashIdx = Math.max(0, state.flashIdx - 1);
+      state.flashFlipped = false;
+      saveState();
+      renderView();
+    } else if (act === "flash-next") {
+      let cards = FLASHCARDS_FORMULAS.filter(c => state.flashChapter === "all" || c.ch === state.flashChapter);
+      if (state.flashOnlyUnmastered) cards = cards.filter(c => !state.flashMastered.includes(c.id));
+      state.flashIdx = Math.min(Math.max(0, cards.length - 1), state.flashIdx + 1);
+      state.flashFlipped = false;
+      saveState();
+      renderView();
+    } else if (act === "toggle-flash-master") {
+      const fid = btn.dataset.fid;
+      if (state.flashMastered.includes(fid)) {
+        state.flashMastered = state.flashMastered.filter(x => x !== fid);
+      } else {
+        state.flashMastered.push(fid);
+        state.flashIdx += 1;
+        state.flashFlipped = false;
+      }
+      saveState();
+      renderView();
+    } else if (act === "reset-flash-filter") {
+      state.flashChapter = "all";
+      state.flashOnlyUnmastered = false;
+      state.flashIdx = 0;
+      saveState();
+      renderView();
+    } else if (act === "set-en-mode") {
+      state.enMode = btn.dataset.mode;
+      saveState();
+      renderView();
+    } else if (act === "start-en-quiz") {
+      const picked10 = [...ENGLISH_TERMS].sort(() => Math.random() - 0.5).slice(0, 10);
+      const items = picked10.map(q => {
+        const others = ENGLISH_TERMS.filter(x => x.en !== q.en).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.zh);
+        const choices = [q.zh, ...others].sort(() => Math.random() - 0.5);
+        return { q, choices };
+      });
+      state.enMode = "quiz";
+      state.enQuiz = { items, idx: 0, score: 0, picked: null };
+      saveState();
+      renderView();
+    } else if (act === "pick-en") {
+      const eq = state.enQuiz;
+      if (!eq || eq.picked) return;
+      const val = btn.dataset.val;
+      eq.picked = val;
+      if (val === eq.items[eq.idx].q.zh) eq.score += 1;
+      saveState();
+      renderView();
+    } else if (act === "next-en-quiz") {
+      if (!state.enQuiz) return;
+      state.enQuiz.idx += 1;
+      state.enQuiz.picked = null;
+      saveState();
+      renderView();
+    } else if (act === "set-review-filter") {
+      state.reviewFilter = btn.dataset.val;
+      saveState();
+      renderView();
+    } else if (act === "repractice-wrong") {
+      state.quizMode = "practice";
+      state.quizFilters = { chapter: "all", tag: "all", type: "all", status: "wrong" };
+      state.quizIndex = 0;
+      switchTab("quiz");
+    } else if (act === "goto-question") {
+      const qid = btn.dataset.qid;
+      state.quizMode = "practice";
+      state.quizFilters = { chapter: "all", tag: "all", type: "all", status: "all" };
+      const idx = QUESTIONS.findIndex(q => q.id === qid);
+      state.quizIndex = idx >= 0 ? idx : 0;
+      switchTab("quiz");
+    } else if (act === "clear-wrong") {
+      const qid = btn.dataset.qid;
+      delete state.answers[qid];
+      delete state.errorTags[qid];
+      saveState();
+      renderView();
+    } else if (act === "export-json") {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "medchem_14d_progress.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } else if (act === "reset-all-progress") {
+      if (confirm("确认清空全部打卡、答题、计算通关与闪卡记录吗？建议先导出 JSON 备份。")) {
+        try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        memFallback = null;
+        state = loadState();
+        saveState();
+        renderView();
+      }
+    }
+  }
+
+  function initKeyboardShortcuts() {
+    document.addEventListener("keydown", (e) => {
+      if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+      if (state.tab === "quiz") {
+        if (["1", "2", "3", "4"].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          const btns = document.querySelectorAll('[data-action="answer-choice"]');
+          if (btns[idx]) btns[idx].click();
+        } else if (e.key.toLowerCase() === "t" || e.key.toLowerCase() === "f") {
+          const targetVal = e.key.toUpperCase();
+          const btn = document.querySelector(`[data-action="answer-choice"][data-val="${targetVal}"]`);
+          if (btn) btn.click();
+        } else if (e.key === "ArrowLeft") {
+          const prev = document.querySelector('[data-action="quiz-prev"]');
+          if (prev) prev.click();
+        } else if (e.key === "ArrowRight") {
+          const next = document.querySelector('[data-action="quiz-next"]');
+          if (next) next.click();
+        }
+      } else if (state.tab === "flash" && state.flashSubTab === "formula") {
+        if (e.code === "Space") {
+          e.preventDefault();
+          const flip = document.querySelector('[data-action="flip-flash"]');
+          if (flip) flip.click();
+        }
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("#main-tabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      btn.classList.toggle("active", btn.dataset.tab === state.tab);
+    });
+    document.getElementById("main-view").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (btn) handleAction(btn);
+    });
+    initTimer();
+    initCheatsheet();
+    initKeyboardShortcuts();
+    updateHeaderSummary();
+    renderView();
+  });
+})();
+
+  
+
+  (function() {
+    const key = "medchem_offline_theme";
+    try {
+      if (localStorage.getItem(key) === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    } catch (e) {}
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("btn-offline-theme");
+      if (!btn) return;
+      const syncLabel = () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        btn.textContent = isDark ? "浅色模式" : "深色模式";
+      };
+      syncLabel();
+      btn.addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem(key, next); } catch (e) {}
+        syncLabel();
+      });
+    });
+  })();
+
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

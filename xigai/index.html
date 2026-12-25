@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>习概10小时速通交互复习工作台</title>
+<style>
+  :root {
+    --background: #f4f5f7;
+    --card: #ffffff;
+    --content: #f8f9fb;
+    --border: #dfe3ea;
+    --card-border: #eceff4;
+    --foreground: #1a202c;
+    --muted-foreground: #5f6b7a;
+    --primary: #9e2a2b;
+    --primary-foreground: #ffffff;
+    --secondary: #f2e8e8;
+    --secondary-foreground: #6e1c1d;
+    --success: #1b7f4b;
+    --warning: #b45309;
+    --error: #b91c1c;
+    --accent: #9e2a2b;
+  }
+  [data-theme="dark"] {
+    --background: #12151a;
+    --card: #1a1f27;
+    --content: #212731;
+    --border: #313a47;
+    --card-border: #28303c;
+    --foreground: #edf2f7;
+    --muted-foreground: #a0aec0;
+    --primary: #e06c6e;
+    --primary-foreground: #12151a;
+    --secondary: #3a2325;
+    --secondary-foreground: #f8d4d5;
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --error: #f87171;
+    --accent: #e06c6e;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: none; }
+  h1, h2, h3, p, ol { margin: 0; }
+  ol { padding-left: 1.25rem; }
+  .max-w-6xl { max-width: 1120px; }
+  .mx-auto { margin-left: auto; margin-right: auto; }
+  .px-3 { padding-left: 12px; padding-right: 12px; }
+  .px-2 { padding-left: 8px; padding-right: 8px; }
+  .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+  .px-3\.5 { padding-left: 14px; padding-right: 14px; }
+  .px-4 { padding-left: 16px; padding-right: 16px; }
+  .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+  .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+  .py-1 { padding-top: 4px; padding-bottom: 4px; }
+  .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+  .py-2 { padding-top: 8px; padding-bottom: 8px; }
+  .py-4 { padding-top: 16px; padding-bottom: 16px; }
+  .py-6 { padding-top: 24px; padding-bottom: 24px; }
+  .p-0 { padding: 0; }
+  .p-2 { padding: 8px; }
+  .p-2\.5 { padding: 10px; }
+  .p-3 { padding: 12px; }
+  .p-3\.5 { padding: 14px; }
+  .p-4 { padding: 16px; }
+  .p-5 { padding: 20px; }
+  .p-6 { padding: 24px; }
+  .pt-1 { padding-top: 4px; }
+  .pt-2 { padding-top: 8px; }
+  .pt-2\.5 { padding-top: 10px; }
+  .pb-1 { padding-bottom: 4px; }
+  .pb-2 { padding-bottom: 8px; }
+  .pb-3 { padding-bottom: 12px; }
+  .m-0 { margin: 0; }
+  .mt-0\.5 { margin-top: 2px; }
+  .mt-1 { margin-top: 4px; }
+  .mt-2 { margin-top: 8px; }
+  .space-y-0\.5 > * + * { margin-top: 2px; }
+  .space-y-1 > * + * { margin-top: 4px; }
+  .space-y-1\.5 > * + * { margin-top: 6px; }
+  .space-y-2 > * + * { margin-top: 8px; }
+  .space-y-2\.5 > * + * { margin-top: 10px; }
+  .space-y-3 > * + * { margin-top: 12px; }
+  .space-y-4 > * + * { margin-top: 16px; }
+  .flex { display: flex; }
+  .inline-flex { display: inline-flex; }
+  .flex-col { flex-direction: column; }
+  .flex-wrap { flex-wrap: wrap; }
+  .flex-1 { flex: 1 1 0%; }
+  .shrink-0 { flex-shrink: 0; }
+  .items-center { align-items: center; }
+  .items-start { align-items: flex-start; }
+  .justify-between { justify-content: space-between; }
+  .justify-center { justify-content: center; }
+  .gap-1\.5 { gap: 6px; }
+  .gap-2 { gap: 8px; }
+  .gap-3 { gap: 12px; }
+  .gap-4 { gap: 16px; }
+  .grid { display: grid; }
+  .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hidden { display: none !important; }
+  .w-full { width: 100%; }
+  .h-2\.5 { height: 10px; }
+  .h-full { height: 100%; }
+  .min-w-0 { min-width: 0; }
+  .min-w-\[160px\] { min-width: 160px; }
+  .min-h-\[220px\] { min-height: 220px; }
+  .max-w-full { max-width: 100%; }
+  .overflow-hidden { overflow: hidden; }
+  .overflow-x-auto { overflow-x: auto; }
+  .whitespace-nowrap { white-space: nowrap; }
+  .whitespace-pre-line { white-space: pre-line; }
+  .text-xs { font-size: 12px; }
+  .text-sm { font-size: 14px; }
+  .text-base { font-size: 15px; }
+  .text-lg { font-size: 18px; }
+  .text-xl { font-size: 20px; }
+  .text-3xl { font-size: 30px; }
+  .font-normal { font-weight: 400; }
+  .font-medium { font-weight: 500; }
+  .font-semibold { font-weight: 600; }
+  .font-bold { font-weight: 700; }
+  .font-mono { font-family: Consolas, "Courier New", monospace; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  .tracking-tight { letter-spacing: -0.015em; }
+  .leading-relaxed { line-height: 1.65; }
+  .text-center { text-align: center; }
+  .text-left { text-align: left; }
+  .line-through { text-decoration: line-through; }
+  .underline { text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: 3px; }
+  .rounded { border-radius: 6px; }
+  .rounded-lg { border-radius: 8px; }
+  .rounded-xl { border-radius: 12px; }
+  .rounded-full { border-radius: 9999px; }
+  .border { border: 1px solid var(--border); }
+  .border-2 { border: 2px solid var(--border); }
+  .border-b { border-bottom: 1px solid var(--border); }
+  .border-t { border-top: 1px solid var(--border); }
+  .border-\[var\(--border\)\] { border-color: var(--border); }
+  .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+  .border-\[var\(--primary\)\] { border-color: var(--primary); }
+  .border-\[var\(--error\)\] { border-color: var(--error); }
+  .border-\[var\(--warning\)\] { border-color: var(--warning); }
+  .last\:border-b-0:last-child { border-bottom: 0; }
+  .last\:pb-0:last-child { padding-bottom: 0; }
+  .bg-\[var\(--background\)\] { background-color: var(--background); }
+  .bg-\[var\(--card\)\] { background-color: var(--card); }
+  .bg-\[var\(--content\)\] { background-color: var(--content); }
+  .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+  .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+  .text-\[var\(--foreground\)\] { color: var(--foreground); }
+  .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+  .text-\[var\(--primary\)\] { color: var(--primary); }
+  .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+  .text-\[var\(--error\)\] { color: var(--error); }
+  .text-\[var\(--warning\)\] { color: var(--warning); }
+  .cursor-pointer { cursor: pointer; }
+  .select-none { user-select: none; }
+  .transition { transition: all 0.15s ease; }
+  .transition-all { transition: all 0.25s ease; }
+  .hover\:opacity-80:hover { opacity: 0.85; }
+  .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+  .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+  .list-decimal { list-style-type: decimal; }
+  .list-inside { list-style-position: inside; }
+  @media (min-width: 640px) {
+    .sm\:px-6 { padding-left: 24px; padding-right: 24px; }
+    .sm\:p-4 { padding: 16px; }
+    .sm\:flex-row { flex-direction: row; }
+    .sm\:items-center { align-items: center; }
+    .sm\:justify-between { justify-content: space-between; }
+    .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sm\:text-sm { font-size: 14px; }
+    .sm\:text-base { font-size: 15px; }
+    .sm\:text-lg { font-size: 18px; }
+    .sm\:text-xl { font-size: 21px; }
+  }
+  @media (min-width: 768px) {
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .md\:col-span-2 { grid-column: span 2 / span 2; }
+  }
+  .tab-active {
+    background-color: var(--primary) !important;
+    color: var(--primary-foreground) !important;
+    border-color: var(--primary) !important;
+  }
+  .cloze-blank {
+    display: inline-block; padding: 0 6px; margin: 0 2px; border-radius: 4px;
+    border: 1px dashed var(--primary); background: var(--content); color: transparent;
+    cursor: pointer; user-select: none; min-width: 2.5em; text-align: center;
+  }
+  .cloze-blank.revealed {
+    color: var(--foreground); background: var(--secondary);
+    border-style: solid; border-color: var(--border);
+  }
+  .badge-must { border: 1px solid var(--error); color: var(--error); background: var(--content); }
+  .badge-understand { border: 1px solid var(--warning); color: var(--warning); background: var(--content); }
+  .badge-read { border: 1px solid var(--border); color: var(--muted-foreground); background: var(--content); }
+  .status-ok { color: var(--success) !important; border-color: var(--success) !important; }
+  .status-err { color: var(--error) !important; border-color: var(--error) !important; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .theme-toggle-btn {
+    padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--content); font-size: 12px; color: var(--foreground);
+  }
+  button:hover, label.cursor-pointer:hover { filter: brightness(0.97); }
+  textarea, input[type="text"], select { outline: none; }
+  textarea:focus, input[type="text"]:focus, select:focus { border-color: var(--primary); }
+</style>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+<div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 space-y-4">
+
+  <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="min-w-0 space-y-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight">习概10小时速通交互复习工作台</h1>
+        <span class="text-xs px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">2023年8月版教材口径</span>
+        <span class="text-xs px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">100%离线版</span>
+        <button id="btn-theme" type="button" class="theme-toggle-btn">深色模式</button>
+      </div>
+      <p class="text-xs text-[var(--muted-foreground)]">题型适配：单选 + 判断 + 论述（2道）。已纠偏“人民民主和国家意志相统一”及“十个明确”。</p>
+    </div>
+    <div class="grid grid-cols-3 gap-2 text-center shrink-0">
+      <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-1.5">
+        <div id="stat-hours" class="text-sm font-bold tabular-nums">0 / 10h</div>
+        <div class="text-xs text-[var(--muted-foreground)]">计划进度</div>
+      </div>
+      <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-1.5">
+        <div id="stat-mastered" class="text-sm font-bold tabular-nums">0 / 0</div>
+        <div class="text-xs text-[var(--muted-foreground)]">考点掌握</div>
+      </div>
+      <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-1.5">
+        <div id="stat-wrong" class="text-sm font-bold tabular-nums">0 题</div>
+        <div class="text-xs text-[var(--muted-foreground)]">错题待练</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="flex gap-2 overflow-x-auto whitespace-nowrap no-scrollbar pb-1" role="tablist">
+    <button data-tab="dashboard" class="tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium transition">1. 10小时驾驶舱</button>
+    <button data-tab="notes" class="tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium transition">2. 分级背诵与挖空</button>
+    <button data-tab="cards" class="tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium transition">3. 易混闪卡（32张）</button>
+    <button data-tab="exam" class="tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium transition">4. 模拟卷A/B与错题本</button>
+    <button data-tab="essays" class="tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium transition">5. 11大论述母题</button>
+  </nav>
+
+  <main id="panel-dashboard" class="tab-panel space-y-4">
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="md:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-semibold">总进度与模块打卡</h2>
+          <span id="dash-pct" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">完成度 0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-[var(--content)] rounded-full overflow-hidden border border-[var(--border)]">
+          <div id="dash-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width:0%"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-1 text-xs">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="font-semibold text-[var(--error)]">【必背】5.5h</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">论述得分句与定位词，做到看题能默写</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="font-semibold text-[var(--warning)]">【理解】3.0h</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">辨析逻辑与偷换词，单选判断能排错</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="font-semibold text-[var(--muted-foreground)]">【通读】1.5h</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">背景细目扫一遍，余时用来刷两套卷</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold">专注计时器</h2>
+          <span id="timer-label" class="text-xs text-[var(--muted-foreground)]">专注模式</span>
+        </div>
+        <div id="timer-display" class="text-3xl font-mono font-bold tabular-nums text-center py-2 bg-[var(--content)] border border-[var(--border)] rounded-lg">25:00</div>
+        <div class="grid grid-cols-3 gap-1.5 text-xs">
+          <button data-preset="25" class="preset-btn py-1.5 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-80">25分 番茄</button>
+          <button data-preset="60" class="preset-btn py-1.5 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-80">60分 突破</button>
+          <button data-preset="100" class="preset-btn py-1.5 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-80">100分 模考</button>
+        </div>
+        <div class="flex gap-2 text-xs">
+          <button id="timer-toggle" class="flex-1 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">开始</button>
+          <button id="timer-reset" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)]">重置</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-semibold">5个2小时模块执行清单</h2>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button id="btn-export" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--content)]">导出备份JSON</button>
+          <label class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+            导入备份
+            <input id="input-import" type="file" accept=".json" class="hidden" />
+          </label>
+          <button id="btn-reset-all" class="px-2.5 py-1.5 rounded border border-[var(--error)] text-[var(--error)] bg-[var(--content)]">重置进度</button>
+        </div>
+      </div>
+      <div id="plan-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+  </main>
+
+  <main id="panel-notes" class="tab-panel hidden space-y-3">
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button data-tier="全部" class="tier-btn tab-active px-2.5 py-1 rounded border border-[var(--border)]">全部</button>
+          <button data-tier="必背" class="tier-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)]">【必背】</button>
+          <button data-tier="理解" class="tier-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)]">【理解】</button>
+          <button data-tier="通读" class="tier-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)]">【通读】</button>
+        </div>
+        <select id="notes-chapter" class="text-xs px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] max-w-full"></select>
+        <input id="notes-search" type="text" placeholder="搜索关键词（如：政治安全、两个结合）" class="text-xs px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] flex-1 min-w-[160px]" />
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs border-t border-[var(--border)] pt-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium">
+            <input id="toggle-cloze" type="checkbox" class="accent-[var(--primary)]" />
+            <span>一键挖空背诵模式（点击遮罩揭晓）</span>
+          </label>
+          <button id="btn-reveal-all" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)]">全部显示</button>
+          <button id="btn-hide-all" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)]">重新遮罩</button>
+        </div>
+        <span id="notes-count" class="text-[var(--muted-foreground)] tabular-nums">共 0 条</span>
+      </div>
+    </section>
+    <div id="notes-list" class="grid grid-cols-1 gap-2.5"></div>
+  </main>
+
+  <main id="panel-cards" class="tab-panel hidden space-y-4">
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="card-pos" class="font-mono tabular-nums font-semibold">1 / 32</span>
+          <span id="card-stats" class="text-[var(--muted-foreground)]">已掌握 0 / 32</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input id="card-unmastered-only" type="checkbox" class="accent-[var(--primary)]" />
+            <span>仅刷未掌握</span>
+          </label>
+          <button id="card-shuffle" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)]">乱序重排</button>
+        </div>
+      </div>
+
+      <div id="flashcard" class="cursor-pointer select-none min-h-[220px] bg-[var(--content)] border-2 border-[var(--border)] rounded-xl p-5 flex flex-col justify-between transition hover:border-[var(--primary)]">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span id="card-meta" class="px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">导论</span>
+          <span id="card-side-tag" class="font-semibold text-[var(--primary)]">正面：问题 / 陷阱句（点击翻面）</span>
+        </div>
+        <div id="card-body" class="py-6 text-base sm:text-lg font-medium leading-relaxed text-center"></div>
+        <div id="card-foot" class="text-xs text-[var(--muted-foreground)] text-center">点击卡片任意位置翻转核对标准答案与避坑提醒</div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-2">
+          <button id="card-prev" class="text-xs px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)]">上一张</button>
+          <button id="card-next" class="text-xs px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)]">下一张</button>
+        </div>
+        <div class="flex gap-2">
+          <button id="card-retry" class="text-xs px-3.5 py-2 rounded-lg border border-[var(--warning)] text-[var(--warning)] bg-[var(--content)]">再练一次</button>
+          <button id="card-master" class="text-xs px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">标记已掌握</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="panel-exam" class="tab-panel hidden space-y-4">
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        <button data-paper="A" class="paper-btn tab-active px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium">模拟卷A（50分客观+50分论述）</button>
+        <button data-paper="B" class="paper-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-medium">模拟卷B（50分客观+50分论述）</button>
+        <button data-paper="WRONG" class="paper-btn px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] font-medium">错题重练池</button>
+      </div>
+      <div id="exam-controls" class="flex flex-wrap items-center gap-2 text-xs">
+        <select id="exam-mode" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+          <option value="practice">逐题练习（作答即看解析）</option>
+          <option value="mock">限时模考（交卷统一算分）</option>
+        </select>
+        <button id="exam-submit" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">交卷判分</button>
+        <button id="exam-reset" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]">清空本卷</button>
+      </div>
+    </section>
+
+    <section id="exam-summary" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2"></section>
+    <div id="exam-content" class="space-y-3"></div>
+  </main>
+
+  <main id="panel-essays" class="tab-panel hidden space-y-3">
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="space-y-0.5">
+        <div class="font-semibold text-sm">11大核心论述母题（四步饱满写法：定调 + 论点 + 展开 + 升华）</div>
+        <div class="text-[var(--muted-foreground)]">建议先隐藏“展开素材”，口头列出3至4个一级论点和展开句，再点开对照补漏。</div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="essay-hide-all" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--content)]">全部收起素材</button>
+        <button id="essay-show-all" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--content)]">全部展开素材</button>
+      </div>
+    </section>
+    <div id="essays-list" class="space-y-3"></div>
+  </main>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'xigai_10h_workbench_v1';
+
+const PLAN_MODULES = [
+  { id: 'm1', title: '模块一：导论 + 第1至3章（2.0h）', hours: 2, tag: '核心压轴', desc: '打通思想体系骨架、四个自信、两个没有变、中国式现代化与党的全面领导。', items: [
+    '背熟“十个明确/十四个坚持/十三个方面成就/六个必须坚持”定位',
+    '背熟“两个结合”“两个确立”及中国梦、五个中国特色、两步走',
+    '背熟党的领导三大定位、三个形容词、最高原则与“四力”首位'
+  ]},
+  { id: 'm2', title: '模块二：第4至8章（2.0h）', hours: 2, tag: '高频重点', desc: '攻克共同富裕、改革方法论、新发展理念、新质生产力与全过程人民民主。', items: [
+    '理解共同富裕四原则及改革发展稳定“四定位”',
+    '背熟新发展理念、新质生产力核心标志、新发展格局两个“不是”',
+    '背熟全过程人民民主“四个统一”（纠偏：国家意志）与四大政治制度'
+  ]},
+  { id: 'm3', title: '模块三：第9至14章（2.0h）', hours: 2, tag: '核心+易混', desc: '拿下文化自信五个突出特性、两山论、总体国家安全观与强军目标。', items: [
+    '背熟中华文明五个突出特性、“双创”区分与意识形态根本制度',
+    '背熟法治体系鲜明特征、公正司法最后防线与六个民生易混点',
+    '背熟总体国家安全观五层定位、“五个统筹”与强军新三步走'
+  ]},
+  { id: 'm4', title: '模块四：第15至17章 + 易混闪卡（2.0h）', hours: 2, tag: '核心压轴', desc: '吃透一国两制、人类命运共同体、全面从严治党，并刷完32张高频闪卡。', items: [
+    '背熟宪制基础、无剩余权力、一个中国原则与“九二共识”',
+    '背熟“五个世界”、全人类共同价值与三大全球倡议（发/安/文）',
+    '背熟“两个答案”“三不腐”、政治建设统领与纪律建设治本之策，刷完32张闪卡'
+  ]},
+  { id: 'm5', title: '模块五：11大母题 + 模拟卷A/B（2.0h）', hours: 2, tag: '实战验收', desc: '先背论述一级论点骨架，再完成模拟卷A、B客观题与论述自评打分。', items: [
+    '过一遍11大论述母题，能口述每题3至4个一级论点',
+    '完成模拟卷A（客观题目标>=42/50）与论述题采分点自评',
+    '完成模拟卷B并清零错题重练池'
+  ]}
+];
+
+const NOTES_DATA = [
+  { id: 'n1', ch: '导论', tier: '必背', title: '两个结合', text: '把马克思主义基本原理同{{中国具体实际}}相结合（毛泽东提出）、同{{中华优秀传统文化}}相结合（习近平明确提出）。“第二个结合”是又一次的思想解放。' },
+  { id: 'n2', ch: '导论', tier: '必背', title: '科学体系四大板块', text: '“十个明确”是{{主体内容/四梁八柱}}（起统摄作用，非八个明确）；“十四个坚持”是{{基本方略}}；“十三个方面成就”是{{全景式展示}}；“六个必须坚持”是{{世界观和方法论}}。' },
+  { id: 'n3', ch: '导论', tier: '必背', title: '六个必须坚持哲学底蕴', text: '人民至上是{{根本价值立场}}；自信自立是{{内在精神特质}}；守正创新是{{鲜明理论品格}}（变与不变）；问题导向是{{重要实践要求}}（矛盾）；系统观念是{{基本思想和工作方法}}；胸怀天下是{{境界格局}}。' },
+  { id: 'n4', ch: '导论', tier: '必背', title: '两个确立', text: '确立习近平同志党中央的{{核心}}、全党的{{核心}}地位，确立习近平新时代中国特色社会主义思想的{{指导地位}}，具有{{决定性意义}}。' },
+  { id: 'n5', ch: '导论', tier: '理解', title: '写入党章/宪法/决议时间', text: '2017年{{十九大}}写入党章；2018年十三届全国人大一次会议载入宪法；2021年{{十九届六中全会}}通过第三个历史决议并明确概括“两个确立”。' },
+  { id: 'n6', ch: '第1章', tier: '必背', title: '四个自信定位', text: '道路自信是{{实现途径}}，理论自信是{{行动指南}}，制度自信是{{根本保障}}，文化自信是更基础、更广泛、更深厚的自信；说到底要坚定{{文化自信}}。' },
+  { id: 'n7', ch: '第1章', tier: '必背', title: '主要矛盾与两个没有变', text: '主要矛盾转化为人民日益增长的{{美好生活需要}}和{{不平衡不充分的发展}}之间的矛盾。基本国情（{{社会主义初级阶段}}）和国际地位（{{世界最大发展中国家}}）两个没有变。' },
+  { id: 'n8', ch: '第1章', tier: '必背', title: '四个全面战略布局', text: '{{全面建设社会主义现代化国家}}是战略目标、居于引领地位；全面深化改革、全面依法治国、全面从严治党是三大{{战略举措}}。' },
+  { id: 'n9', ch: '第1章', tier: '理解', title: '改革开放前后两个历史时期', text: '本质上都是党领导人民进行社会主义建设的实践探索。{{不能用后否定前}}，也{{不能用前否定后}}。' },
+  { id: 'n10', ch: '第2章', tier: '必背', title: '中国梦本质与两步走', text: '中国梦本质是{{国家富强、民族振兴、人民幸福}}。两步走：2020至2035年{{基本实现社会主义现代化}}；2035至本世纪中叶建成{{富强民主文明和谐美丽的社会主义现代化强国}}。' },
+  { id: 'n11', ch: '第2章', tier: '必背', title: '中国式现代化五个中国特色', text: '{{人口规模巨大}}、{{全体人民共同富裕}}（区别于西方的显著标志）、{{物质文明和精神文明相协调}}、{{人与自然和谐共生}}、{{走和平发展道路}}。' },
+  { id: 'n12', ch: '第2章', tier: '理解', title: '人类文明新形态与五条原则', text: '打破“{{现代化=西方化}}”迷思，为发展中国家提供全新选择。五条重大原则：坚持党的全面领导、中特道路、以人民为中心、深化改革开放、发扬斗争精神。' },
+  { id: 'n13', ch: '第2章', tier: '通读', title: '全面小康与团结奋斗', text: '2021年7月1日宣告全面建成小康社会，提前{{10年}}实现联合国2030减贫目标；团结奋斗是中国共产党和中国人民最显著的精神标识。' },
+  { id: 'n14', ch: '第3章', tier: '必背', title: '党的领导三大定位', text: '中国共产党领导是中国特色社会主义{{最本质的特征}}，是中国特色社会主义制度的{{最大优势}}，党是{{最高政治领导力量}}。' },
+  { id: 'n15', ch: '第3章', tier: '必背', title: '三形容词与最高原则', text: '党的领导是{{全面的、系统的、整体的}}；{{党中央集中统一领导}}是党的领导的最高原则，与民主集中制完全一致。' },
+  { id: 'n16', ch: '第3章', tier: '必背', title: '根本领导制度与四力', text: '{{党的领导制度}}是我国的根本领导制度。提升“四力”：{{政治领导力}}（第一位）、思想引领力、群众组织力、社会号召力。' },
+  { id: 'n17', ch: '第4章', tier: '必背', title: '人民立场核心论断', text: '{{人民性}}是马克思主义的本质属性；{{人民立场}}是根本政治立场；最大政治优势是{{密切联系群众}}，执政后最大危险是{{脱离群众}}。' },
+  { id: 'n18', ch: '第4章', tier: '必背', title: '群众路线与共同富裕四原则', text: '{{群众路线}}是党的生命线和根本工作路线。共同富裕四原则：{{勤劳创新致富}}、{{坚持基本经济制度}}、{{尽力而为量力而行}}、{{循序渐进}}。' },
+  { id: 'n19', ch: '第4章', tier: '理解', title: '分配结构', text: '构建{{初次分配、再分配、第三次分配}}协调配套的制度体系，形成中间大、两头小的橄榄型分配结构。' },
+  { id: 'n20', ch: '第5章', tier: '必背', title: '全面深化改革总目标', text: '完善和发展{{中国特色社会主义制度}}、推进{{国家治理体系和治理能力现代化}}。以制度建设为主线，以{{经济体制改革}}为重点。' },
+  { id: 'n21', ch: '第5章', tier: '必背', title: '三个进一步解放', text: '{{解放思想}}是思想前提，{{解放和发展社会生产力}}是鲜明特征和首要任务，{{解放和增强社会活力}}是内在要求和关键所在。' },
+  { id: 'n22', ch: '第5章', tier: '必背', title: '改革发展稳定四定位', text: '改革是{{动力}}，发展是{{关键}}，稳定是{{前提}}，{{改善人民生活}}是三者的结合点。重大改革于法有据。' },
+  { id: 'n23', ch: '第6章', tier: '必背', title: '高质量发展与新发展理念', text: '高质量发展是{{首要任务}}和鲜明主题。五理念：创新（{{第一动力}}）、协调（解决{{不平衡}}）、绿色（必要条件）、开放（必由之路）、共享（解决{{公平正义}}）。' },
+  { id: 'n24', ch: '第6章', tier: '必背', title: '新发展格局核心定位', text: '以国内大循环为主体、国内国际双循环相互促进。是{{开放的双循环}}（非封闭单循环）。着力点是{{实体经济}}，最本质特征是{{高水平科技自立自强}}。' },
+  { id: 'n25', ch: '第6章', tier: '必背', title: '新质生产力', text: '特点是创新，关键在质优，具有高科技、高效能、高质量特征，以{{全要素生产率大幅提升}}为核心标志；本身就是{{绿色生产力}}。' },
+  { id: 'n26', ch: '第6章', tier: '理解', title: '两个毫不动摇与市场政府', text: '国有企业是重要物质基础和政治基础；民营经济是中国式现代化{{生力军}}。推动{{有效市场}}（决定性作用）和{{有为政府}}更好结合。' },
+  { id: 'n27', ch: '第7章', tier: '必背', title: '教育科技人才定位与三第一', text: '是全面建设社会主义现代化国家的{{基础性、战略性支撑}}。教育是{{根本}}，科技是{{关键}}，人才是{{基础}}。科技=第一生产力，人才=第一资源，创新=第一动力。' },
+  { id: 'n28', ch: '第7章', tier: '理解', title: '三大抓手', text: '教育优先发展，根本任务{{立德树人}}；基础研究是科学体系源头，完善{{新型举国体制}}；人才评价破除“{{四唯}}”。' },
+  { id: 'n29', ch: '第8章', tier: '必背', title: '全过程人民民主四个统一', text: '社会主义民主政治的{{本质属性}}，最广泛最真实最管用。四个统一：过程和成果、程序和实质、直接和间接、{{人民民主和国家意志}}（纠偏：非国家民主）。' },
+  { id: 'n30', ch: '第8章', tier: '必背', title: '政治制度体系与飞来峰', text: '不能搬来政治制度上的“{{飞来峰}}”。根本政治制度：{{人民代表大会制度}}；三大基本政治制度：多党合作和政治协商（政协非国家机关）、民族区域自治、基层群众自治。' },
+  { id: 'n31', ch: '第8章', tier: '理解', title: '统一战线与民族工作', text: '爱国统一战线本质是{{大团结大联合}}，关键是{{求同存异}}，最鲜明特征是{{坚持党的领导}}。民族团结是生命线，{{铸牢中华民族共同体意识}}是主线。' },
+  { id: 'n32', ch: '第9章', tier: '必背', title: '法治原则与五大体系', text: '法治之魂是{{党的领导}}，基本属性是{{法律面前人人平等}}。总抓手是建设中特法治体系，其鲜明特征是{{完善的党内法规体系}}。' },
+  { id: 'n33', ch: '第9章', tier: '必背', title: '一体建设与十六字方针', text: '法治国家（目标）、法治政府（{{重点任务和主体工程}}）、法治社会（基础）。{{公正司法}}是维护社会公平正义的最后一道防线。' },
+  { id: 'n34', ch: '第10章', tier: '必背', title: '意识形态根本制度', text: '十九届四中全会确立{{坚持马克思主义在意识形态领域指导地位的根本制度}}。意识形态工作为国家立心、为民族立魂；{{互联网}}是主阵地主战场最前沿。' },
+  { id: 'n35', ch: '第10章', tier: '必背', title: '中华文明五个突出特性', text: '{{连续性}}（走自己路）、{{创新性}}（守正不守旧）、{{统一性}}（国土不可分）、{{包容性}}（交流交融）、{{和平性}}（世界和平建设者）。' },
+  { id: 'n36', ch: '第10章', tier: '必背', title: '双创区分与伟大建党精神', text: '创造性转化重在{{改造}}内涵与陈旧形式；创新性发展重在{{补充、拓展、完善}}内涵。伟大建党精神共32字：坚持真理坚守理想，践行初心担当使命，不怕牺牲英勇斗争，对党忠诚不负人民。' },
+  { id: 'n37', ch: '第11章', tier: '必背', title: '六个民生易混点', text: '第一民生工程={{脱贫攻坚}}；最大/最基本民生={{就业}}；民生之源={{收入分配}}；最普惠民生福祉={{良好生态环境}}；人民幸福安康基本要求={{平安}}；总钥匙=发展。' },
+  { id: 'n38', ch: '第11章', tier: '必背', title: '社会治理共同体', text: '建设社会治理共同体：{{共建是基础}}，{{共治是关键}}，{{共享是目标}}。四种方式：系统治理、依法治理、综合治理、源头治理。' },
+  { id: 'n39', ch: '第11章', tier: '通读', title: '枫桥经验与社区', text: '城乡社区是社会治理“最后一公里”；坚持发展新时代“枫桥经验”，把矛盾化解在基层和萌芽状态。' },
+  { id: 'n40', ch: '第12章', tier: '必背', title: '两山论与治本之策', text: '保护生态就是{{保护生产力}}。生态问题归根到底是{{经济发展方式和生活方式}}问题，治本之策是{{绿色低碳发展}}。' },
+  { id: 'n41', ch: '第12章', tier: '理解', title: '三条控制线与全球生态治理', text: '严守{{生态保护红线、永久基本农田、城镇开发边界}}。全球气候治理坚持{{共同但有区别的责任}}原则。' },
+  { id: 'n42', ch: '第13章', tier: '必背', title: '总体国家安全观五层定位', text: '以{{人民安全}}为宗旨、以{{政治安全}}为根本（摆首位）、以{{经济安全}}为基础、以{{军事科技文化社会安全}}为保障、以{{促进国际安全}}为依托。' },
+  { id: 'n43', ch: '第13章', tier: '必背', title: '五个统筹与统筹发展和安全', text: '统筹外部/内部、国土/国民、传统/非传统、自身/共同、维护/塑造。发展和安全是{{一体之两翼、驱动之双轮}}；二十大写入党章。' },
+  { id: 'n44', ch: '第13章', tier: '理解', title: '教育日与风险词', text: '每年{{4月15日}}是全民国家安全教育日；警惕突发小概率的“{{黑天鹅}}”，防范大概率潜在的“{{灰犀牛}}”。' },
+  { id: 'n45', ch: '第14章', tier: '必背', title: '强军目标与军委主席负责制', text: '{{听党指挥}}（灵魂）、{{能打胜仗}}（核心）、{{作风优良}}（保证）。{{军委主席负责制}}是党对军队绝对领导的根本制度和根本实现形式。' },
+  { id: 'n46', ch: '第14章', tier: '必背', title: '强军新三步走与唯一标准', text: '{{2027年}}建军百年奋斗目标；{{2035年}}基本实现国防和军队现代化；{{本世纪中叶}}全面建成世界一流军队。{{战斗力}}是唯一根本标准。' },
+  { id: 'n47', ch: '第15章', tier: '必背', title: '一国两制核心原则', text: '“一国”是前提基础，“两制”从属派生；{{宪法和基本法}}共同构成宪制基础；高度自治权是中央授予的，{{不存在剩余权力}}；坚持{{爱国者治港/治澳}}。' },
+  { id: 'n48', ch: '第15章', tier: '必背', title: '台湾问题底线与政治基础', text: '政治基础：{{一个中国原则和“九二共识”}}；最佳方式：“和平统一、一国两制”；{{决不承诺放弃使用武力}}（仅针对外部干涉和极少数“台独”）。' },
+  { id: 'n49', ch: '第15章', tier: '通读', title: '粤港澳大湾区特征', text: '“一个国家、两种制度、{{三个关税区}}、{{三种货币}}”。2020年实施香港国安法，2021年完善选举制度。' },
+  { id: 'n50', ch: '第16章', tier: '必背', title: '外交总目标与五个世界', text: '总目标：{{推动构建人类命运共同体}}。五个世界：{{持久和平、普遍安全、共同繁荣、开放包容、清洁美丽}}。' },
+  { id: 'n51', ch: '第16章', tier: '必背', title: '全人类共同价值与三大倡议', text: '共同价值：{{和平、发展、公平、正义、民主、自由}}（与西方普世价值本质不同）。三大倡议：{{2021发展、2022安全、2023文明}}。' },
+  { id: 'n52', ch: '第17章', tier: '必背', title: '从严治党定位与总体布局', text: '核心是{{加强党的领导}}，基础在全面，关键在严，要害在治。{{政治建设}}为统领（根本性），思想建设（基础性），{{纪律建设}}是治本之策，作风核心是党同人民群众的关系。' },
+  { id: 'n53', ch: '第17章', tier: '必背', title: '三不腐与两个答案', text: '{{不敢腐}}是前提，{{不能腐}}是关键，{{不想腐}}是根本。跳出历史周期率：第一答案{{让人民来监督政府}}，第二答案{{党的自我革命}}。' },
+  { id: 'n54', ch: '第17章', tier: '理解', title: '四个自我与三大务必', text: '自我净化、自我完善、自我革新、自我提高。“三个务必”：不忘初心牢记使命、谦虚谨慎艰苦奋斗、敢于斗争善于斗争。' }
+];
+
+const FLASHCARDS = [
+  { id: 'c1', ch: '导论', q: '旧提纲写作“八个明确”，2023年教材正确表述是什么？定位是什么？', a: '“十个明确”。定位：主体内容、核心要义、起统摄作用、“四梁八柱”。' },
+  { id: 'c2', ch: '导论', q: '“十四个坚持”和“六个必须坚持”分别是什么定位？', a: '十四个坚持=基本方略；六个必须坚持=世界观和方法论（立场观点方法）。' },
+  { id: 'c3', ch: '导论', q: '“两个结合”分别是谁提出、结合什么？', a: '第一结合（毛泽东）：同中国具体实际结合；第二结合（习近平）：同中华优秀传统文化结合。' },
+  { id: 'c4', ch: '导论', q: '明确概括“两个确立”的是哪次会议？写入党章又是哪次会议？', a: '写入党章：2017年十九大；明确概括“两个确立”：2021年十九届六中全会（第三个历史决议）。' },
+  { id: 'c5', ch: '第1章', q: '社会主要矛盾转化后，“两个没有变”指什么？', a: '社会主义初级阶段的基本国情没有变；世界最大发展中国家的国际地位没有变。' },
+  { id: 'c6', ch: '第1章', q: '“四个自信”中，说到底是要坚定哪个自信？', a: '文化自信（更基础、更广泛、更深厚的自信）。' },
+  { id: 'c7', ch: '第1章', q: '“四个全面”中哪个是战略目标，哪三个是战略举措？', a: '战略目标：全面建设社会主义现代化国家。战略举措：全面深化改革、全面依法治国、全面从严治党。' },
+  { id: 'c8', ch: '第2章', q: '中国式现代化区别于西方现代化的显著标志是什么？', a: '全体人民共同富裕的现代化（绝非同步富裕/平均主义）。' },
+  { id: 'c9', ch: '第2章', q: '2020至2035年与2035至本世纪中叶的目标有何区别？', a: '2035年：基本实现社会主义现代化；本世纪中叶：建成富强民主文明和谐美丽的社会主义现代化强国。' },
+  { id: 'c10', ch: '第3章', q: '判断：中国特色社会主义最本质的特征是以人民为中心。', a: '错！最本质的特征是中国共产党领导（也是制度的最大优势）。' },
+  { id: 'c11', ch: '第3章', q: '党的领导的最高原则是什么？“四力”首位是什么？', a: '最高原则：党中央集中统一领导（与民主集中制一致）。“四力”首位：政治领导力。' },
+  { id: 'c12', ch: '第4章', q: '区分：根本政治立场、生命线和根本工作路线、最大危险？', a: '根本政治立场=人民立场；生命线和根本工作路线=群众路线；执政后最大危险=脱离群众。' },
+  { id: 'c13', ch: '第5章', q: '口诀记“改革、发展、稳定、改善人民生活”四个定位？', a: '改动力、发关键、稳前提、民生结合点。' },
+  { id: 'c14', ch: '第5章', q: '“三个进一步解放”各自定位是什么？', a: '解放思想=思想前提；解放和发展生产力=鲜明特征和首要任务；解放和增强社会活力=内在要求和关键所在。' },
+  { id: 'c15', ch: '第6章', q: '新发展理念中解决“不平衡”和“公平正义”的分别是？', a: '不平衡=协调；公平正义=共享（动力=创新，人与自然=绿色，内外联动=开放）。' },
+  { id: 'c16', ch: '第6章', q: '新发展格局是封闭单循环吗？着力点和最本质特征是？', a: '不是，是开放的国内国际双循环。着力点=实体经济；最本质特征=高水平科技自立自强。' },
+  { id: 'c17', ch: '第6章', q: '新质生产力的核心标志是什么？', a: '全要素生产率大幅提升（且新质生产力本身就是绿色生产力）。' },
+  { id: 'c18', ch: '第7章', q: '区分教育、科技、人才的“根本/关键/基础”与“三第一”？', a: '教育=根本，科技=关键，人才=基础。科技=第一生产力，人才=第一资源，创新=第一动力。' },
+  { id: 'c19', ch: '第8章', q: '【纠偏】全过程人民民主的第四个“统一”是什么？', a: '人民民主和国家意志相统一（2025A卷回忆稿误写为“国家民主”，务必纠正！）。' },
+  { id: 'c20', ch: '第8章', q: '我国根本政治制度和三大基本政治制度分别是？', a: '根本：人大制度。基本：多党合作和政治协商（政协非国家机关）、民族区域自治、基层群众自治。' },
+  { id: 'c21', ch: '第9章', q: '中特法治体系的鲜明特征？公平正义最后一道防线？', a: '鲜明特征=完善的党内法规体系；最后一道防线=公正司法。' },
+  { id: 'c22', ch: '第9章', q: '法治之魂与社会主义法治的基本属性分别是？', a: '法治之魂=党的领导；基本属性=法律面前人人平等。' },
+  { id: 'c23', ch: '第10章', q: '区分“创造性转化”和“创新性发展”？', a: '转化=改造内涵和陈旧表现形式；发展=补充、拓展、完善内涵。' },
+  { id: 'c24', ch: '第10章', q: '中华文明五个突出特性分别是？', a: '连续性、创新性、统一性、包容性、和平性。' },
+  { id: 'c25', ch: '第11章', q: '区分：最大/最基本民生、民生之源、最普惠民生福祉？', a: '最大/最基本民生=就业；民生之源=收入分配；最普惠民生福祉=良好生态环境（第一民生工程=脱贫攻坚）。' },
+  { id: 'c26', ch: '第12章', q: '生态环境问题的根源和治本之策是什么？', a: '归根到底是经济发展方式和生活方式问题；治本之策是绿色低碳发展。' },
+  { id: 'c27', ch: '第13章', q: '总体国家安全观五层定位逐词默写？', a: '人民安全=宗旨；政治安全=根本；经济安全=基础；军科文社安全=保障；促进国际安全=依托。' },
+  { id: 'c28', ch: '第14章', q: '强军目标三词定位？军队建设唯一根本标准？', a: '听党指挥=灵魂，能打胜仗=核心，作风优良=保证；唯一根本标准=战斗力。' },
+  { id: 'c29', ch: '第15章', q: '港澳宪制基础是什么？存在“剩余权力”吗？', a: '宪法和基本法共同构成宪制基础；高度自治权源自中央授予，不存在“剩余权力”。' },
+  { id: 'c30', ch: '第16章', q: '三大全球倡议按时间先后顺序排列？', a: '全球发展倡议（2021.9）→全球安全倡议（2022.4）→全球文明倡议（2023.3）。' },
+  { id: 'c31', ch: '第17章', q: '党建布局：政治建设、思想建设、纪律建设各自定位？', a: '政治建设=统领/根本性建设；思想建设=基础性建设；纪律建设=治本之策。' },
+  { id: 'c32', ch: '第17章', q: '“不敢腐、不能腐、不想腐”三者关系与“两个答案”？', a: '不敢=前提，不能=关键，不想=根本。第一答案=人民监督政府；第二答案=党的自我革命。' }
+];
+
+const EXAMS = {
+  A: {
+    title: '全真模拟卷A',
+    mcq: [
+      { id: 'A_m1', ch: '导论', tier: '必背', q: '在习近平新时代中国特色社会主义思想的科学体系中，集中体现最核心的理论观点、起统摄作用，被喻为支撑整个思想体系“四梁八柱”的是（ ）。', opts: ['“十个明确”', '“十四个坚持”', '“十三个方面成就”', '“六个必须坚持”'], ans: 0, exp: '“十个明确”是主体内容、四梁八柱，起统摄作用（2023年教材已由旧版八个明确更新为十个明确）。' },
+      { id: 'A_m2', ch: '第1章', tier: '必背', q: '关于我国新时代社会主要矛盾转化的判断，下列理解正确的是（ ）。', opts: ['我国已不再处于社会主义初级阶段', '我国已不再是世界上最大的发展中国家', '我国基本国情和国际地位“两个没有变”', '我国中心任务已从经济建设转向生态建设'], ans: 2, exp: '主要矛盾转化没有改变基本国情（仍处初级阶段）和国际地位（最大发展中国家），即“两个没有变”。' },
+      { id: 'A_m3', ch: '第1章', tier: '必背', q: '“四个自信”构成有机整体，坚定道路自信、理论自信、制度自信，说到底是要坚定（ ）。', opts: ['道路自信', '理论自信', '制度自信', '文化自信'], ans: 3, exp: '文化自信是更基础、更广泛、更深厚的自信，说到底是要坚定文化自信。' },
+      { id: 'A_m4', ch: '第2章', tier: '必背', q: '“两步走”战略安排中，从2020年到2035年的奋斗目标是（ ）。', opts: ['全面建成小康社会', '基本实现社会主义现代化', '全面建成社会主义现代化强国', '实现中华民族伟大复兴最终目标'], ans: 1, exp: '2020至2035年基本实现社会主义现代化；2035至本世纪中叶建成社会主义现代化强国。' },
+      { id: 'A_m5', ch: '第2章', tier: '必背', q: '下列选项中，属于中国式现代化区别于西方现代化的显著标志的是（ ）。', opts: ['人口规模巨大', '物质文明和精神文明相协调', '全体人民共同富裕', '走和平发展道路'], ans: 2, exp: '全体人民共同富裕的现代化是区别于西方现代化的显著标志。' },
+      { id: 'A_m6', ch: '第4章', tier: '必背', q: '扎实推进共同富裕必须坚持的四条原则不包括（ ）。', opts: ['鼓励勤劳创新致富', '坚持基本经济制度', '尽力而为、量力而行', '一步到位、同步富裕'], ans: 3, exp: '四原则是勤劳创新致富、坚持基本经济制度、尽力而为量力而行、循序渐进，而非同步富裕。' },
+      { id: 'A_m7', ch: '第5章', tier: '必背', q: '全面深化改革中，分别对应“动力”“关键”“前提”的是（ ）。', opts: ['改革、发展、稳定', '发展、改革、稳定', '改革、稳定、发展', '稳定、发展、改革'], ans: 0, exp: '口诀：改动力、发关键、稳前提、改善人民生活是结合点。' },
+      { id: 'A_m8', ch: '第6章', tier: '必背', q: '新发展理念中，作为持续健康发展的内在要求、重点解决发展不平衡问题的是（ ）。', opts: ['创新', '协调', '绿色', '共享'], ans: 1, exp: '协调发展是内在要求，解决不平衡问题；共享解决公平正义问题。' },
+      { id: 'A_m9', ch: '第7章', tier: '必背', q: '党的二十大指出，教育、科技、人才是全面建设社会主义现代化国家的（ ）。', opts: ['首要任务和鲜明主题', '政治保证和根本前提', '基础性、战略性支撑', '最终目的和检验标准'], ans: 2, exp: '教育、科技、人才是基础性、战略性支撑；高质量发展是首要任务。' },
+      { id: 'A_m10', ch: '第8章', tier: '必背', q: '全过程人民民主实现了四个“相统一”，完全符合教材原文的是（ ）。', opts: ['过程民主和成果民主、程序民主和实质民主、直接民主和间接民主、人民民主和国家意志', '过程民主和成果民主、程序民主和实质民主、直接民主和间接民主、人民民主和国家民主', '选举民主和协商民主、形式民主和结果民主、直接民主和间接民主、人民民主和国家意志', '过程民主和结果民主、程序民主和实质民主、直接民主和代表民主、党内民主和国家意志'], ans: 0, exp: '教材原文为“人民民主和国家意志相统一”，警惕回忆稿误记为“国家民主”。' },
+      { id: 'A_m11', ch: '第9章', tier: '必背', q: '中国特色社会主义法治体系五大子体系中，属于其鲜明特征的是（ ）。', opts: ['完备的法律规范体系', '高效的法治实施体系', '严密的法治监督体系', '完善的党内法规体系'], ans: 3, exp: '完善的党内法规体系是中国特色社会主义法治体系的鲜明特征。' },
+      { id: 'A_m12', ch: '第10章', tier: '必背', q: '党的十九届四中全会明确确立的意识形态领域根本制度是（ ）。', opts: ['社会主义核心价值观教育制度', '坚持马克思主义在意识形态领域指导地位的根本制度', '中华优秀传统文化保护传承制度', '互联网内容综合治理制度'], ans: 1, exp: '十九届四中全会确立了坚持马克思主义在意识形态领域指导地位的根本制度。' },
+      { id: 'A_m13', ch: '第11章', tier: '必背', q: '下列关于民生各项定位的说法，正确的是（ ）。', opts: ['就业是民生之源', '收入分配是最大的民生工程', '良好生态环境是最普惠的民生福祉', '脱贫攻坚是人民幸福安康的最基本要求'], ans: 2, exp: '就业=最大/最基本民生，收入分配=民生之源，良好生态环境=最普惠民生福祉，平安=基本要求。' },
+      { id: 'A_m14', ch: '第13章', tier: '必背', q: '总体国家安全观五层定位中，“政治安全”和“经济安全”分别对应（ ）。', opts: ['宗旨和根本', '根本和基础', '基础和保障', '根本和依托'], ans: 1, exp: '人民安全=宗旨，政治安全=根本，经济安全=基础，军科文社=保障，国际安全=依托。' },
+      { id: 'A_m15', ch: '第15章', tier: '必背', q: '实现两岸关系和平发展的政治基础是（ ）。', opts: ['维持现状、互不干涉', '一个中国原则和“九二共识”', '实行联邦制联合治理', '承诺永远放弃使用武力'], ans: 1, exp: '一个中国原则和“九二共识”是两岸关系和平发展的政治基础。' }
+    ],
+    tf: [
+      { id: 'A_t1', ch: '导论', tier: '必背', q: '毛泽东同志在社会主义革命和建设时期明确提出了“两个结合”重要论断。', ans: false, exp: '错。毛泽东提出的是“第一个结合”；“第二个结合”是习近平总书记明确提出的。' },
+      { id: 'A_t2', ch: '第3章', tier: '必背', q: '坚持中国共产党领导，是中国特色社会主义最本质的特征，是中国特色社会主义制度的最大优势。', ans: true, exp: '对。教材核心原话。' },
+      { id: 'A_t3', ch: '第1章', tier: '理解', q: '社会主要矛盾转化意味着人民群众的物质文化需要已经全部得到彻底满足。', ans: false, exp: '错。只是进入更高层次和更广范围，发展不平衡不充分依然存在。' },
+      { id: 'A_t4', ch: '第6章', tier: '必背', q: '加快构建新发展格局，实质上是转向封闭的国内单循环。', ans: false, exp: '错。是开放的国内国际双循环。' },
+      { id: 'A_t5', ch: '第9章', tier: '必背', q: '公正司法是维护社会公平正义的最后一道防线。', ans: true, exp: '对。科学立法前提、严格执法关键、公正司法最后防线、全民守法基础。' },
+      { id: 'A_t6', ch: '第9章', tier: '必背', q: '法治国家是目标，法治政府是重点任务和主体工程，法治社会是基础。', ans: true, exp: '对。表述完全准确。' },
+      { id: 'A_t7', ch: '第12章', tier: '必背', q: '解决生态环境问题的治本之策是全面停止工业化开发。', ans: false, exp: '错。治本之策是绿色低碳发展。' },
+      { id: 'A_t8', ch: '第14章', tier: '必背', q: '军委主席负责制是党对人民军队绝对领导的根本制度和根本实现形式。', ans: true, exp: '对。表述准确。' },
+      { id: 'A_t9', ch: '第15章', tier: '必背', q: '港澳特别行政区的高度自治权是固有的，中央与特区之间存在“剩余权力”。', ans: false, exp: '错。高度自治权源自中央授予，不存在“剩余权力”。' },
+      { id: 'A_t10', ch: '第17章', tier: '必背', q: '纪律建设是全面从严治党的治本之策，作风问题的核心是党同人民群众的关系问题。', ans: true, exp: '对。两句均为教材原话。' }
+    ],
+    essays: [
+      {
+        id: 'A_e1',
+        title: '论述题1（第3章｜25分）：为什么说中国共产党领导是中国特色社会主义最本质的特征、是中国特色社会主义制度的最大优势？结合实际论述新时代应如何坚持和加强党的全面领导。',
+        rubric: [
+          { label: '总起定调：点明党是中国最大国情、决定中特前途命运', pts: 2 },
+          { label: '历史与本质：历史和人民选择；决定发展方向和根本属性', pts: 5 },
+          { label: '制度最大优势：区别于理论/自身优势，集中力量办大事、战略连续性（中外对比）', pts: 6 },
+          { label: '全面系统整体与最高原则：党中央集中统一领导、“两个维护”、与民主集中制一致', pts: 5 },
+          { label: '制度体系与“四力”：根本领导制度六大支柱、政治领导力摆第一位', pts: 5 },
+          { label: '升华收尾：结合中国式现代化与青年担当，语言饱满连贯', pts: 2 }
+        ],
+        sample: '办好中国的事情，关键在党。中国共产党领导是中国最大的国情，是党和国家的根本所在、命脉所在。\n第一，从历史与理论逻辑看，中国共产党领导决定了中国特色社会主义的根本属性和发展方向。历史和人民选择了中国共产党；党的初心使命、科学理论和人民立场决定了我们能够确保现代化建设不偏离社会主义方向。\n第二，从制度比较逻辑看，中国共产党领导是制度的最大优势（区别于理论优势、自身优势）。它既赋予发展规划跨周期战略定力、避免政党轮替内耗，又能集中力量办大事（如脱贫攻坚、重大科技攻关）。\n第三，坚持和加强党的全面领导，必须做到全面、系统、整体落实，牢牢把握“党中央集中统一领导”这一最高原则（与民主集中制完全一致），增强“四个意识”、做到“两个维护”。\n第四，必须完善党的领导制度这一我国根本领导制度（六大支柱），并全面提升政治领导力（第一位）、思想引领力、群众组织力、社会号召力。\n总之，坚持党的全面领导是中国式现代化行稳致远的定海神针，青年学生应坚定“四个认同”，将个人理想融入党和国家事业大局。'
+      },
+      {
+        id: 'A_e2',
+        title: '论述题2（第17章｜25分）：结合跳出历史周期率的“两个答案”和一体推进“不敢腐、不能腐、不想腐”，论述新时代为什么必须深入推进全面从严治党，以及如何以伟大自我革命引领伟大社会革命。',
+        rubric: [
+          { label: '总起定调：全面从严治党是走好新赶考之路的必由之路', pts: 2 },
+          { label: '为什么：四大考验、四大危险长期存在；腐败是最大威胁；核心/基础/关键/要害', pts: 5 },
+          { label: '两个答案：第一答案（人民监督政府，外）与第二答案（自我革命，内）及四个自我', pts: 6 },
+          { label: '布局与三不腐：政治建设统领、思想基础、纪律治本；不敢前提/不能关键/不想根本', pts: 6 },
+          { label: '两大革命关系：以伟大自我革命引领伟大社会革命、相互促进', pts: 4 },
+          { label: '升华收尾：结合“三个务必”与青年修身自律', pts: 2 }
+        ],
+        sample: '治国必先治党，党兴才能国强。全面从严治党是党永葆生机活力、走好新的赶考之路的必由之路。\n第一，深入推进全面从严治党是由“四大考验”“四大危险”长期存在决定的。腐败是最大毒瘤，反腐败是最大威胁。必须把握“核心是加强党的领导，基础在全面，关键在严，要害在治”，健全全涵盖、全覆盖、全链条、全贯通体系。\n第二，跳出历史周期率的“两个答案”内外贯通。第一个答案是毛泽东在延安窑洞提出的“让人民来监督政府”（外部监督）；第二个答案是新时代给出的“党的自我革命”（内在自觉）。依靠自我净化、自我完善、自我革新、自我提高，党才能永葆先进性。\n第三，必须以党的政治建设为统领（根本性建设），抓好思想建设（基础性）和纪律建设（治本之策），一体推进“三不腐”：不敢腐是前提（惩治震慑），不能腐是关键（制度笼子），不想腐是根本（思想自觉），同向综合发力。\n第四，伟大自我革命与伟大社会革命辩证统一：打铁必须自身硬，以伟大自我革命为伟大社会革命提供政治保证，又在推进中国式现代化社会革命中检验党建成果。\n迈上新征程，要牢记“三个务必”，青年大学生亦应锤炼纪律意识和务实品格。'
+      }
+    ]
+  },
+  B: {
+    title: '全真模拟卷B',
+    mcq: [
+      { id: 'B_m1', ch: '导论', tier: '必背', q: '在“六个必须坚持”中，体现事物发展“变与不变、继承与发展”辩证关系、作为鲜明理论品格的是（ ）。', opts: ['坚持人民至上', '坚持自信自立', '坚持守正创新', '坚持问题导向'], ans: 2, exp: '守正创新是鲜明理论品格，体现变与不变、继承与发展的辩证统一。' },
+      { id: 'B_m2', ch: '第1章', tier: '必背', q: '在“四个全面”战略布局中，作为战略目标、居于引领地位的是（ ）。', opts: ['全面建设社会主义现代化国家', '全面深化改革', '全面依法治国', '全面从严治党'], ans: 0, exp: '全面建设社会主义现代化国家是战略目标，其余三项是战略举措。' },
+      { id: 'B_m3', ch: '第3章', tier: '必背', q: '在提高党的执政能力和领导水平的“四力”中，摆在第一位的能力是（ ）。', opts: ['思想引领力', '政治领导力', '群众组织力', '社会号召力'], ans: 1, exp: '政治领导力是第一位的能力。' },
+      { id: 'B_m4', ch: '第4章', tier: '必背', q: '中国共产党的根本政治立场和党的生命线、根本工作路线分别是（ ）。', opts: ['人民立场；群众路线', '群众路线；人民立场', '实事求是；群众路线', '独立自主；统一战线'], ans: 0, exp: '立场=人民立场；路线=群众路线。' },
+      { id: 'B_m5', ch: '第5章', tier: '必背', q: '“三个进一步解放”中，作为思想前提和作为内在要求与关键所在的分别是（ ）。', opts: ['解放思想；解放和发展社会生产力', '解放和发展社会生产力；解放和增强社会活力', '解放思想；解放和增强社会活力', '解放和增强社会活力；解放思想'], ans: 2, exp: '解放思想=思想前提；解放发展生产力=首要任务；解放增强社会活力=内在要求和关键所在。' },
+      { id: 'B_m6', ch: '第6章', tier: '必背', q: '新质生产力的核心标志是（ ）。', opts: ['资本要素投入持续翻倍', '全要素生产率大幅提升', '传统重化工业规模扩张', '劳动力数量迅速增加'], ans: 1, exp: '新质生产力以全要素生产率大幅提升为核心标志，本身就是绿色生产力。' },
+      { id: 'B_m7', ch: '第6章', tier: '必背', q: '发展经济的着力点和构建新发展格局最本质的特征分别是（ ）。', opts: ['虚拟经济；扩大资源出口', '实体经济；高水平的科技自立自强', '房地产市场；全面取消关税', '实体经济；实现完全自给自足'], ans: 1, exp: '着力点=实体经济；最本质特征=高水平的科技自立自强。' },
+      { id: 'B_m8', ch: '第8章', tier: '必背', q: '在我国政治制度体系中，属于我国根本政治制度的是（ ）。', opts: ['中国共产党领导的多党合作和政治协商制度', '民族区域自治制度', '人民代表大会制度', '基层群众自治制度'], ans: 2, exp: '人大制度是根本政治制度，其余三项是三大基本政治制度。' },
+      { id: 'B_m9', ch: '第8章', tier: '理解', q: '关于统一战线与民族工作的说法，正确的是（ ）。', opts: ['爱国统一战线的最鲜明特征是无党派主导', '民族团结是我国各族人民的生命线', '人民政协是我国最高国家权力机关', '爱国统一战线的关键是消除一切差异'], ans: 1, exp: '民族团结是生命线；统一战线最鲜明特征是党的领导，关键是求同存异；政协不是国家机关。' },
+      { id: 'B_m10', ch: '第9章', tier: '必背', q: '中特法治道路五大原则中，“法治之魂”和“基本属性”分别是（ ）。', opts: ['坚持中国共产党的领导；坚持法律面前人人平等', '坚持以人民为中心；坚持依法治国和以德治国相结合', '坚持法律面前人人平等；坚持从中国实际出发', '坚持依法治国和以德治国相结合；坚持中国共产党的领导'], ans: 0, exp: '法治之魂=党的领导；基本属性=法律面前人人平等。' },
+      { id: 'B_m11', ch: '第10章', tier: '必背', q: '下列选项中不属于伟大建党精神（32字）内容的是（ ）。', opts: ['坚持真理、坚守理想', '践行初心、担当使命', '不怕牺牲、英勇斗争', '谦虚谨慎、戒骄戒躁'], ans: 3, exp: '最后8字是“对党忠诚、不负人民”。D项属“两个务必”。' },
+      { id: 'B_m12', ch: '第11章', tier: '必背', q: '建设社会治理共同体中，“共建、共治、共享”的定位分别是（ ）。', opts: ['共建是目标，共治是基础，共享是关键', '共建是基础，共治是关键，共享是目标', '共建是关键，共治是目标，共享是基础', '共建是前提，共治是核心，共享是手段'], ans: 1, exp: '共建是基础，共治是关键，共享是目标。' },
+      { id: 'B_m13', ch: '第12章', tier: '理解', q: '下列选项中，完整对应国土空间开发“三条控制线”的是（ ）。', opts: ['生态保护红线、永久基本农田、城镇开发边界', '森林覆盖率红线、湿地保护边界、工业园区边界', '生态保护红线、粮食进出口底线、碳排放上限', '永久基本农田、耕地休耕线、能源消费上限'], ans: 0, exp: '三条控制线为生态保护红线、永久基本农田、城镇开发边界。' },
+      { id: 'B_m14', ch: '第14章', tier: '必背', q: '新时代国防和军队现代化新“三步走”中，到2027年的目标是（ ）。', opts: ['基本实现国防和军队现代化', '全面建成世界一流军队', '实现建军一百年奋斗目标', '全面实现武器装备信息化'], ans: 2, exp: '2027年建军百年目标，2035年基本实现现代化，本世纪中叶世界一流军队。' },
+      { id: 'B_m15', ch: '第16章', tier: '必背', q: '“三大全球倡议”按提出时间先后顺序排列正确的是（ ）。', opts: ['全球安全倡议、全球发展倡议、全球文明倡议', '全球发展倡议、全球安全倡议、全球文明倡议', '全球文明倡议、全球发展倡议、全球安全倡议', '全球发展倡议、全球文明倡议、全球安全倡议'], ans: 1, exp: '2021发展、2022安全、2023文明（记“发—安—文”）。' }
+    ],
+    tf: [
+      { id: 'B_t1', ch: '导论', tier: '理解', q: '党的十九大审议通过第三个历史决议，并明确概括了“两个确立”。', ans: false, exp: '错。是2021年十九届六中全会。' },
+      { id: 'B_t2', ch: '第1章', tier: '理解', q: '改革开放前后两个历史时期，既不能用后一个否定前一个，也不能用前一个否定后一个。', ans: true, exp: '对。“两个不能否定”是教材标准表述。' },
+      { id: 'B_t3', ch: '第4章', tier: '理解', q: '坚持以人民为中心的发展思想体现了人民群众是历史创造者的唯物史观原理。', ans: true, exp: '对。' },
+      { id: 'B_t4', ch: '第6章', tier: '理解', q: '发挥市场决定性作用就是要彻底弱化甚至取消政府调控与监管。', ans: false, exp: '错。要推动有效市场和有为政府更好结合。' },
+      { id: 'B_t5', ch: '第8章', tier: '必背', q: '我国发展社会主义民主政治可以搬来政治制度上的“飞来峰”。', ans: false, exp: '错。教材明确指出不能搬来政治制度上的“飞来峰”。' },
+      { id: 'B_t6', ch: '第10章', tier: '必背', q: '中华文明“连续性”决定必走自己路，“和平性”决定始终是世界和平建设者。', ans: true, exp: '对。' },
+      { id: 'B_t7', ch: '第12章', tier: '必背', q: '“绿水青山就是金山银山”表明保护生态环境就是保护生产力。', ans: true, exp: '对。' },
+      { id: 'B_t8', ch: '第13章', tier: '必背', q: '总体国家安全观要求“五个统筹”，包含外部与内部、传统与非传统、维护与塑造等。', ans: true, exp: '对。' },
+      { id: 'B_t9', ch: '第15章', tier: '理解', q: '粤港澳大湾区具有“一个国家、两种制度、三个关税区、三种货币”特征，宪法和基本法共同构成宪制基础。', ans: true, exp: '对。' },
+      { id: 'B_t10', ch: '第16章', tier: '必背', q: '全人类共同价值与西方所谓“普世价值”在核心内涵和实践逻辑上完全一致。', ans: false, exp: '错。二者存在本质区别，前者尊重多样性、反对霸权强加。' }
+    ],
+    essays: [
+      {
+        id: 'B_e1',
+        title: '论述题1（第6章+第2章｜25分）：结合新发展理念与新质生产力的核心要义，论述新时代为什么要把高质量发展作为全面建设社会主义现代化国家的首要任务，以及如何加快构建新发展格局、推动经济实现质的有效提升和量的合理增长。',
+        rubric: [
+          { label: '总起定调：高质量发展是首要任务和鲜明主题', pts: 2 },
+          { label: '为什么：从“有没有”转向“好不好”，主要矛盾转化与两步走要求', pts: 5 },
+          { label: '新发展理念：创新/协调/绿色/开放/共享及对应解决的问题', pts: 5 },
+          { label: '新质生产力：创新主导、高科技高效能高质量、全要素生产率大幅提升、绿色生产力', pts: 6 },
+          { label: '新发展格局：开放双循环（非封闭）、全国统一大市场、实体经济、科技自立自强、两个毫不动摇', pts: 5 },
+          { label: '升华收尾：筑牢中国式现代化物质技术基础与青年创新担当', pts: 2 }
+        ],
+        sample: '高质量发展是全面建设社会主义现代化国家的首要任务，是新时代经济社会发展的鲜明主题。\n第一，把高质量发展作为首要任务，源于发展阶段已从“有没有”转向“好不好”，也是解决社会主要矛盾和实现两步走强国目标的必然要求。\n第二，完整、准确、全面贯彻新发展理念是行动指南：创新（第一动力，动力问题）、协调（内在要求，不平衡）、绿色（必要条件，人与自然）、开放（必由之路，内外联动）、共享（本质要求，公平正义）。\n第三，加快发展新质生产力是内在要求和重要着力点。其特点是创新，关键在质优，具有高科技、高效能、高质量特征，以全要素生产率大幅提升为核心标志，本身就是绿色生产力；需要教育、科技、人才基础性战略性支撑。\n第四，加快构建以国内大循环为主体、国内国际双循环相互促进的新发展格局。它是开放的双循环而非封闭单循环，是全国统一大市场而非地方小循环。着力点放在实体经济上，最本质特征是高水平科技自立自强，同时坚持“两个毫不动摇”和有效市场与有为政府更好结合。\n总之，青年应投身创新与实体经济实践，为高质量发展和中国式现代化贡献力量。'
+      },
+      {
+        id: 'B_e2',
+        title: '论述题2（第13章+第16章｜25分）：面对世界百年未有之大变局，论述坚持总体国家安全观、统筹发展和安全与推动构建人类命运共同体之间的辩证联系，并阐释全人类共同价值与“三大全球倡议”的时代意义。',
+        rubric: [
+          { label: '总起定调：百年变局“四个赤字”交织，国家安全根基与外交总目标相通', pts: 2 },
+          { label: '总体国家安全观：五层定位、“五个统筹”、一体之两翼驱动之双轮、黑天鹅与灰犀牛', pts: 6 },
+          { label: '内外辩证联系：自身安全与共同安全相统一，互为底气与外部保障', pts: 6 },
+          { label: '全人类共同价值：和平发展公平正义民主自由，对比西方“普世价值”本质区别', pts: 5 },
+          { label: '三大倡议与实践：发展（2021）/安全（2022）/文明（2023）、五个世界、一带一路', pts: 4 },
+          { label: '升华收尾：走和平发展道路，呼应青年胸怀天下格局', pts: 2 }
+        ],
+        sample: '当今世界百年变局加速演进，和平、发展、安全、治理“四个赤字”交织。坚持总体国家安全观、统筹发展和安全，与推动构建人类命运共同体是内政与外交相互贯通的有机整体。\n第一，总体国家安全观构筑国内安全屏障：人民安全为宗旨、政治安全为根本、经济安全为基础、军科文社安全为保障、国际安全为依托；政治安全摆首位；发展和安全是一体之两翼、驱动之双轮；警惕“黑天鹅”、防范“灰犀牛”，落实“五个统筹”。\n第二，统筹自身安全和共同安全辩证统一。国内高质量发展与高水平安全是外交底气；构建相互尊重、公平正义、合作共赢的新型国际关系与“五个世界”，则为自身安全营造稳定和平的外部环境。\n第三，全人类共同价值（和平、发展、公平、正义、民主、自由）与西方“普世价值”本质不同，前者尊重文明多样性，反对霸权强加与双重标准。\n第四，三大全球倡议——全球发展倡议（2021）、全球安全倡议（2022）、全球文明倡议（2023）以及高质量共建“一带一路”硬/软/心联通，是将命运共同体理念转化为行动的中国方案。\n总之，维护自身安全与促进人类进步高度统一，青年既要增强国家安全意识，也要胸怀天下。'
+      }
+    ]
+  }
+};
+
+const ESSAYS_GUIDE = [
+  { id: 'e1', ch: '导论+第10章', title: '母题1：“两个结合”（尤其是“第二个结合”）的内在逻辑与时代价值', signal: '“结合”“又一次思想解放”“魂脉与根脉”', points: ['“两个结合”是推进马克思主义中国化时代化的根本途径', '“第二个结合”具有深刻历史必然性与高度契合性', '“第二个结合”是又一次的思想解放，开辟理论与制度创新空间'], detail: '第一结合解决实践适应问题，第二结合解决魂脉（马克思主义）与根脉（中华优秀传统文化）融通问题。前提是彼此契合（民为邦本、天下为公等）；结果是互相成就；造就新的文化生命体，巩固中华文化主体性。', end: '青年要既学深悟透创新理论，又自觉传承中华优秀传统文化。' },
+  { id: 'e2', ch: '第2章+第6章', title: '母题2：中国式现代化、高质量发展与新质生产力的内在统一', signal: '“高质量发展”“新质生产力”“首要任务”', points: ['高质量发展是全面建设社会主义现代化国家的首要任务', '新发展理念是高质量发展的行动指南', '新质生产力是推动高质量发展的内在要求和重要着力点', '加快构建新发展格局是把握主动权的战略选择'], detail: '经济从“有没有”转向“好不好”；五理念分别解决动力、不平衡、人与自然、内外联动、公平正义；新质生产力以全要素生产率大幅提升为核心标志，本身就是绿色生产力；新发展格局是开放双循环、着力点在实体经济。', end: '把发展质量摆在突出位置，筑牢强国建设物质技术基础。' },
+  { id: 'e3', ch: '第3章', title: '母题3：坚持和加强党的全面领导', signal: '“最本质特征”“最大优势”“最高原则”', points: ['党的领导是历史和人民的选择，是最本质特征和制度最大优势', '党的领导是全面的、系统的、整体的', '党中央集中统一领导是最高原则', '健全党的领导制度体系并全面提升“四力”'], detail: '对比西方政党轮替内耗，说明党的领导带来战略定力与集中力量办大事优势；集中统一领导与民主集中制完全一致；根本领导制度六支柱；政治领导力摆在第一位。', end: '坚持党的全面领导，确保中国式现代化行稳致远。' },
+  { id: 'e4', ch: '第4章+第11章', title: '母题4：坚持以人民为中心与扎实推进共同富裕', signal: '“江山就是人民”“共同富裕”“民生”', points: ['以人民为中心体现马克思主义本质属性和党根本政治立场', '共同富裕是中特本质要求和中国式现代化重要特征', '推进共同富裕必须坚持四原则，防止平均主义', '在高质量发展和改善民生中夯实共同富裕基础'], detail: '人民是阅卷人；最大政治优势是密切联系群众；共同富裕四原则（勤劳创新致富、坚持基本经济制度、尽力而为量力而行、循序渐进）；三次分配协同与橄榄型结构；就业是最大民生。', end: '在不断解决急难愁盼中书写中国式现代化温暖底色。' },
+  { id: 'e5', ch: '第5章', title: '母题5：全面深化改革开放的科学方法论', signal: '“关键一招”“治理体系和治理能力现代化”', points: ['全面深化改革开放是推进中国式现代化的根本动力', '坚守正确方向，锚定“两个完善发展与现代化”总目标', '坚持五大科学方法论统筹推进改革', '以高水平对外开放促进深层次改革'], detail: '十一届三中开启、十八届三中系统集成；三个进一步解放（思想前提、生产力首要任务、活力关键所在）；五大方法论含改革动力/发展关键/稳定前提/民生结合点、顶层设计与摸着石头过河、重大改革于法有据。', end: '不断将制度优势转化为国家治理效能。' },
+  { id: 'e6', ch: '第8章', title: '母题6：全过程人民民主为何最广泛、最真实、最管用', signal: '“全过程人民民主”“四个统一”“飞来峰”', points: ['全过程人民民主是社会主义民主政治的本质属性', '“最广泛”体现在全覆盖主体与全链条参与', '“最真实”体现在制度保障与“四个统一”', '“最管用”体现在集中力量办大事与高效治理'], detail: '不能搬来政治制度“飞来峰”；四个统一（过程与成果、程序与实质、直接与间接、人民民主与国家意志）；全链条（选举/协商/决策/管理/监督）；对比西方投票式民主；人大根本制度与协商民主独特优势。', end: '不断发展全过程人民民主，凝聚最广泛人民智慧。' },
+  { id: 'e7', ch: '第10章', title: '母题7：中华文明五个突出特性与建设文化强国', signal: '“文化自信”“五个突出特性”“意识形态”', points: ['文化自信是更基础、更广泛、更深厚的自信', '中华文明五个突出特性决定中国道路与精神品格', '牢牢掌握意识形态工作领导权', '在“双创”与交流互鉴中建设文化强国'], detail: '三来源（优秀传统文化/革命与先进文化/中特实践）；连续性/创新性/统一性/包容性/和平性五句“从根本上决定”；马克思主义指导地位根本制度与互联网主阵地；转化重改造、发展重补充拓展完善。', end: '担负新文化使命，建设中华民族现代文明。' },
+  { id: 'e8', ch: '第13章', title: '母题8：总体国家安全观与统筹发展和安全', signal: '“大安全”“五个统筹”“黑天鹅/灰犀牛”', points: ['国家安全是民族复兴根基，社会稳定是国家强盛前提', '总体国家安全观关键在“总体”，构建大安全格局', '发展和安全是一体之两翼、驱动之双轮', '落实“五个统筹”推进国家安全体系和能力现代化'], detail: '五层定位（人民宗旨、政治根本且首位、经济基础、军科文社保障、国际依托）；发展是总钥匙，安全是前提底线；警惕黑天鹅、防范灰犀牛；4月15日全民国家安全教育日。', end: '牢牢守住不发生系统性风险底线，确保复兴进程不被打断。' },
+  { id: 'e9', ch: '第15章', title: '母题9：“一国两制”核心原则与台湾问题总体方略', signal: '“一国两制”“爱国者治港”“九二共识”', points: ['坚守“一国”前提基础，“两制”从属派生', '中央全面管治权与特区高度自治权相统一', '贯彻新时代党解决台湾问题的总体方略', '坚持“和平统一、一国两制”同时保留必要手段'], detail: '宪法和基本法共同构成宪制基础；无“剩余权力”；落实香港国安法与爱国者治港；一个中国原则和“九二共识”是政治基础；决不承诺放弃使用武力仅针对外部干涉和极少数“台独”。', end: '祖国完全统一是历史大势，任何势力无法阻挡。' },
+  { id: 'e10', ch: '第16章', title: '母题10：人类命运共同体、全人类共同价值与三大全球倡议', signal: '“百年变局”“五个世界”“普世价值”', points: ['面对“四个赤字”需要超越零和博弈的新理念', '人类命运共同体是外交总目标，绘就“五个世界”蓝图', '全人类共同价值与西方“普世价值”本质不同', '三大全球倡议与“一带一路”提供行动方案'], detail: '和平/发展/安全/治理四个赤字；新型国际关系（相互尊重/公平正义/合作共赢，对话不对抗结伴不结盟）；共同价值（和平发展公平正义民主自由）；2021发展/2022安全/2023文明倡议与硬软心联通。', end: '中国始终站在历史正确一边，为世界注入稳定性。' },
+  { id: 'e11', ch: '第17章', title: '母题11：全面从严治党与伟大自我革命引领伟大社会革命', signal: '“两个答案”“三不腐”“政治建设统领”', points: ['应对“四大考验”“四大危险”必须全面从严治党', '跳出历史周期率“两个答案”内外贯通', '以政治建设为统领并一体推进“三不腐”', '伟大自我革命与伟大社会革命辩证统一'], detail: '核心是加强党的领导，基础全面，关键严，要害治；第一答案人民监督政府，第二答案党的自我革命；政治建设统领、思想建设基础、纪律建设治本；不敢前提/不能关键/不想根本；四个自我与三个务必。', end: '把党建设得更加坚强有力，始终成为坚强领导核心。' }
+];
+
+const DEFAULT_STATE = {
+  planDone: {},
+  masteredNotes: {},
+  masteredCards: {},
+  wrongIds: [],
+  answers: { A: {}, B: {} },
+  submitted: { A: false, B: false },
+  essayNotes: {},
+  essayRubric: {},
+  masteredEssays: {}
+};
+
+let state = loadState();
+let currentTab = 'dashboard';
+let currentTier = '全部';
+let currentPaper = 'A';
+let clozeMode = false;
+let revealedClozes = new Set();
+let cardDeck = FLASHCARDS.map(c => c.id);
+let cardIdx = 0;
+let cardFlipped = false;
+let essayOpenMap = {};
+let timerSec = 25 * 60;
+let timerInitial = 25 * 60;
+let timerHandle = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    const parsed = JSON.parse(raw);
+    return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+  } catch (e) {
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateHeaderStats();
+}
+
+function updateHeaderStats() {
+  let totalTasks = 0, doneTasks = 0, hoursDone = 0;
+  PLAN_MODULES.forEach(m => {
+    totalTasks += m.items.length;
+    let mDone = 0;
+    m.items.forEach((_, idx) => {
+      if (state.planDone[m.id + '_' + idx]) { doneTasks++; mDone++; }
+    });
+    hoursDone += (mDone / m.items.length) * m.hours;
+  });
+  const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+  document.getElementById('stat-hours').textContent = `${hoursDone.toFixed(1)} / 10h`;
+  document.getElementById('dash-pct').textContent = `完成度 ${pct}%（${doneTasks}/${totalTasks}）`;
+  document.getElementById('dash-bar').style.width = pct + '%';
+
+  const masteredN = NOTES_DATA.filter(n => state.masteredNotes[n.id]).length;
+  document.getElementById('stat-mastered').textContent = `${masteredN} / ${NOTES_DATA.length}`;
+  document.getElementById('stat-wrong').textContent = `${state.wrongIds.length} 题`;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('tab-active', b.dataset.tab === tab);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => {
+    p.classList.toggle('hidden', p.id !== 'panel-' + tab);
+  });
+  if (tab === 'notes') renderNotes();
+  if (tab === 'cards') renderCard();
+  if (tab === 'exam') renderExam();
+  if (tab === 'essays') renderEssays();
+}
+
+function renderDashboard() {
+  const host = document.getElementById('plan-list');
+  host.innerHTML = PLAN_MODULES.map(m => {
+    const doneCount = m.items.filter((_, idx) => state.planDone[m.id + '_' + idx]).length;
+    const isAll = doneCount === m.items.length;
+    return `
+      <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="font-semibold text-sm">${escapeHtml(m.title)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(m.desc)}</div>
+          </div>
+          <span class="shrink-0 text-xs px-2 py-0.5 rounded border ${isAll ? 'status-ok' : 'border-[var(--border)] text-[var(--muted-foreground)]'}">${doneCount}/${m.items.length}</span>
+        </div>
+        <div class="space-y-1.5 pt-1">
+          ${m.items.map((it, idx) => {
+            const k = m.id + '_' + idx;
+            const chk = !!state.planDone[k];
+            return `
+              <label class="flex items-start gap-2 text-xs cursor-pointer">
+                <input type="checkbox" data-plan-key="${k}" class="plan-chk mt-0.5 accent-[var(--primary)]" ${chk ? 'checked' : ''} />
+                <span class="${chk ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(it)}</span>
+              </label>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }).join('');
+  host.querySelectorAll('.plan-chk').forEach(el => {
+    el.addEventListener('change', () => {
+      state.planDone[el.dataset.planKey] = el.checked;
+      saveState();
+      renderDashboard();
+    });
+  });
+}
+
+function formatTimer(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function updateTimerUI() {
+  document.getElementById('timer-display').textContent = formatTimer(timerSec);
+  document.getElementById('timer-toggle').textContent = timerHandle ? '暂停' : '开始';
+}
+
+function initNotesFilters() {
+  const sel = document.getElementById('notes-chapter');
+  const chapters = ['全部章节', ...Array.from(new Set(NOTES_DATA.map(n => n.ch)))];
+  sel.innerHTML = chapters.map(c => `<option value="${c}">${c}</option>`).join('');
+  sel.addEventListener('change', renderNotes);
+  document.getElementById('notes-search').addEventListener('input', renderNotes);
+  document.querySelectorAll('.tier-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentTier = btn.dataset.tier;
+      document.querySelectorAll('.tier-btn').forEach(b => {
+        b.classList.toggle('tab-active', b.dataset.tier === currentTier);
+        b.classList.toggle('bg-[var(--content)]', b.dataset.tier !== currentTier);
+      });
+      renderNotes();
+    });
+  });
+  document.getElementById('toggle-cloze').addEventListener('change', e => {
+    clozeMode = e.target.checked;
+    revealedClozes.clear();
+    renderNotes();
+  });
+  document.getElementById('btn-reveal-all').addEventListener('click', () => {
+    document.querySelectorAll('.cloze-blank').forEach(el => {
+      revealedClozes.add(el.dataset.ckey);
+      el.classList.add('revealed');
+    });
+  });
+  document.getElementById('btn-hide-all').addEventListener('click', () => {
+    revealedClozes.clear();
+    document.querySelectorAll('.cloze-blank').forEach(el => el.classList.remove('revealed'));
+  });
+}
+
+function formatNoteText(note) {
+  let idx = 0;
+  return escapeHtml(note.text).replace(/\{\{([^}]+)\}\}/g, (_, inner) => {
+    const ckey = note.id + '_' + (idx++);
+    if (!clozeMode) return `<strong class="font-semibold text-[var(--foreground)] underline decoration-[var(--primary)] decoration-1 underline-offset-2">${inner}</strong>`;
+    const rev = revealedClozes.has(ckey) ? 'revealed' : '';
+    return `<span class="cloze-blank ${rev}" data-ckey="${ckey}" title="点击显示/隐藏">${inner}</span>`;
+  });
+}
+
+function renderNotes() {
+  const ch = document.getElementById('notes-chapter').value;
+  const q = document.getElementById('notes-search').value.trim().toLowerCase();
+  const list = NOTES_DATA.filter(n => {
+    if (currentTier !== '全部' && n.tier !== currentTier) return false;
+    if (ch && ch !== '全部章节' && n.ch !== ch) return false;
+    if (q) {
+      const hay = (n.ch + ' ' + n.title + ' ' + n.text.replace(/[{}]/g,'')).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  document.getElementById('notes-count').textContent = `筛选结果 ${list.length} 条`;
+  const host = document.getElementById('notes-list');
+  if (!list.length) {
+    host.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">未找到匹配考点，请切换筛选条件。</div>`;
+    return;
+  }
+  host.innerHTML = list.map(n => {
+    const badgeCls = n.tier === '必背' ? 'badge-must' : (n.tier === '理解' ? 'badge-understand' : 'badge-read');
+    const done = !!state.masteredNotes[n.id];
+    return `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs px-1.5 py-0.5 rounded font-medium ${badgeCls}">【${n.tier}】</span>
+            <span class="text-xs text-[var(--muted-foreground)]">${escapeHtml(n.ch)}</span>
+            <span class="text-sm font-semibold">${escapeHtml(n.title)}</span>
+          </div>
+          <button data-note-id="${n.id}" class="note-master-btn text-xs px-2.5 py-1 rounded border ${done ? 'status-ok bg-[var(--content)]' : 'border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]'}">${done ? '已掌握' : '标记掌握'}</button>
+        </div>
+        <p class="text-sm leading-relaxed text-[var(--foreground)]">${formatNoteText(n)}</p>
+      </div>`;
+  }).join('');
+  host.querySelectorAll('.cloze-blank').forEach(el => {
+    el.addEventListener('click', () => {
+      const k = el.dataset.ckey;
+      if (revealedClozes.has(k)) { revealedClozes.delete(k); el.classList.remove('revealed'); }
+      else { revealedClozes.add(k); el.classList.add('revealed'); }
+    });
+  });
+  host.querySelectorAll('.note-master-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.noteId;
+      state.masteredNotes[id] = !state.masteredNotes[id];
+      saveState();
+      renderNotes();
+    });
+  });
+}
+
+function getActiveCardDeck() {
+  const onlyUn = document.getElementById('card-unmastered-only').checked;
+  const deck = onlyUn ? cardDeck.filter(id => !state.masteredCards[id]) : cardDeck;
+  return deck;
+}
+
+function renderCard() {
+  const deck = getActiveCardDeck();
+  const masteredCnt = FLASHCARDS.filter(c => state.masteredCards[c.id]).length;
+  document.getElementById('card-stats').textContent = `已掌握 ${masteredCnt} / ${FLASHCARDS.length}`;
+  if (!deck.length) {
+    document.getElementById('card-pos').textContent = '0 / 0';
+    document.getElementById('card-meta').textContent = '已完成';
+    document.getElementById('card-side-tag').textContent = '全部掌握';
+    document.getElementById('card-body').textContent = '当前筛选队列已全部掌握，取消勾选“仅刷未掌握”可继续复习。';
+    return;
+  }
+  if (cardIdx >= deck.length) cardIdx = 0;
+  if (cardIdx < 0) cardIdx = deck.length - 1;
+  const card = FLASHCARDS.find(c => c.id === deck[cardIdx]);
+  document.getElementById('card-pos').textContent = `${cardIdx + 1} / ${deck.length}`;
+  document.getElementById('card-meta').textContent = `${card.ch}${state.masteredCards[card.id] ? ' · 已掌握' : ''}`;
+  document.getElementById('card-side-tag').textContent = cardFlipped ? '背面：标准答案与避坑（点击翻回）' : '正面：高频考问（点击翻面）';
+  document.getElementById('card-body').textContent = cardFlipped ? card.a : card.q;
+}
+
+function findQuestionById(qid) {
+  for (const p of ['A', 'B']) {
+    const m = EXAMS[p].mcq.find(x => x.id === qid);
+    if (m) return { paper: p, type: 'mcq', item: m };
+    const t = EXAMS[p].tf.find(x => x.id === qid);
+    if (t) return { paper: p, type: 'tf', item: t };
+  }
+  return null;
+}
+
+function syncWrongPool(paperKey) {
+  const p = EXAMS[paperKey];
+  const ansMap = state.answers[paperKey] || {};
+  p.mcq.forEach(q => {
+    const a = ansMap[q.id];
+    if (a !== undefined) {
+      const idx = state.wrongIds.indexOf(q.id);
+      if (a !== q.ans && idx === -1) state.wrongIds.push(q.id);
+      if (a === q.ans && idx !== -1) state.wrongIds.splice(idx, 1);
+    }
+  });
+  p.tf.forEach(q => {
+    const a = ansMap[q.id];
+    if (a !== undefined) {
+      const idx = state.wrongIds.indexOf(q.id);
+      if (a !== q.ans && idx === -1) state.wrongIds.push(q.id);
+      if (a === q.ans && idx !== -1) state.wrongIds.splice(idx, 1);
+    }
+  });
+}
+
+function renderExam() {
+  const host = document.getElementById('exam-content');
+  const sum = document.getElementById('exam-summary');
+  const mode = document.getElementById('exam-mode').value;
+  document.getElementById('exam-controls').classList.toggle('hidden', currentPaper === 'WRONG');
+
+  if (currentPaper === 'WRONG') {
+    sum.classList.add('hidden');
+    if (!state.wrongIds.length) {
+      host.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-sm text-[var(--muted-foreground)]">错题重练池为空。完成模拟卷A/B后，答错的客观题会自动汇总到这里。</div>`;
+      return;
+    }
+    host.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs"><span>共 ${state.wrongIds.length} 道错题，重新答对后自动移出错题池。</span><button id="wrong-clear" class="px-2.5 py-1 rounded border border-[var(--error)] text-[var(--error)] bg-[var(--content)]">清空错题池</button></div>` +
+      state.wrongIds.map((qid, i) => {
+        const info = findQuestionById(qid);
+        if (!info) return '';
+        const q = info.item;
+        const isMcq = info.type === 'mcq';
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5" data-wrong-id="${qid}">
+            <div class="text-xs text-[var(--muted-foreground)]">来源：模拟卷${info.paper} · ${escapeHtml(q.ch)} · 【${q.tier}】</div>
+            <div class="text-sm font-medium">${i + 1}. ${escapeHtml(q.q)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              ${(isMcq ? q.opts : ['对', '错']).map((opt, idx) => {
+                const val = isMcq ? idx : (idx === 0);
+                return `<button class="wrong-opt text-left px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]" data-qid="${qid}" data-val="${val}">${isMcq ? 'ABCD'[idx] + '. ' : ''}${escapeHtml(opt)}</button>`;
+              }).join('')}
+            </div>
+            <div id="wfb-${qid}" class="hidden text-xs p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]"></div>
+          </div>`;
+      }).join('');
+    const clr = document.getElementById('wrong-clear');
+    if (clr) clr.addEventListener('click', () => { state.wrongIds = []; saveState(); renderExam(); });
+    host.querySelectorAll('.wrong-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qid = btn.dataset.qid;
+        const info = findQuestionById(qid);
+        if (!info) return;
+        const userVal = info.type === 'mcq' ? Number(btn.dataset.val) : (btn.dataset.val === 'true');
+        const ok = userVal === info.item.ans;
+        const fb = document.getElementById('wfb-' + qid);
+        fb.classList.remove('hidden');
+        fb.innerHTML = `<span class="font-semibold ${ok ? 'status-ok' : 'status-err'}">${ok ? '回答正确，已从错题池移除！' : '仍需巩固。'}</span> 正确答案：${info.type === 'mcq' ? 'ABCD'[info.item.ans] : (info.item.ans ? '对' : '错')}。${escapeHtml(info.item.exp)}`;
+        if (ok) {
+          state.answers[info.paper][qid] = userVal;
+          state.wrongIds = state.wrongIds.filter(x => x !== qid);
+          saveState();
+        }
+      });
+    });
+    return;
+  }
+
+  const p = EXAMS[currentPaper];
+  const ansMap = state.answers[currentPaper];
+  const isSub = !!state.submitted[currentPaper];
+
+  let scoreMcq = 0, scoreTf = 0, answeredCnt = 0;
+  p.mcq.forEach(q => { if (ansMap[q.id] !== undefined) { answeredCnt++; if (ansMap[q.id] === q.ans) scoreMcq += 2; } });
+  p.tf.forEach(q => { if (ansMap[q.id] !== undefined) { answeredCnt++; if (ansMap[q.id] === q.ans) scoreTf += 2; } });
+
+  if (isSub || (mode === 'practice' && answeredCnt > 0)) {
+    sum.classList.remove('hidden');
+    let essayPts = 0;
+    p.essays.forEach(es => es.rubric.forEach((r, idx) => {
+      if (state.essayRubric[es.id + '_' + idx]) essayPts += r.pts;
+    }));
+    sum.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-sm font-semibold">${p.title} 实时成绩单</div>
+        <div class="text-xs font-mono tabular-nums">客观题已答 ${answeredCnt}/25 ｜ 单选 ${scoreMcq}/30 ｜ 判断 ${scoreTf}/20 ｜ 论述自评 ${essayPts}/50 ｜ 合计 <strong>${scoreMcq + scoreTf + essayPts}/100</strong></div>
+      </div>`;
+  } else {
+    sum.classList.add('hidden');
+  }
+
+  const showReveal = (q) => (mode === 'practice' && ansMap[q.id] !== undefined) || isSub;
+
+  const mcqHtml = `
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+      <h3 class="text-sm font-bold border-b border-[var(--border)] pb-2">一、单项选择题（15题 × 2分 = 30分）</h3>
+      ${p.mcq.map((q, i) => {
+        const picked = ansMap[q.id];
+        const rev = showReveal(q);
+        return `
+          <div class="space-y-2 pb-3 border-b border-[var(--card-border)] last:border-b-0 last:pb-0">
+            <div class="text-sm font-medium">${i + 1}. ${escapeHtml(q.q)} <span class="text-xs text-[var(--muted-foreground)] font-normal">(${q.ch})</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              ${q.opts.map((opt, idx) => {
+                let cls = 'border-[var(--border)] bg-[var(--content)]';
+                if (rev && idx === q.ans) cls = 'status-ok border-2 bg-[var(--content)] font-semibold';
+                else if (rev && picked === idx && idx !== q.ans) cls = 'status-err border-2 bg-[var(--content)]';
+                else if (!rev && picked === idx) cls = 'border-[var(--primary)] bg-[var(--secondary)] font-semibold';
+                return `<button class="exam-opt text-left px-3 py-2 rounded-lg border ${cls}" data-qid="${q.id}" data-type="mcq" data-val="${idx}">${'ABCD'[idx]}. ${escapeHtml(opt)}</button>`;
+              }).join('')}
+            </div>
+            ${rev ? `<div class="text-xs p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]"><strong class="${picked === q.ans ? 'status-ok' : 'status-err'}">${picked === q.ans ? '正确' : '错误'}</strong>｜答案：${'ABCD'[q.ans]}｜${escapeHtml(q.exp)}</div>` : ''}
+          </div>`;
+      }).join('')}
+    </div>`;
+
+  const tfHtml = `
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+      <h3 class="text-sm font-bold border-b border-[var(--border)] pb-2">二、判断题（10题 × 2分 = 20分）</h3>
+      ${p.tf.map((q, i) => {
+        const picked = ansMap[q.id];
+        const rev = showReveal(q);
+        return `
+          <div class="space-y-2 pb-3 border-b border-[var(--card-border)] last:border-b-0 last:pb-0">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div class="text-sm">${i + 1}. ${escapeHtml(q.q)} <span class="text-xs text-[var(--muted-foreground)]">(${q.ch})</span></div>
+              <div class="flex gap-2 shrink-0 text-xs">
+                ${[true, false].map(val => {
+                  let cls = 'border-[var(--border)] bg-[var(--content)]';
+                  if (rev && val === q.ans) cls = 'status-ok border-2 bg-[var(--content)] font-semibold';
+                  else if (rev && picked === val && val !== q.ans) cls = 'status-err border-2 bg-[var(--content)]';
+                  else if (!rev && picked === val) cls = 'border-[var(--primary)] bg-[var(--secondary)] font-semibold';
+                  return `<button class="exam-opt px-4 py-1.5 rounded-lg border ${cls}" data-qid="${q.id}" data-type="tf" data-val="${val}">${val ? '对' : '错'}</button>`;
+                }).join('')}
+              </div>
+            </div>
+            ${rev ? `<div class="text-xs p-2.5 rounded-lg bg-[var(--content)] border border-[var(--border)]"><strong class="${picked === q.ans ? 'status-ok' : 'status-err'}">${picked === q.ans ? '正确' : '错误'}</strong>｜答案：${q.ans ? '对' : '错'}｜${escapeHtml(q.exp)}</div>` : ''}
+          </div>`;
+      }).join('')}
+    </div>`;
+
+  const essayHtml = `
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+      <h3 class="text-sm font-bold border-b border-[var(--border)] pb-2">三、论述题（2题 × 25分 = 50分｜在线列提纲 + 采分点自评）</h3>
+      ${p.essays.map(es => {
+        let selfScore = 0;
+        es.rubric.forEach((r, idx) => { if (state.essayRubric[es.id + '_' + idx]) selfScore += r.pts; });
+        const noteVal = state.essayNotes[es.id] || '';
+        const isOpen = !!essayOpenMap[es.id];
+        return `
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+            <div class="text-sm font-semibold leading-relaxed">${escapeHtml(es.title)}</div>
+            <textarea data-es-note="${es.id}" rows="4" placeholder="在此默写一级论点提纲或关键词（自动本地保存）..." class="es-textarea w-full text-xs p-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]"></textarea>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold">25分采分点自评（勾选已答到的要点）</span>
+                <span class="font-mono tabular-nums font-bold">当前自评：${selfScore} / 25</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+                ${es.rubric.map((r, idx) => {
+                  const k = es.id + '_' + idx;
+                  const chk = !!state.essayRubric[k];
+                  return `<label class="flex items-start gap-2 p-2 rounded border border-[var(--border)] bg-[var(--card)] cursor-pointer"><input type="checkbox" class="es-rubric mt-0.5 accent-[var(--primary)]" data-rkey="${k}" ${chk ? 'checked' : ''} /><span>${escapeHtml(r.label)} <strong class="tabular-nums">(${r.pts}分)</strong></span></label>`;
+                }).join('')}
+              </div>
+            </div>
+            <button data-toggle-sample="${es.id}" class="es-sample-btn text-xs px-3 py-1.5 rounded-lg border border-[var(--primary)] text-[var(--primary)] bg-[var(--card)]">${isOpen ? '收起参考范文骨架' : '展开参考范文骨架对照'}</button>
+            ${isOpen ? `<div class="text-xs leading-relaxed whitespace-pre-line p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">${escapeHtml(es.sample)}<div class="mt-2 text-[var(--muted-foreground)]">提示：完整800字以上标准范文见同目录《${currentPaper === 'A' ? '02_习概全真模拟卷A_详细答案与采分点.pdf' : '03_习概全真模拟卷B_详细答案与采分点.pdf'}》。</div></div>` : ''}
+          </div>`;
+      }).join('')}
+    </div>`;
+
+  host.innerHTML = mcqHtml + tfHtml + essayHtml;
+  p.essays.forEach(es => {
+    const ta = host.querySelector(`[data-es-note="${es.id}"]`);
+    if (ta) {
+      ta.value = state.essayNotes[es.id] || '';
+      ta.addEventListener('input', () => { state.essayNotes[es.id] = ta.value; saveState(); });
+    }
+  });
+  host.querySelectorAll('.exam-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qid = btn.dataset.qid;
+      const val = btn.dataset.type === 'mcq' ? Number(btn.dataset.val) : (btn.dataset.val === 'true');
+      state.answers[currentPaper][qid] = val;
+      if (mode === 'practice' || isSub) syncWrongPool(currentPaper);
+      saveState();
+      renderExam();
+    });
+  });
+  host.querySelectorAll('.es-rubric').forEach(el => {
+    el.addEventListener('change', () => {
+      state.essayRubric[el.dataset.rkey] = el.checked;
+      saveState();
+      renderExam();
+    });
+  });
+  host.querySelectorAll('.es-sample-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.toggleSample;
+      essayOpenMap[id] = !essayOpenMap[id];
+      renderExam();
+    });
+  });
+}
+
+function renderEssays() {
+  const host = document.getElementById('essays-list');
+  host.innerHTML = ESSAYS_GUIDE.map(e => {
+    const open = essayOpenMap['guide_' + e.id] !== false;
+    const done = !!state.masteredEssays[e.id];
+    return `
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="space-y-0.5 min-w-0">
+            <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(e.ch)} ｜ 破题信号：${escapeHtml(e.signal)}</div>
+            <h3 class="text-sm sm:text-base font-bold">${escapeHtml(e.title)}</h3>
+          </div>
+          <div class="flex gap-1.5 shrink-0 text-xs">
+            <button data-g-toggle="${e.id}" class="g-toggle-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)]">${open ? '隐藏素材' : '显示素材'}</button>
+            <button data-g-master="${e.id}" class="g-master-btn px-2.5 py-1 rounded border ${done ? 'status-ok bg-[var(--content)]' : 'border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]'}">${done ? '已背熟' : '标记背熟'}</button>
+          </div>
+        </div>
+        ${open ? `
+          <div class="space-y-2 text-xs leading-relaxed border-t border-[var(--border)] pt-2.5">
+            <div><strong class="text-[var(--foreground)]">【论】一级论点骨架：</strong>
+              <ol class="list-decimal list-inside mt-1 space-y-0.5">
+                ${e.points.map(pt => `<li>${escapeHtml(pt)}</li>`).join('')}
+              </ol>
+            </div>
+            <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg p-2.5"><strong>【述】展开核心素材：</strong>${escapeHtml(e.detail)}</div>
+            <div class="text-[var(--muted-foreground)]"><strong>【结】升华参考句：</strong>${escapeHtml(e.end)}</div>
+          </div>` : `<div class="text-xs text-[var(--muted-foreground)] border-t border-[var(--border)] pt-2">已隐藏展开素材，请先口头复述一级论点，再点击“显示素材”对照。</div>`}
+      </div>`;
+  }).join('');
+  host.querySelectorAll('.g-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = 'guide_' + btn.dataset.gToggle;
+      essayOpenMap[k] = essayOpenMap[k] === false ? true : false;
+      renderEssays();
+    });
+  });
+  host.querySelectorAll('.g-master-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.gMaster;
+      state.masteredEssays[id] = !state.masteredEssays[id];
+      saveState();
+      renderEssays();
+    });
+  });
+}
+
+function bindEvents() {
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      const mins = Number(btn.dataset.preset);
+      timerInitial = mins * 60;
+      timerSec = timerInitial;
+      document.getElementById('timer-label').textContent = mins === 100 ? '模考模式' : (mins === 60 ? '突破模式' : '专注模式');
+      updateTimerUI();
+    });
+  });
+  document.getElementById('timer-toggle').addEventListener('click', () => {
+    if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+    else {
+      timerHandle = setInterval(() => {
+        if (timerSec > 0) { timerSec--; updateTimerUI(); }
+        else { clearInterval(timerHandle); timerHandle = null; updateTimerUI(); }
+      }, 1000);
+    }
+    updateTimerUI();
+  });
+  document.getElementById('timer-reset').addEventListener('click', () => {
+    if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+    timerSec = timerInitial;
+    updateTimerUI();
+  });
+
+  document.getElementById('btn-export').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'xigai_progress_backup.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('input-import').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(String(reader.result));
+        state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), obj);
+        saveState();
+        renderDashboard();
+        renderNotes();
+        renderCard();
+        renderExam();
+        renderEssays();
+      } catch (err) { alert('备份文件格式无效'); }
+    };
+    reader.readAsText(file);
+  });
+  document.getElementById('btn-reset-all').addEventListener('click', () => {
+    if (!confirm('确认清空全部打卡、掌握标记与模考记录？')) return;
+    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    saveState();
+    renderDashboard();
+    renderNotes();
+    renderCard();
+    renderExam();
+    renderEssays();
+  });
+
+  document.getElementById('flashcard').addEventListener('click', () => { cardFlipped = !cardFlipped; renderCard(); });
+  document.getElementById('card-prev').addEventListener('click', () => { cardIdx--; cardFlipped = false; renderCard(); });
+  document.getElementById('card-next').addEventListener('click', () => { cardIdx++; cardFlipped = false; renderCard(); });
+  document.getElementById('card-unmastered-only').addEventListener('change', () => { cardIdx = 0; cardFlipped = false; renderCard(); });
+  document.getElementById('card-shuffle').addEventListener('click', () => {
+    for (let i = cardDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cardDeck[i], cardDeck[j]] = [cardDeck[j], cardDeck[i]];
+    }
+    cardIdx = 0; cardFlipped = false; renderCard();
+  });
+  document.getElementById('card-master').addEventListener('click', () => {
+    const deck = getActiveCardDeck();
+    if (!deck.length) return;
+    const id = deck[cardIdx];
+    state.masteredCards[id] = true;
+    cardFlipped = false;
+    if (!document.getElementById('card-unmastered-only').checked) cardIdx++;
+    saveState();
+    renderCard();
+  });
+  document.getElementById('card-retry').addEventListener('click', () => {
+    const deck = getActiveCardDeck();
+    if (!deck.length) return;
+    const id = deck[cardIdx];
+    state.masteredCards[id] = false;
+    cardFlipped = false;
+    cardIdx++;
+    saveState();
+    renderCard();
+  });
+
+  document.querySelectorAll('.paper-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentPaper = btn.dataset.paper;
+      document.querySelectorAll('.paper-btn').forEach(b => {
+        b.classList.toggle('tab-active', b.dataset.paper === currentPaper);
+        b.classList.toggle('bg-[var(--content)]', b.dataset.paper !== currentPaper);
+      });
+      renderExam();
+    });
+  });
+  document.getElementById('exam-mode').addEventListener('change', renderExam);
+  document.getElementById('exam-submit').addEventListener('click', () => {
+    if (currentPaper === 'WRONG') return;
+    state.submitted[currentPaper] = true;
+    syncWrongPool(currentPaper);
+    saveState();
+    renderExam();
+  });
+  document.getElementById('exam-reset').addEventListener('click', () => {
+    if (currentPaper === 'WRONG') return;
+    state.answers[currentPaper] = {};
+    state.submitted[currentPaper] = false;
+    saveState();
+    renderExam();
+  });
+
+  document.getElementById('essay-hide-all').addEventListener('click', () => {
+    ESSAYS_GUIDE.forEach(e => essayOpenMap['guide_' + e.id] = false);
+    renderEssays();
+  });
+  document.getElementById('essay-show-all').addEventListener('click', () => {
+    ESSAYS_GUIDE.forEach(e => essayOpenMap['guide_' + e.id] = true);
+    renderEssays();
+  });
+}
+
+initNotesFilters();
+bindEvents();
+updateTimerUI();
+updateHeaderStats();
+renderDashboard();
+switchTab('dashboard');
+
+(function(){
+  const btn = document.getElementById('btn-theme');
+  if (!btn) return;
+  let saved = '';
+  try { saved = localStorage.getItem('xigai_offline_theme') || ''; } catch(e) {}
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    btn.textContent = '浅色模式';
+  }
+  btn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      document.documentElement.removeAttribute('data-theme');
+      btn.textContent = '深色模式';
+      try { localStorage.setItem('xigai_offline_theme', 'light'); } catch(e) {}
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      btn.textContent = '浅色模式';
+      try { localStorage.setItem('xigai_offline_theme', 'dark'); } catch(e) {}
+    }
+  });
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

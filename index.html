@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>期末复习与圣诞树离线平台</title>
+  <meta name="description" content="永久固定链接 + 离线优先 PWA：一次打开后全部缓存至本地，断网或飞行模式亦可秒开。">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="复习工作台">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --border: #dfe5ef;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #e8eefb;
+      --ok-bg: #ecfdf5;
+      --ok-border: #86efac;
+      --ok-text: #166534;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --xmas: #9f1239;
+      --xmas-soft: #fff1f2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #131c31;
+        --border: #25324c;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #60a5fa;
+        --primary-hover: #93c5fd;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --ok-bg: rgba(22, 163, 74, 0.16);
+        --ok-border: rgba(74, 222, 128, 0.45);
+        --ok-text: #86efac;
+        --warn-bg: rgba(217, 119, 6, 0.16);
+        --warn-border: rgba(251, 191, 36, 0.45);
+        --warn-text: #fde68a;
+        --xmas: #fb7185;
+        --xmas-soft: rgba(244, 63, 94, 0.15);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: calc(20px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+    }
+    .hero {
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .status-card {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .status-card.ready {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .status-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .status-desc {
+      font-size: 12.5px;
+      opacity: 0.92;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(127, 127, 127, 0.22);
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: currentColor;
+      transition: width 0.25s ease;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin: 22px 0 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid .span-2 {
+        grid-column: span 2;
+      }
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .card:hover {
+      border-color: var(--primary);
+    }
+    .card:active {
+      transform: scale(0.99);
+    }
+    .card.xmas-card:hover {
+      border-color: var(--xmas);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .badge.xmas {
+      background: var(--xmas-soft);
+      color: var(--xmas);
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .card-meta {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .guide {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+    .guide h2 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .guide ol {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .guide strong {
+      color: var(--text);
+    }
+    .footer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>期末复习与圣诞树离线平台</h1>
+      <p>永久固定 HTTPS 入口，内置离线优先缓存。首次联网打开完成预缓存后，断网、飞行模式或电脑关机均可稳定打开。</p>
+    </header>
+
+    <section id="status-card" class="status-card" aria-live="polite">
+      <div class="status-row">
+        <div>
+          <div id="status-title" class="status-title">正在检查本地离线缓存...</div>
+          <div id="status-desc" class="status-desc">首次打开会自动将全部 5 个平台下载到手机本地，请保持页面停留几秒。</div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-cache" type="button" class="btn">立即缓存全部页面</button>
+          <button id="btn-refresh" type="button" class="btn">刷新缓存</button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+    </section>
+
+    <div class="section-label">复习交互平台（4 个）</div>
+    <div class="grid">
+      <a class="card" href="./chem/index.html">
+        <div class="card-top">
+          <span class="badge">化学 · 14天冲刺</span>
+        </div>
+        <div class="card-title">医学基础化学 · 14天冲刺交互复习台</div>
+        <div class="card-desc">已移除外链 Tailwind，全部样式完全内联。含 14 天计划、考点精讲、真题刷题、三大计算、闪卡与错题复盘。</div>
+        <div class="card-meta">./chem/index.html</div>
+      </a>
+
+      <a class="card" href="./physics/index.html">
+        <div class="card-top">
+          <span class="badge">物理 · 考纲融合</span>
+        </div>
+        <div class="card-title">大学物理（医）· 考纲全覆盖交互复习台</div>
+        <div class="card-desc">融合新旧考纲，零外部依赖。含知识点自测、题型分类训练与本地进度保存。</div>
+        <div class="card-meta">./physics/index.html</div>
+      </a>
+
+      <a class="card" href="./physics-15d/index.html">
+        <div class="card-top">
+          <span class="badge">物理 · RecallForge</span>
+        </div>
+        <div class="card-title">大学物理（医）· 15天冲刺工作台</div>
+        <div class="card-desc">RecallForge 完整离线复习工作台，零外部依赖，适合系统性分阶段推进。</div>
+        <div class="card-meta">./physics-15d/index.html</div>
+      </a>
+
+      <a class="card" href="./xigai/index.html">
+        <div class="card-top">
+          <span class="badge">习概 · 10小时速通</span>
+        </div>
+        <div class="card-title">习概 · 10小时速通交互复习台</div>
+        <div class="card-desc">单选、判断、论述重点分层标注，零外部依赖，进度自动保存在本机浏览器。</div>
+        <div class="card-meta">./xigai/index.html</div>
+      </a>
+    </div>
+
+    <div class="section-label">互动网页（1 个）</div>
+    <div class="grid">
+      <a class="card xmas-card span-2" href="./christmas/index.html">
+        <div class="card-top">
+          <span class="badge xmas">3D 互动圣诞树</span>
+        </div>
+        <div class="card-title">MAGIC CHRISTMAS · 交互翻滚记忆圣诞树</div>
+        <div class="card-desc">Three.js 渲染引擎与默认插画均已内置，支持触控拖拽旋转与本地上传照片（保存在手机浏览器 IndexedDB，仅在手动开启摄像头手势时才需要联网）。</div>
+        <div class="card-meta">./christmas/index.html</div>
+      </a>
+    </div>
+
+    <section class="guide">
+      <h2>iPhone Safari 离线固定 3 步</h2>
+      <ol>
+        <li><strong>联网打开本页</strong>，等待上方状态框变成绿色并显示「已全部离线缓存（5/5 个平台就绪）」。</li>
+        <li>点击 Safari 底部工具栏的<strong>「分享」</strong>按钮，选择<strong>「添加到主屏幕」</strong>并确认添加。</li>
+        <li>以后直接从主屏幕图标打开，即使<strong>断开网络、开启飞行模式或电脑关机</strong>，所有复习平台和圣诞树都能直接打开；你的刷题记录与上传的照片会一直留在手机本地。</li>
+      </ol>
+    </section>
+
+    <div class="footer">
+      GitHub Pages 永久托管 · 不再使用会过期的 pinggy-free.link 临时隧道
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var CACHE_NAME = 'study-hub-v1';
+      var REQUIRED = [
+        './index.html',
+        './manifest.webmanifest',
+        './icon-192.png',
+        './icon-512.png',
+        './christmas/index.html',
+        './chem/index.html',
+        './physics/index.html',
+        './physics-15d/index.html',
+        './xigai/index.html'
+      ];
+      var PLATFORM_URLS = [
+        './christmas/index.html',
+        './chem/index.html',
+        './physics/index.html',
+        './physics-15d/index.html',
+        './xigai/index.html'
+      ];
+
+      var card = document.getElementById('status-card');
+      var titleEl = document.getElementById('status-title');
+      var descEl = document.getElementById('status-desc');
+      var barEl = document.getElementById('progress-bar');
+      var btnCache = document.getElementById('btn-cache');
+      var btnRefresh = document.getElementById('btn-refresh');
+
+      var busy = false;
+
+      function setUi(ready, title, desc, pct) {
+        if (ready) {
+          card.classList.add('ready');
+        } else {
+          card.classList.remove('ready');
+        }
+        titleEl.textContent = title;
+        descEl.textContent = desc;
+        barEl.style.width = Math.max(0, Math.min(100, pct)) + '%';
+      }
+
+      function setBusy(state) {
+        busy = state;
+        btnCache.disabled = state;
+        btnRefresh.disabled = state;
+      }
+
+      async function inspectCache() {
+        if (!('caches' in window)) {
+          setUi(false, '当前浏览器不支持离线缓存', '请使用 iPhone Safari、Edge 或 Chrome 打开本链接。', 0);
+          return { cached: 0, total: REQUIRED.length, platforms: 0 };
+        }
+        var cache = await caches.open(CACHE_NAME);
+        var cached = 0;
+        var platforms = 0;
+        for (var i = 0; i < REQUIRED.length; i++) {
+          var abs = new URL(REQUIRED[i], location.href).href;
+          var hit = await cache.match(abs, { ignoreSearch: true });
+          if (hit) {
+            cached += 1;
+            if (PLATFORM_URLS.indexOf(REQUIRED[i]) !== -1) platforms += 1;
+          }
+        }
+        var pct = Math.round((cached / REQUIRED.length) * 100);
+        if (cached === REQUIRED.length) {
+          setUi(true, '已全部离线缓存（5/5 个平台就绪），现在断开网络或开启飞行模式也可随时打开', '已缓存资源 ' + cached + '/' + REQUIRED.length + ' 项。下次内容更新可点击“刷新缓存”。', 100);
+        } else {
+          setUi(false, '离线缓存进行中（' + cached + '/' + REQUIRED.length + ' 项，平台 ' + platforms + '/5）', '请保持联网并稍候几秒，或点击“立即缓存全部页面”。', pct);
+        }
+        return { cached: cached, total: REQUIRED.length, platforms: platforms };
+      }
+
+      async function cacheDirectly(force) {
+        if (!('caches' in window)) return;
+        setBusy(true);
+        setUi(false, force ? '正在刷新全部离线缓存...' : '正在下载全部页面到本机缓存...', '共 ' + REQUIRED.length + ' 项资源，约 1.8 MB。', 10);
+        var cache = await caches.open(CACHE_NAME);
+        var done = 0;
+        var failed = 0;
+        for (var i = 0; i < REQUIRED.length; i++) {
+          var abs = new URL(REQUIRED[i], location.href).href;
+          try {
+            if (!force) {
+              var existing = await cache.match(abs, { ignoreSearch: true });
+              if (existing) {
+                done += 1;
+                setUi(false, '正在校验离线缓存（' + done + '/' + REQUIRED.length + '）', '正在准备 ' + REQUIRED[i], Math.round((done / REQUIRED.length) * 100));
+                continue;
+              }
+            }
+            var res = await fetch(abs, { cache: force ? 'reload' : 'default' });
+            if (res && res.ok) {
+              await cache.put(abs, res.clone());
+              done += 1;
+            } else {
+              failed += 1;
+            }
+          } catch (e) {
+            failed += 1;
+          }
+          setUi(false, '正在缓存全部页面（' + done + '/' + REQUIRED.length + '）', failed ? ('有 ' + failed + ' 项暂未下载成功，请确认网络稳定后重试。') : ('已完成 ' + REQUIRED[i]), Math.round((done / REQUIRED.length) * 100));
+        }
+        setBusy(false);
+        await inspectCache();
+      }
+
+      btnCache.addEventListener('click', function () {
+        if (busy) return;
+        cacheDirectly(false);
+      });
+
+      btnRefresh.addEventListener('click', function () {
+        if (busy) return;
+        cacheDirectly(true);
+      });
+
+      async function init() {
+        var supportsSw = ('serviceWorker' in navigator) && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+        if (!supportsSw) {
+          setUi(false, '当前不是 HTTPS 环境，无法注册离线缓存', '请访问 https://hzq11142.github.io/study-hub/ 开启永久离线缓存。', 0);
+          btnCache.disabled = true;
+          btnRefresh.disabled = true;
+          return;
+        }
+        try {
+          var reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+          navigator.serviceWorker.addEventListener('message', function (ev) {
+            if (ev.data && ev.data.type === 'CACHE_STATUS') {
+              inspectCache();
+            }
+          });
+          var status = await inspectCache();
+          if (status.cached < REQUIRED.length) {
+            // Wait briefly for SW install, then ensure complete cache directly if needed
+            if (reg.installing) {
+              reg.installing.addEventListener('statechange', function () {
+                if (this.state === 'activated') {
+                  inspectCache().then(function (s) {
+                    if (s.cached < REQUIRED.length && navigator.onLine) {
+                      cacheDirectly(false);
+                    }
+                  });
+                }
+              });
+            } else if (navigator.onLine) {
+              cacheDirectly(false);
+            }
+          }
+        } catch (err) {
+          setUi(false, '离线服务初始化失败', '请检查网络后刷新页面重试。', 0);
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
